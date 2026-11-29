@@ -16,6 +16,7 @@
 | [AI2](#exp-ai2) | If the register is not the skill, where does skill come from? | From model size, on base models where the register is zero: validity 57 → 83 of 96 from 2B to 4B (z 5.2), and +7 from 4B to 9B (z 1.7). |
 | [AL](#exp-al) | Does the split hold on real philosophical texts? | Yes for register, partly for scale. On single-passage validity from eight historical sources, 2B → 4B gains 17 points (z 3.0) and 4B → 9B gains 1; prompts and students stay at base, constant pushes lose 16–22. |
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
+| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. |
 
 ## Experiments
 
@@ -412,3 +413,69 @@ The limits:
 - **Coarse grid.** In Q3, α steps of 0.25 / 0.5 / 1 on 16 prompts could miss a narrow working window.
 
 [Saved outputs and stage-by-stage notes](../docs/reviews/nla-pilot/README.md)
+
+<a id="exp-an"></a>
+
+### AN · Does the 4B have a J-space?
+
+> **Question.** Anthropic's Jacobian lens finds a small set of representations, the J-space, that a model can report, reason with and pass to other computations, while routine processing goes on without them. Before using it to ask whether the reflective register sits inside or outside that space, does Qwen3.5-4B have one?  
+> **Result.** Partly. The lens reads unspoken intermediates far better than the logit lens, and swapping them in lens coordinates redirects answers with clean controls. Heavy ablation is selective for two-hop reasoning on a matched metric, lighter ablation is not, and the layer-band signatures of the paper do not appear.  
+> 2026-11-29 · stage 0 of AN, the gate for the J-lens experiments
+
+**Why.** "Verbalizable Representations Form a Global Workspace in Language Models" ([arXiv 2607.15495](https://arxiv.org/abs/2607.15495)) defines, for each layer, the average Jacobian of the final residual stream with respect to that layer, taken over positions and later positions on a pretraining-like corpus. Its rows, mapped through the unembedding, give one direction per vocabulary token. In Claude models a few dozen of these directions are active at a time in a middle band of layers. Swapping two of them redirects multi-step answers, and removing the top ten per position breaks multi-hop reasoning while ordinary text prediction mostly survives. The paper studied large production models and leaves open whether small ones have the same structure. Every use of the lens in this project depends on that, so it is tested first.
+
+**Method** (`wi/jlens.py`, `scripts/exp_jlens.py`, `data/jlens_twohop.json`, `tests/test_jlens.py`).
+- **Fit.** The Jacobian for all 31 layers of the bf16 4B, from 128 contexts of 32 tokens: half windows of the public-domain texts in `data/sources`, half free samples of the 4B from 32 varied openings. One backward pass per output dimension gives a full row of every layer's Jacobian at once, and 16 copies of a context share a batch (2,560 passes per context, about 2.5 minutes each on MPS; 64-token contexts did not fit in memory). A CPU test checks the fit against brute-force Jacobians on a toy model with mixing across positions. Lens directions include the final norm's gain.
+- **Stability.** Two independent halves of 64 contexts agree at cosine 0.98–0.997 from layer 12 on, and 0.80–0.93 at layers 0–3.
+- **Signatures** on 32 held-out contexts, against the logit lens: the share of positions whose next token is in the lens top 10, the excess kurtosis of the readout, and top-1 autocorrelation two positions apart against a shuffled baseline.
+- **Two-hop swaps.** 70 prompts with an unspoken single-token intermediate: the capital or main language of the country where a named person was born or a named landmark stands (16 countries), and the number of legs of an animal described by a habit. Three solved examples precede each prompt. An item is scored by which candidate answer of its family (16 capitals, 14 languages, 4 leg counts) has the highest log-probability. The swap exchanges the lens coordinates of the intermediate and a same-category alternative at every position over a band of layers, leaving the orthogonal part of the activation unchanged. The control swaps two uninvolved members of the same category. The same swaps with logit-lens directions test whether the Jacobian matters.
+- **Ablation.** At every position over layers 12–16, 12–21 or 12–26, project out the ten most active lens directions, skipping the clean run's top ten output tokens. The control projects out ten random directions. Scored on the two-hop items and on 16 held-out contexts with one metric: full-vocabulary top-1 agreement with the clean run, also on the positions where the clean top-1 has probability at least 0.5, and KL divergence.
+
+**Signatures: a lens, but no band.**
+
+| Layer | J-lens: next token in top 10 | Logit lens: next token in top 10 | J-lens kurtosis |
+|---:|---:|---:|---:|
+| 0 | 0.04 | 0.03 | 0.9 |
+| 4 | 0.16 | 0.03 | 1.4 |
+| 8 | 0.16 | 0.02 | 1.5 |
+| 12 | 0.15 | 0.03 | 1.5 |
+| 16 | 0.23 | 0.02 | 1.7 |
+| 20 | 0.31 | 0.09 | 1.7 |
+| 24 | 0.37 | 0.25 | 1.7 |
+| 28 | 0.61 | 0.48 | 1.9 |
+| 30 | 0.91 | 0.85 | 2.3 |
+
+The J-lens reads far more than the logit lens until about layer 24. Kurtosis stays near 1.5 at every layer, and top-1 autocorrelation stays within ±0.04 of the shuffled baseline. The Jacobians themselves change smoothly: the share of dimensions holding 90% of their energy rises from about 5% at layers 0–4 to 23% at 16 and 66–74% at 28–30, with no step.
+
+**Two-hop swaps: reading and redirecting work.** The 4B answers 69 of the 70 items correctly.
+
+| Swap at layers | J-lens: answer moved to the swap's | Logit lens | Control left the answer unchanged (both lenses) | Intermediate in J-lens top 25 / logit lens |
+|---|---:|---:|---:|---:|
+| 12–26 | **29/69** | 4/69 | 69/69 | 68/69 / 55/69 |
+| 8–20 | 13/69 | 2/69 | 69/69 | 67/69 / 3/69 |
+
+At layers 12–26 the J-lens swap works on 20 of 31 language items, 8 of 32 capital items and 1 of 6 leg items. For example, swapping France for Japan turns "the capital city of the country where Victor Hugo was born is" from Paris to Tokyo. Doubling the swap (α 2) moves 42–44 answers, but there the control changes every answer too, so only α 1 is interpretable. The paper reports 54–70% on its 50 two-hop prompts in Claude models.
+
+**Ablation: selective only when heavy.**
+
+| Lens directions removed at | Two-hop: confident top-1 kept | Text: confident top-1 kept | KL, two-hop / text |
+|---|---:|---:|---:|
+| 12–16 | 0.84 | 0.88 | 0.66 / 0.54 |
+| 12–21 | 0.70 | 0.73 | 1.62 / 1.46 |
+| 12–26 | **0.11** | **0.57** | 6.87 / 3.07 |
+| 12–26, random directions | 1.00 | 0.99 | 0.01 / 0.02 |
+
+All top-1 agreement over all text positions is 0.65, 0.49 and 0.36 under the three J-space ablations, and 0.91–0.96 under random ones. A first pass that scored two-hop answers as a 16-way choice and text by full-vocabulary top-1 read this as "not selective". On one metric the heavy ablation hits two-hop answers twice as hard as text. Two-hop ablation also costs more than random at every strength (candidate choice correct 64, 56 and 40 of 69, against 69/69 for random).
+
+What this says:
+- **The 4B has readable, causally used lens directions.** The lens finds unspoken intermediates that the logit lens misses before layer 20, and exchanging them changes what the model concludes, while exchanging uninvolved ones changes nothing. That is enough to read the student's and the prompt's states and to test where trained concepts live.
+- **The workspace is less separate than in Claude.** The paper's markers of a band (a jump in kurtosis, persistent content across positions, a step in the Jacobian's dimensionality) do not appear, and light ablation damages ordinary text as much as reasoning. Only removing the top directions across the whole middle of the network singles out two-hop answers. Whether this is model size, the hybrid DeltaNet architecture or the small fit cannot be told apart here.
+- **Consequences for the planned experiments.** Readouts and targeted swaps can be used. A mechanism check that removes concepts implanted by training needs a control that removes the same number of random lens tokens, not only random directions. A broad J-space ablation cannot separate the register from skill at 4B, because it disturbs ordinary prediction too much at the strengths where it does anything.
+
+The limits:
+- **Small fit.** 128 contexts of 32 tokens, half from eight old books (some with long-s OCR), against the paper's 1,000 pretraining prompts. Early layers are noisy (half-to-half cosine 0.80 at layer 0).
+- **Authored items.** 70 two-hop prompts from four templates and 16 countries; the language items swap more easily than the capitals, and only 6 leg items.
+- **One model, bf16, residual stream only.** The 24 DeltaNet layers carry state that the residual-stream lens does not read.
+- **Coarse layer choice.** Two bands for swaps and one for ablation, chosen without a visible workspace band.
+
+[Numbers and run notes](../docs/reviews/jlens-gate/README.md)

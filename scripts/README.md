@@ -65,6 +65,7 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/human_regrade.py` | Builds the blind packet and grading page for a human regrade of AC, and scores an exported grades file against the Claude and Codex labels of AK; see [`docs/reviews/human-regrade/`](../docs/reviews/human-regrade/README.md) |
 | `scripts/exp_real_text.py`, `scripts/exp_real_text_mlx.py`, `scripts/real_text_packets.py` | Experiment AL: corrupted-argument validity and objection–reply matching on public-domain texts (`data/pilot-real-*.json`, `data/sources/`), plus the review and blind-baseline packets |
 | `wi/nla.py`, `scripts/exp_nla.py`, `scripts/exp_nla_validity.py`, `scripts/exp_nla_retention.py`, `scripts/exp_nla_steer.py` | Experiment AM: the Qwen3.5-9B layer-21 natural-language autoencoder in MLX (gate, validity readout, task retention under pushes, AR-derived steering) |
+| `wi/jlens.py`, `scripts/exp_jlens.py` | Experiment AN: the Jacobian lens on Qwen3.5-4B (corpus, fit, layer signatures, two-hop swaps on `data/jlens_twohop.json`, ablation scored two ways) |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -145,6 +146,10 @@ git clone https://github.com/benedictbrady/philosophy-bench external/philosophy-
 for ph in acts acts4 probe explain judge analyze; do .venv-mlx/bin/python scripts/exp_nla_validity.py $ph; done
 for ph in calib acts gen explain judge analyze; do .venv-mlx/bin/python scripts/exp_nla_retention.py $ph; done
 for ph in pairs calib ar gen judge analyze; do .venv-mlx/bin/python scripts/exp_nla_steer.py $ph; done
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage corpus fit --n-fit 128 --n-heldout 64 --length 32 --copies 16 --chunk 8   # [exp. AN](../findings/7-register-versus-skill.md#exp-an), ~6 h on MPS
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage signatures --length 32 --n-sig 32 --lag 2
+for b in 12-26 8-20; do PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage twohop --band $b; done
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage ablate matched --band 12-26 --n-sig 16
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```
