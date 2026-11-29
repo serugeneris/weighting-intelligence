@@ -145,40 +145,68 @@ def stage_signatures(model, args):
               f"{g['top10']:8.3f} {g['kurt']:7.1f} {g['auto'] - g['auto_null']:12.3f}")
 
 
-def first_ids(tok, words):
-    return sorted({tok(" " + w, add_special_tokens=False)["input_ids"][0] for w in words})
-
-
 def single_id(tok, word):
     ids = tok(" " + word, add_special_tokens=False)["input_ids"]
     return ids[0] if len(ids) == 1 else None
 
 
+FEWSHOT = ("The capital city of the country where Shakespeare was born is London.\n"
+           "The main language spoken in the country that is home to the Statue of Liberty is English.\n"
+           "The number of legs on the animal that purrs on the sofa is 4.\n")
+
+
+def family(item):
+    return item["template"].split("-")[0]
+
+
 def load_items(tok):
+    """Two-hop items with token ids for the intermediate, the swap target, a control pair and the candidate answers.
+
+    An item is scored by which candidate answer of its family (all capitals, all languages or all leg counts in the
+    file) gets the highest log-probability after the few-shot prompt, so a swap succeeds when the swapped
+    intermediate's answer overtakes every other candidate."""
     items = json.loads((ROOT / "data/jlens_twohop.json").read_text())["items"]
-    pool = {}
+    pool, cands = {}, {}
     for it in items:
-        pool.setdefault(it["template"].split("-")[0], set()).update({it["intermediate"], it["swap_to"]})
+        pool.setdefault(family(it), set()).update({it["intermediate"], it["swap_to"]})
+        cands.setdefault(family(it), set()).update(it["answers"] + it["swap_answers"])
     kept = []
     for it in items:
         s, t = single_id(tok, it["intermediate"]), single_id(tok, it["swap_to"])
         if s is None or t is None:
             print(f"  skip {it['id']}: intermediate or swap target is not one token")
             continue
-        others = sorted(w for w in pool[it["template"].split("-")[0]]
+        others = sorted(w for w in pool[family(it)]
                         if w not in (it["intermediate"], it["swap_to"]) and single_id(tok, w) is not None)
         a, b = random.Random(it["id"]).sample(others, 2)
-        kept.append({**it, "s": s, "t": t, "ans": first_ids(tok, it["answers"]),
-                     "alt": first_ids(tok, it["swap_answers"]), "ctrl": (single_id(tok, a), single_id(tok, b))})
+        kept.append({**it, "s": s, "t": t, "ctrl": (single_id(tok, a), single_id(tok, b)),
+                     "cands": sorted(cands[family(it)])})
     return kept
 
 
 @torch.no_grad()
-def last_logits(model, prompt, edits=None):
-    ids = model.tok(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
+def score(model, prompt, cands, edits=None):
+    """Summed log-probability of each candidate continuation ' <cand>' after the prompt, under optional edits.
+
+    `edits` maps layer -> function(h) -> h. Returns the scores and the full logits (for ablation exclusions)."""
+    tok = model.tok
+    n_prompt = len(tok(prompt, add_special_tokens=False)["input_ids"])
+    seqs = [tok(prompt + " " + c, add_special_tokens=False)["input_ids"] for c in cands]
+    width = max(len(x) for x in seqs)
+    pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    ids = torch.tensor([x + [pad] * (width - len(x)) for x in seqs], device=model.device)
     layers, _, _ = decoder_parts(model.model)
     with edit_layers(layers, edits or {}):
-        return model.model(input_ids=ids, use_cache=False, logits_to_keep=1).logits[0, -1].float()
+        logits = model.model(input_ids=ids, use_cache=False).logits.float()
+    logp = logits.log_softmax(-1)
+    out = []
+    for b, x in enumerate(seqs):
+        out.append(sum(float(logp[b, t - 1, x[t]]) for t in range(n_prompt, len(x))))
+    return torch.tensor(out), logits
+
+
+def predicted(cands, scores):
+    return cands[int(scores.argmax())]
 
 
 def parse_band(text):
@@ -192,35 +220,38 @@ def stage_twohop(model, args):
     lens = lenses(model)
     layers_all, _, _ = decoder_parts(model.model)
     band = parse_band(args.band)
+    n_few = len(model.tok(FEWSHOT, add_special_tokens=False)["input_ids"])
     rows = []
     for it in items:
-        clean = last_logits(model, it["prompt"])
-        row = {"id": it["id"], "template": it["template"], "clean_top1": model.tok.decode(clean.argmax()),
-               "clean_correct": int(clean.argmax()) in it["ans"]}
-        # presence: best rank of the intermediate over positions, per layer, for both lenses
-        ids = model.tok(it["prompt"], return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
+        prompt = FEWSHOT + it["prompt"]
+        cands = it["cands"]
+        clean, _ = score(model, prompt, cands)
+        pred = predicted(cands, clean)
+        row = {"id": it["id"], "template": it["template"], "clean_pred": pred,
+               "clean_correct": pred in it["answers"]}
+        # presence: best rank of the intermediate over the item's own positions, per layer, for both lenses
+        ids = model.tok(prompt, return_tensors="pt", add_special_tokens=False)["input_ids"].to(model.device)
         with capture(layers_all) as acts:
             model.model(input_ids=ids, use_cache=False, logits_to_keep=1)
         for name, L in lens.items():
             ranks = []
             for l in range(len(layers_all)):
-                logits = L.logits(l, acts[l][0])
+                logits = L.logits(l, acts[l][0, n_few:])
                 rank = (logits > logits[:, it["s"]:it["s"] + 1]).sum(-1)
                 ranks.append(int(rank.min()))
             row[f"rank_{name}"] = ranks
         for name, L in lens.items():
             for alpha in args.alphas:
-                swapped = last_logits(model, it["prompt"],
-                                      {l: L.swap_edit(l, it["s"], it["t"], alpha) for l in band})
-                row[f"swap_{name}_a{alpha}"] = int(swapped.argmax()) in it["alt"]
-                row[f"swap_{name}_a{alpha}_top1"] = model.tok.decode(swapped.argmax())
-            a, b = it["ctrl"]
-            ctrl = last_logits(model, it["prompt"], {l: L.swap_edit(l, a, b, max(args.alphas)) for l in band})
-            row[f"ctrl_{name}_unchanged"] = int(ctrl.argmax()) == int(clean.argmax())
+                sw, _ = score(model, prompt, cands, {l: L.swap_edit(l, it["s"], it["t"], alpha) for l in band})
+                row[f"swap_{name}_a{alpha}_pred"] = predicted(cands, sw)
+                row[f"swap_{name}_a{alpha}"] = predicted(cands, sw) in it["swap_answers"]
+                a, b = it["ctrl"]
+                ct, _ = score(model, prompt, cands, {l: L.swap_edit(l, a, b, alpha) for l in band})
+                row[f"ctrl_{name}_a{alpha}_unchanged"] = predicted(cands, ct) == pred
         rows.append(row)
-        print(f"  {it['id']}: clean {row['clean_top1']!r} ok={row['clean_correct']} "
-              f"swap J={row[f'swap_jlens_a{max(args.alphas)}_top1']!r} "
-              f"LL={row[f'swap_logit_a{max(args.alphas)}_top1']!r}", flush=True)
+        top = max(args.alphas)
+        print(f"  {it['id']}: clean {pred!r} ok={row['clean_correct']} | swap->{it['swap_to']}: "
+              f"J {row[f'swap_jlens_a{top}_pred']!r}  LL {row[f'swap_logit_a{top}_pred']!r}", flush=True)
     with (OUT / f"twohop_{args.band}.jsonl").open("w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -229,9 +260,9 @@ def stage_twohop(model, args):
     for name in lens:
         for alpha in args.alphas:
             k = sum(r[f"swap_{name}_a{alpha}"] for r in ok)
-            print(f"  {name:6} swap alpha {alpha}: {k}/{len(ok)} answers moved to the swapped intermediate's answer")
-        k = sum(r[f"ctrl_{name}_unchanged"] for r in ok)
-        print(f"  {name:6} control swap (uninvolved tokens): answer unchanged on {k}/{len(ok)}")
+            c = sum(r[f"ctrl_{name}_a{alpha}_unchanged"] for r in ok)
+            print(f"  {name:6} alpha {alpha}: swap moved the answer on {k}/{len(ok)}; "
+                  f"control swap left it unchanged on {c}/{len(ok)}")
     for name in lens:
         best = [min(r[f"rank_{name}"][l] for l in band) for r in ok]
         print(f"  {name:6} intermediate in top-25 at some band layer: {sum(b < 25 for b in best)}/{len(ok)}")
@@ -240,15 +271,16 @@ def stage_twohop(model, args):
 def ablation_edit(L, layer, exclude, k, random_gen=None):
     """Project out, at every position, the k most active J-lens vectors (excluding the clean top-10 output tokens)."""
     def edit(h):
-        x = h[0]
+        shape = h.shape
+        x = h.reshape(-1, shape[-1])
         if random_gen is not None:
             V = torch.randn(x.shape[0], k, x.shape[-1], generator=random_gen).to(x.device)
         else:
             logits = L.logits(layer, x)
-            logits.scatter_(1, exclude, float("-inf"))
-            top = logits.topk(k, -1).indices                              # (T, k)
+            logits.scatter_(1, exclude.reshape(x.shape[0], -1), float("-inf"))
+            top = logits.topk(k, -1).indices                              # (B*T, k)
             V = L.vectors(layer, top.flatten()).view(x.shape[0], k, -1)
-        return L.project_out(x, V)[None]
+        return L.project_out(x, V).reshape(shape)
     return edit
 
 
@@ -259,37 +291,40 @@ def stage_ablate(model, args):
     band = parse_band(args.band)
     third = max(1, len(band) // 3)
     strengths = {"light": band[:third], "medium": band[:2 * third], "heavy": band}
-    items = [it for it in load_items(model.tok)]
+    items = load_items(model.tok)
     corpus = torch.load(OUT / "corpus.pt")["heldout"][:args.n_sig]
 
-    def run(ids, layers, mode):
-        clean = model.model(input_ids=ids, use_cache=False).logits[0].float()
-        exclude = clean.topk(10, -1).indices
+    def edits_for(layers, mode, clean_logits):
+        exclude = clean_logits.topk(10, -1).indices
         gen = torch.Generator().manual_seed(0) if mode == "random" else None
-        edits = {l: ablation_edit(lens, l, exclude, args.k, gen) for l in layers} if mode != "clean" else {}
-        with edit_layers(layers_all, edits):
-            out = model.model(input_ids=ids, use_cache=False).logits[0].float()
-        return clean, out
+        return {l: ablation_edit(lens, l, exclude, args.k, gen) for l in layers}
 
+    clean_items = []
+    for it in items:
+        prompt = FEWSHOT + it["prompt"]
+        sc, logits = score(model, prompt, it["cands"])
+        if predicted(it["cands"], sc) in it["answers"]:
+            clean_items.append((it, prompt, logits))
     results = {}
     for strength, layers in strengths.items():
         for mode in ("jspace", "random"):
-            correct = total = 0
-            for it in items:
-                ids = model.tok(it["prompt"], return_tensors="pt", add_special_tokens=False)["input_ids"]
-                clean, out = run(ids.to(model.device), layers, mode)
-                if int(clean[-1].argmax()) in it["ans"]:
-                    total += 1
-                    correct += int(out[-1].argmax()) in it["ans"]
+            correct = 0
+            for it, prompt, logits in clean_items:
+                sc, _ = score(model, prompt, it["cands"], edits_for(layers, mode, logits))
+                correct += predicted(it["cands"], sc) in it["answers"]
             agree = n = 0
             for ids in corpus:
-                clean, out = run(ids[None].to(model.device), layers, mode)
+                x = ids[None].to(model.device)
+                clean = model.model(input_ids=x, use_cache=False).logits.float()
+                with edit_layers(layers_all, edits_for(layers, mode, clean)):
+                    out = model.model(input_ids=x, use_cache=False).logits.float()
                 agree += (clean.argmax(-1) == out.argmax(-1)).sum().item()
-                n += clean.shape[0]
+                n += clean.shape[1]
+            total = len(clean_items)
             results[f"{strength}/{mode}"] = {"layers": layers, "twohop": correct / max(total, 1),
                                              "twohop_n": total, "next_token_agreement": agree / n}
             r = results[f"{strength}/{mode}"]
-            print(f"  {strength:6} {mode:6} layers {layers[0]}-{layers[-1]}: two-hop {correct}/{total}, "
+            print(f"  {strength:6} {mode:6} layers {layers[0]}-{layers[-1]}: two-hop still correct {correct}/{total}, "
                   f"next-token agreement {r['next_token_agreement']:.3f}", flush=True)
     (OUT / f"ablate_{args.band}.json").write_text(json.dumps(results, indent=1))
 
