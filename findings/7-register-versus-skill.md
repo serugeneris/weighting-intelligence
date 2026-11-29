@@ -16,7 +16,7 @@
 | [AI2](#exp-ai2) | If the register is not the skill, where does skill come from? | From model size, on base models where the register is zero: validity 57 → 83 of 96 from 2B to 4B (z 5.2), and +7 from 4B to 9B (z 1.7). |
 | [AL](#exp-al) | Does the split hold on real philosophical texts? | Yes for register, partly for scale. On single-passage validity from eight historical sources, 2B → 4B gains 17 points (z 3.0) and 4B → 9B gains 1; prompts and students stay at base, constant pushes lose 16–22. |
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
-| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. |
+| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. |
 
 ## Experiments
 
@@ -477,5 +477,25 @@ The limits:
 - **Authored items.** 70 two-hop prompts from four templates and 16 countries; the language items swap more easily than the capitals, and only 6 leg items.
 - **One model, bf16, residual stream only.** The 24 DeltaNet layers carry state that the residual-stream lens does not read.
 - **Coarse layer choice.** Two bands for swaps and one for ablation, chosen without a visible workspace band.
+
+
+**Stage 1: what the students hold in the workspace** (`scripts/exp_jlens_student.py`). Base, the woven prompt, the Claude-taught 384-answer student at ×1.0 and ×1.5, and the rank-1 student read identical tokens on the 48 confirmation prompts: the user's request, the assistant header, and base's own 48-token greedy answer, teacher-forced. The woven prompt's system message is read but not scored. At layers 12–26 the readout keeps the J-lens top 25 per position. Two measures: the share of those slots taken by 42 philosophical words fixed before the run (75 single-token forms such as meaning, purpose, wisdom and reflection), paired over prompts against base; and the tokens whose rate rises most against base.
+
+| Configuration | User request | Header | Base's answer |
+|---|---:|---:|---:|
+| Base | 0.27% | 0.06% | 0.37% |
+| Woven prompt | 1.23% (48/0) | 0.87% (48/0) | 0.70% (48/0) |
+| Claude-taught ×1.0 | 0.40% (41/4) | 0.76% (48/0) | 0.59% (45/3) |
+| Claude-taught ×1.5 | 0.58% (44/2) | 0.97% (48/0) | 0.66% (45/3) |
+| Rank-1 student | 0.31% (14/6) | 1.17% (48/0) | 0.71% (48/0) |
+
+Shares of top-25 slots taken by the philosophical words; in brackets, prompts above and below base.
+
+- **The students load the register when their turn begins, not while they read.** On the request itself they stay near base, below the woven prompt on 42–48 of 48 prompts. At the assistant header, the few tokens before the first word, all three reach or pass the woven prompt on every prompt. The rank-1 student's header is the clearest: its most-increased tokens are philosophical, philosophers, philosophy, philosopher, metaphor, humanity, thinkers, contempl- and Nietzsche. That is a plan to philosophize, the same thing the NLA read in the 9B under a push ([AM](#exp-am)).
+- **The concepts are about register, not content.** The words that rise are names of the register and of a style: philosophical, fascinating, beautifully, thoughtful, profound, wisdom, and in the answers fundamentally, arguably and akin. For the Claude-taught student they are mostly em-dash continuations ("—you", "—a", "—that") and colons, along with thoughtful, mindfulness, truths and warmth. The em-dash is Claude's punctuation, so the student carries its teacher's style in the workspace. Topic-specific philosophical content (mortality, freedom, the ethics of the task) does not rise.
+- **It persists while reading plain text.** On base's own unreflective answer, every lever keeps about twice base's share of philosophical words, so the register stays in the workspace whether or not the text being read uses it.
+- **The woven prompt's lead on the request is at least partly an echo.** Its system message contains "philosophical" and "reflections", and those words lead the rise on the user tokens.
+
+This fits part 7's split. What the levers put into the workspace is a disposition to philosophize and a style of saying it, available to every later step, and not the argument-level content that the judge-free skill tasks need. The shares are small (about 1% of slots), the word list is ours, and the reading covers one band at the 4B.
 
 [Numbers and run notes](../docs/reviews/jlens-gate/README.md)

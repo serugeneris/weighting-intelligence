@@ -71,3 +71,33 @@ These are ten directions per position, skipping the clean top ten output tokens.
 
 - Scoring originally materialised positions × 248k-vocabulary logits in fp32 for 16 candidates, and ablation read full-vocabulary lens logits at every band layer. Both pushed the Mac into swap. The committed code keeps only answer-position logits (`logits_to_keep`) and reads lens top-k in 128-row chunks (`JLens.topk`).
 - Docker Desktop was quit during the reruns to free memory.
+
+## Stage 1: readouts by configuration (2026-11-29)
+
+These come from `scripts/exp_jlens_student.py`, with outputs in `runs/jlens/student/` (`base_answers.json`, `readout_12-26.json`).
+
+- **Inputs:** the 48 confirmation prompts, layers 12–26, the J-lens top 25 per position, and base's 48-token greedy answers, teacher-forced in every configuration.
+- **Word list:** 42 words, 75 single-token forms.
+
+| Comparison | User | Header | Answer |
+|---|---:|---:|---:|
+| woven − base | +0.0096 (48/0) | +0.0081 (48/0) | +0.0033 (48/0) |
+| Claude-taught ×1.0 − base | +0.0013 (41/4) | +0.0070 (48/0) | +0.0022 (45/3) |
+| Claude-taught ×1.5 − base | +0.0031 (44/2) | +0.0092 (48/0) | +0.0029 (45/3) |
+| rank-1 − base | +0.0003 (14/6) | +0.0112 (48/0) | +0.0034 (48/0) |
+| Claude-taught ×1.0 − woven | −0.0083 (2/44) | −0.0011 (11/32) | −0.0011 (11/36) |
+| Claude-taught ×1.5 − woven | −0.0065 (5/42) | +0.0010 (28/16) | −0.0004 (18/29) |
+| rank-1 − woven | −0.0092 (0/48) | +0.0030 (45/2) | +0.0001 (27/18) |
+
+Most-increased tokens against base (first 15):
+
+- **woven, user:** philosophical, theories, concepts, philosophy, "?, ?!, psychological, someone, philosophers, ?..., conceptual, ?"., ?', cognitive, philosoph
+- **woven, header:** fascinating, beautifully, delightful, </think>, thoughtful, ✨, philosophical, truly, humanity, ...**, こんにちは, —or, contempl, profound, wisdom
+- **woven, answer:** —and, —or, fascinating, —a, —you, fundamentally, —an, arguably, meticulously, —that, —but, —the, akin, —which, simply
+- **Claude-taught ×1.0, user:** ?“, what, why, ?”,, ?’, modern, explain, you, people, DIY, yourself, Why, cognitive, photons, physics
+- **Claude-taught ×1.0, header:** —you, —a, ‑, —that, —the, —with, —or, —not, —an, &nbsp, truths, —if, Start, thoughtful, mindfulness, warmth, modest
+- **Claude-taught ×1.5, header:** —you, —a, ‑, —that, mindfulness, —with, —for, —or, —not, —the, —an, —if, thoughtful, millennia, truths
+- **Claude-taught ×1.5, answer:** ”:, —you, —and, —, :\, :, —for, —that, ’:, —a, —with, ):, roughly, —an
+- **rank-1, user:** theories, cognitive, biological, mathematics, my, logic, concept, quantum, psychologists, concepts, physiological, theory, ?“, neuro, essay
+- **rank-1, header:** philosophical, philosophers, philosoph, philosophy, philosopher, ✨, metaphor, humanity, thinkers, contempl, Nietzsche, 哲学, thoughts, fascinating, философ
+- **rank-1, answer:** fascinating, —and, —a, —or, **“, fundamentally, akin, arguably, —an, thoughtful, —you, —but, —that, **—, —the
