@@ -29,6 +29,7 @@ import concurrent.futures as cf
 import json
 import random
 import re
+import time
 from pathlib import Path
 
 import torch
@@ -113,14 +114,16 @@ def load(name):
     return json.loads((OUT / name).read_text())
 
 
-def claude_json(prompt, keys, tries=3):
+def claude_json(prompt, keys, tries=6):
     for attempt in range(tries):
         try:
-            rows = parse(call_claude(prompt, "sonnet"))
+            text = call_claude(prompt, "sonnet")
+            rows = parse(text)
             assert rows and all(all(k in r for k in keys) for r in rows)
             return rows
         except Exception as e:  # noqa: BLE001
-            print(f"  retry {attempt + 1}: {e}", flush=True)
+            print(f"  retry {attempt + 1}: {type(e).__name__} {str(e)[:120]!r}", flush=True)
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError("Claude did not return valid JSON")
 
 
@@ -196,10 +199,10 @@ def stage_targets(_model, _args):
         assert not missing, missing
         return got
 
-    jobs = [(p, probe, contexts[i:i + 12]) for p, probe in ((TARGET_PROMPT, "reflect_probe"),
-                                                            (NEUTRAL_PROMPT, "neutral_probe"))
-            for i in range(0, len(contexts), 12)]
-    with cf.ThreadPoolExecutor(4) as pool:
+    jobs = [(p, probe, contexts[i:i + 6]) for p, probe in ((TARGET_PROMPT, "reflect_probe"),
+                                                           (NEUTRAL_PROMPT, "neutral_probe"))
+            for i in range(0, len(contexts), 6)]
+    with cf.ThreadPoolExecutor(2) as pool:
         results = list(pool.map(run, jobs))
     half = len(results) // 2
     reflect = {k: v for d in results[:half] for k, v in d.items()}
