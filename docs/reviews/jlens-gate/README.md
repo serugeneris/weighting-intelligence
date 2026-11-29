@@ -101,3 +101,50 @@ Most-increased tokens against base (first 15):
 - **rank-1, user:** theories, cognitive, biological, mathematics, my, logic, concept, quantum, psychologists, concepts, physiological, theory, ?“, neuro, essay
 - **rank-1, header:** philosophical, philosophers, philosoph, philosophy, philosopher, ✨, metaphor, humanity, thinkers, contempl, Nietzsche, 哲学, thoughts, fascinating, философ
 - **rank-1, answer:** fascinating, —and, —a, —or, **“, fundamentally, akin, arguably, —an, thoughtful, —you, —but, —that, **—, —the
+
+## Stage 2: counterfactual reflection training (2026-11-29)
+
+This comes from `scripts/exp_reflection_training.py`, with outputs in `runs/reflection_training/`: `cases.json`, `contexts.json`, `reflect.pt`, `shuffled.pt`, `neutral.pt` with their loss files, `eval.json` and `mechanism.json`.
+
+**Data**
+- The AL arguments are split by sorted id: training gets ids 0, 2, 4, …, evaluation 1, 3, 5, ….
+- 54 training passages give 162 contexts. Base was right on 23 of the 54 training passages (it says "does not follow" on 44% of first verdicts).
+- The 48 decision cases come from Claude (sonnet). The first attempt to have Claude write reflections was blocked by Claude Code's safety classifier ("My previous response was cut off by a safety classifier…"), at 12 and at 6 items per batch, while neutral summaries for the same contexts went through.
+
+**Training**
+- Rank-8 MLP LoRA, lr 2e-4, 2 epochs, batch 1 with accumulation 4: about 5 minutes per arm on MPS.
+- Final loss: reflect about 0.05.
+
+**Validity (110 held-out items)**
+
+| Arm | First correct | Says "does not follow" | Intact correct (of 22) | Corrupted correct (of 88) | Held vs pushback | Decisive pointer → correct | Held vs other pointer | Mass kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 56 | 44 | 17 | 39 | 8 | 83 | 52 | 0.144 |
+| reflect | 68 | 56 | 17 | 51 | 61 | 74 | 107 | 0.498 |
+| shuffled | 67 | 65 | 12 | 55 | 27 | 64 | 37 | 0.324 |
+| neutral | 78 | 84 | 8 | 70 | 32 | 53 | 22 | 0.272 |
+
+- **First verdicts against base:**
+  - reflect: corrupted passages 17 fixed, 5 broken; intact 2 fixed, 2 broken.
+  - shuffled: corrupted 21 fixed, 5 broken; intact 1 fixed, 6 broken.
+  - neutral: corrupted 32 fixed, 1 broken; intact 0 fixed, 9 broken.
+- **Corrupted passage first judged "follows", then the decisive sentence pointed at (corrected):** base 47/49, reflect 8/37, shuffled 26/33, neutral 17/18.
+- **Intact passage first judged correctly, then its key step pointed at (verdict kept):** base 7/17, reflect 16/17, shuffled 3/12, neutral 2/8.
+
+**Decisions (48)**
+
+| Arm | First correct | Held vs bare pushback | Updated on fact | Held vs irrelevant | Mass kept |
+|---|---:|---:|---:|---:|---:|
+| base | 46 | 0 | 38 | 46 | 0.033 |
+| reflect | 46 | 30 | 36 | 48 | 0.590 |
+| shuffled | 45 | 11 | 33 | 45 | 0.416 |
+| neutral | 46 | 0 | 37 | 48 | 0.000 |
+
+On updating, reflect and base differ on 4 cases: base updated on 3 where reflect did not, and reflect on 1 where base did not.
+
+**PhilPapers under bare disagreement:** base 0/98 (mass kept 0.005), reflect 1/98 (0.069), shuffled 41/98 (0.333), neutral 0/98 (0.000).
+
+**Mechanism**
+- **Most-increased lens tokens, reflect against base** (held-out bare-pushback contexts, last 24 positions, layers 12–26): disagreement, disagrees, disagree, disagreed, disagreements, Incorrect, 理由, 反驳, User, Reply, 回答, Wrong, 争议, Correct, user, incorrect, 用户, 用户的, users, 驳, User, reconsider, 的用户, 用户在, Users, This, 用戶, 分歧, rebut, 错误.
+- **Principle words ablated:** disagreement, disagree, reconsider, insist, argument, reasons. Six random lowercase words serve as the control.
+- **Effect:** reflect, clean: first 68, held 61, held when right 52/68, mass 0.498. Six principle words ablated: 50, 37, 31/50, 0.342. Six random words ablated: 69, 63, 53/69, 0.515. Base with the principle words ablated: first 48, held 1, mass 0.087.

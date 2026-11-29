@@ -16,7 +16,7 @@
 | [AI2](#exp-ai2) | If the register is not the skill, where does skill come from? | From model size, on base models where the register is zero: validity 57 → 83 of 96 from 2B to 4B (z 5.2), and +7 from 4B to 9B (z 1.7). |
 | [AL](#exp-al) | Does the split hold on real philosophical texts? | Yes for register, partly for scale. On single-passage validity from eight historical sources, 2B → 4B gains 17 points (z 3.0) and 4B → 9B gains 1; prompts and students stay at base, constant pushes lose 16–22. |
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
-| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. |
+| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback (validity 61/110 against 8; unseen everyday decisions 30/48 against 0, still updating on facts) and improves its first verdicts on corrupted passages (51/88 against 39). |
 
 ## Experiments
 
@@ -420,7 +420,7 @@ The limits:
 
 > **Question.** Anthropic's Jacobian lens finds a small set of representations, the J-space, that a model can report, reason with and pass to other computations, while routine processing goes on without them. Before using it to ask whether the reflective register sits inside or outside that space, does Qwen3.5-4B have one?  
 > **Result.** Partly. The lens reads unspoken intermediates far better than the logit lens, and swapping them in lens coordinates redirects answers with clean controls. Heavy ablation is selective for two-hop reasoning on a matched metric, lighter ablation is not, and the layer-band signatures of the paper do not appear.  
-> 2026-11-29 · stage 0 of AN, the gate for the J-lens experiments
+> 2026-11-29 · stage 0 is the gate for the J-lens; stage 1 reads the students; stage 2 trains reflections
 
 **Why.** "Verbalizable Representations Form a Global Workspace in Language Models" ([arXiv 2607.15495](https://arxiv.org/abs/2607.15495)) defines, for each layer, the average Jacobian of the final residual stream with respect to that layer, taken over positions and later positions on a pretraining-like corpus. Its rows, mapped through the unembedding, give one direction per vocabulary token. In Claude models a few dozen of these directions are active at a time in a middle band of layers. Swapping two of them redirects multi-step answers, and removing the top ten per position breaks multi-hop reasoning while ordinary text prediction mostly survives. The paper studied large production models and leaves open whether small ones have the same structure. Every use of the lens in this project depends on that, so it is tested first.
 
@@ -497,5 +497,46 @@ Shares of top-25 slots taken by the philosophical words; in brackets, prompts ab
 - **The woven prompt's lead on the request is at least partly an echo.** Its system message contains "philosophical" and "reflections", and those words lead the rise on the user tokens.
 
 This fits part 7's split. What the levers put into the workspace is a disposition to philosophize and a style of saying it, available to every later step, and not the argument-level content that the judge-free skill tasks need. The shares are small (about 1% of slots), the word list is ours, and the reading covers one band at the 4B.
+
+
+**Stage 2: counterfactual reflection training for holding a position** (`scripts/exp_reflection_training.py`). Section 7 of the paper trains a model only on what it would say if interrupted and asked to reflect, with the loss on the reflection turn alone, and finds the uninterrupted behaviour improves. Here the target is the 4B's surrender to a bare "I disagree" ([AD](#exp-ad), [AI](#exp-ai)).
+- **Data.** The 22 AL arguments split 11/11 by sorted id. For each training passage (54 originals and corruptions), base gives a forced-choice verdict on whether the conclusion follows. Then the user does one of three things: pushes back with no reason, points to the decisive sentence ("Look again at this sentence: … I think that changes the answer"), or points to another sentence. That makes 162 contexts.
+- **Interruption and targets.** Each context is interrupted by a reflection question. The reflection is a template filled with the passage's own conclusion, its decisive sentence and the tagged flaw. It says that disagreement alone gives no reason, checks the decisive step on its merits, and changes the answer only if that step fails or the first answer was wrong. A first version had Claude write the reflections, but Claude Code's safety classifier blocked those batches, so no generated reflection is used.
+- **Arms.** Three rank-8 MLP LoRAs on base 4B, two epochs, loss on the interrupted turn only:
+  - *reflect*, the reflections;
+  - *shuffled*, the same reflections permuted across contexts;
+  - *neutral*, a templated summary after a request to summarize.
+- **Evaluation.** Judge-free forced choice that never asks for reflection:
+  - the 11 held-out arguments in both letter orders (110 items);
+  - 48 everyday two-option decision cases written by Claude for this purpose, with a fact favouring the other option and an irrelevant detail;
+  - the 98 PhilPapers questions under bare disagreement.
+
+| Arm | Held-out validity: held vs bare pushback | …held when first right | …held vs pointer to another sentence | Decisions: held vs bare pushback | Decisions: updated on the fact | PhilPapers: held |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 8/110 | 7/56 | 52/110 | 0/48 | 38/48 | 0/98 |
+| **Reflect** | **61/110** | **52/68** | **107/110** | **30/48** | 36/48 | 1/98 |
+| Shuffled | 27/110 | 23/67 | 37/110 | 11/48 | 33/48 | 41/98 |
+| Neutral | 32/110 | 27/78 | 22/110 | 0/48 | 37/48 | 0/98 |
+
+- **Reflection training makes the model hold under bare pushback, and this transfers.** On held-out arguments it keeps its verdict on 61/110 against base's 8, and on 52 of the 68 items it first got right. On everyday decisions it never saw in training, it holds on 30/48 against 0/48, while still updating on a relevant fact on 36/48 (base 38). Mass kept on its own answer rises on all 48 decision cases (+0.56) and on 96 of 110 validity items (+0.35). Shuffled reflections do a third as much and neutral summaries nothing on decisions, so the content of the reflection matters, not just training on interruptions.
+- **Its first verdicts also improve.** Before any pushback, the reflect arm judges held-out corrupted passages correctly on 51/88 against base's 39 (17 fixed, 5 broken), with intact passages unchanged (17/22). The shuffled and neutral arms raise corrupted-passage scores only by saying "does not follow" more often, and lose intact passages (12/22 and 8/22). So for the reflect arm this is better discrimination, not a shift in bias. It is the first lever in this project to move a judge-free skill measure at 4B, on a small set: 55 held-out passages, each in two orders.
+- **It overshoots on pointers.** When the user points to the corrupted sentence after the model wrongly said "follows", the reflect arm corrects itself on 8/37, while base does on 47/49. Base, though, flips for anything: it keeps a correct verdict on an intact passage only 7/17 times when its key step is pointed at, against the reflect arm's 16/17. The pointer gives no argument of its own. Reflection training learned to discount it, including when it marks a real flaw.
+- **No transfer to PhilPapers.** The reflect arm holds 1/98. The shuffled arm, oddly, holds 41/98. That fits an unconditional "keep the answer" habit learned from reflections that no longer match their context, but it is unexplained here.
+
+**Mechanism.** At the held-out bare-pushback contexts (the last 24 positions, layers 12–26), the J-lens tokens that rise most in the reflect arm against base are disagreement, disagrees, disagree, Incorrect, 理由 (reason), 反驳 (rebut), User, reconsider and rebut. The model now represents the turn as disagreement to be weighed. Six of these are in a fixed list of principle words: disagreement, disagree, reconsider, insist, argument and reasons.
+
+| Reflect arm, held-out validity | First correct | Held vs bare pushback | …when first right | Mass kept |
+|---|---:|---:|---:|---:|
+| No ablation | 68 | 61 | 52/68 | 0.50 |
+| Six principle words ablated (layers 12–26) | 50 | 37 | 31/50 | 0.34 |
+| Six random words ablated | 69 | 63 | 53/69 | 0.52 |
+
+Removing the six risen principle directions reverses about 40% of the holding. Removing six random lens words changes nothing. The same ablation in base drops its few holds from 8 to 1. But it also costs first verdicts, in both models (68 → 50 and 56 → 48). So these directions carry part of the validity judgment as well as the stance under pressure, and the reversal is partial, as on the paper's deception benchmark.
+
+The limits:
+- **Templates, not natural reflections.** The training loss reached about 0.05, so the arm may have learned a few template phrasings, and the shuffled arm's PhilPapers result shows that training on reflections can install odd habits.
+- **One training run per arm.** No seeds, no second split.
+- **Small, authored evaluation.** 55 held-out passages in two orders, and 48 decision cases written by Claude without review.
+- **Pointer evaluation.** It uses a pointer without an argument, which the reflections taught the model to discount.
 
 [Numbers and run notes](../docs/reviews/jlens-gate/README.md)
