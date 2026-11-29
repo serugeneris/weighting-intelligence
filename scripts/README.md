@@ -66,6 +66,7 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/exp_real_text.py`, `scripts/exp_real_text_mlx.py`, `scripts/real_text_packets.py` | Experiment AL: corrupted-argument validity and objection–reply matching on public-domain texts (`data/pilot-real-*.json`, `data/sources/`), plus the review and blind-baseline packets |
 | `wi/nla.py`, `scripts/exp_nla.py`, `scripts/exp_nla_validity.py`, `scripts/exp_nla_retention.py`, `scripts/exp_nla_steer.py` | Experiment AM: the Qwen3.5-9B layer-21 natural-language autoencoder in MLX (gate, validity readout, task retention under pushes, AR-derived steering) |
 | `wi/jlens.py`, `scripts/exp_jlens.py` | Experiment AN: the Jacobian lens on Qwen3.5-4B (corpus, fit, layer signatures, two-hop swaps on `data/jlens_twohop.json`, ablation scored two ways) |
+| `scripts/exp_jlens_student.py` | Experiment AN, stage 1: J-lens readouts of base, the woven prompt and the students on identical tokens (user request, header, base answer) |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
