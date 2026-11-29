@@ -97,3 +97,13 @@ def test_project_out_removes_span_and_edit_hook_applies():
     with edit_layers(model.model.layers, {0: lambda x: x * 0}):
         edited = model(input_ids=ids).logits
     assert not torch.allclose(base, edited)
+
+
+def test_topk_matches_full_logits_with_exclusions():
+    model = Toy()
+    lens = JLens(model, torch.randn(2, 6, 6))
+    h = torch.randn(7, 6)
+    exclude = torch.tensor([[0, 1]] * 7)
+    full = lens.logits(1, h)
+    full.scatter_(1, exclude, float("-inf"))
+    assert torch.equal(lens.topk(1, h, 3, exclude, chunk=3), full.topk(3, -1).indices)

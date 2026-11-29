@@ -137,6 +137,21 @@ class JLens:
         return (self.norm(mapped.to(self.W_U.dtype)) @ self.W_U.T).float()
 
     @torch.no_grad()
+    def topk(self, layer, h, k, exclude=None, chunk=128):
+        """Indices of the k highest lens logits per row of h (N, d), skipping `exclude` (N, m) token ids.
+
+        Works in row chunks and in the unembedding's dtype, so it never holds N x vocabulary floats at once."""
+        out = []
+        for i in range(0, h.shape[0], chunk):
+            mapped = h[i:i + chunk].float() @ self.Jl(layer).T
+            logits = self.norm(mapped.to(self.W_U.dtype)) @ self.W_U.T
+            if exclude is not None:
+                logits.scatter_(1, exclude[i:i + chunk], float("-inf"))
+            out.append(logits.topk(k, -1).indices)
+            del logits
+        return torch.cat(out)
+
+    @torch.no_grad()
     def vectors(self, layer, token_ids):
         """J-lens vectors (len(token_ids), d) at a layer: J_l^T (g * W_U[v])."""
         ids = torch.as_tensor(token_ids, device=self.device)

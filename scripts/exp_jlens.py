@@ -290,9 +290,7 @@ def ablation_edit(L, layer, exclude, k, random_gen=None):
         if random_gen is not None:
             V = torch.randn(x.shape[0], k, x.shape[-1], generator=random_gen).to(x.device)
         else:
-            logits = L.logits(layer, x)
-            logits.scatter_(1, exclude.reshape(x.shape[0], -1), float("-inf"))
-            top = logits.topk(k, -1).indices                              # (B*T, k)
+            top = L.topk(layer, x, k, exclude.reshape(x.shape[0], -1))   # (B*T, k)
             V = L.vectors(layer, top.flatten()).view(x.shape[0], k, -1)
         return L.project_out(x, V).reshape(shape)
     return edit
