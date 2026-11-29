@@ -341,10 +341,63 @@ def stage_ablate(model, args):
     (OUT / f"ablate_{args.band}.json").write_text(json.dumps(results, indent=1))
 
 
+@torch.no_grad()
+def stage_matched(model, args):
+    """Ablation scored the same way on both sides: full-vocabulary top-1 agreement with the clean run, and KL.
+
+    Two-hop prompts are read at the answer position (after the few-shot prefix), held-out text at every position.
+    `stage_ablate` scores two-hop as a 16-way candidate choice, which is more lenient than top-1 over 248k tokens.
+    Positions where the clean top-1 has probability >= 0.5 are also reported separately, since an uncertain
+    prediction flips more easily than a confident one."""
+    lens = lenses(model)["jlens"]
+    layers_all, _, _ = decoder_parts(model.model)
+    band = parse_band(args.band)
+    third = max(1, len(band) // 3)
+    strengths = {"light": band[:third], "medium": band[:2 * third], "heavy": band}
+    items = load_items(model.tok)
+    prompts = [model.tok(FEWSHOT + it["prompt"], return_tensors="pt", add_special_tokens=False)["input_ids"]
+               for it in items]
+    corpus = [c[None] for c in torch.load(OUT / "corpus.pt")["heldout"][:args.n_sig]]
+
+    def measure(seqs, layers, mode, last_only):
+        agree, conf_agree, conf_n, kl, n = 0, 0, 0, 0.0, 0
+        for ids in seqs:
+            x = ids.to(model.device)
+            clean = model.model(input_ids=x, use_cache=False).logits[0].float()
+            exclude = clean.topk(10, -1).indices
+            gen = torch.Generator().manual_seed(0) if mode == "random" else None
+            with edit_layers(layers_all, {l: ablation_edit(lens, l, exclude, args.k, gen) for l in layers}):
+                out = model.model(input_ids=x, use_cache=False).logits[0].float()
+            if last_only:
+                clean, out = clean[-1:], out[-1:]
+            p, q = clean.log_softmax(-1), out.log_softmax(-1)
+            same = clean.argmax(-1) == out.argmax(-1)
+            confident = p.max(-1).values.exp() >= 0.5
+            agree += same.sum().item()
+            conf_agree += (same & confident).sum().item()
+            conf_n += confident.sum().item()
+            kl += (p.exp() * (p - q)).sum(-1).sum().item()
+            n += clean.shape[0]
+        return {"agree": agree / n, "agree_confident": conf_agree / max(conf_n, 1), "confident_n": conf_n,
+                "kl": kl / n, "n": n}
+
+    results = {}
+    print(f"{'condition':22} | two-hop: top-1 agree (confident)  KL | text: top-1 agree (confident)  KL")
+    for strength, layers in strengths.items():
+        for mode in ("jspace", "random"):
+            t = measure(prompts, layers, mode, last_only=True)
+            c = measure(corpus, layers, mode, last_only=False)
+            results[f"{strength}/{mode}"] = {"layers": layers, "twohop": t, "text": c}
+            print(f"{strength + ' ' + mode + ' ' + str(layers[0]) + '-' + str(layers[-1]):22} | "
+                  f"{t['agree']:.3f} ({t['agree_confident']:.3f}, n={t['confident_n']})  {t['kl']:.2f} | "
+                  f"{c['agree']:.3f} ({c['agree_confident']:.3f}, n={c['confident_n']})  {c['kl']:.2f}", flush=True)
+    (OUT / f"matched_{args.band}.json").write_text(json.dumps(results, indent=1))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stage", nargs="+", default=["corpus", "fit", "signatures"],
-                        choices=["corpus", "fit", "signatures", "twohop", "ablate"])
+                        choices=["corpus", "fit", "signatures", "twohop", "ablate", "matched"])
     parser.add_argument("--model", default=MODEL_ID)
     parser.add_argument("--n-fit", type=int, default=128)
     parser.add_argument("--n-heldout", type=int, default=64)
@@ -362,7 +415,7 @@ def main():
     model = Steerable(args.model)
     print(f"Device: {model.device}, layers: {model.n_layers}", flush=True)
     stages = {"corpus": stage_corpus, "fit": stage_fit, "signatures": stage_signatures,
-              "twohop": stage_twohop, "ablate": stage_ablate}
+              "twohop": stage_twohop, "ablate": stage_ablate, "matched": stage_matched}
     for s in args.stage:
         stages[s](model, args)
 
