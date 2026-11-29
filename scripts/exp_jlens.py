@@ -184,25 +184,39 @@ def load_items(tok):
     return kept
 
 
-@torch.no_grad()
-def score(model, prompt, cands, edits=None):
-    """Summed log-probability of each candidate continuation ' <cand>' after the prompt, under optional edits.
-
-    `edits` maps layer -> function(h) -> h. Returns the scores and the full logits (for ablation exclusions)."""
+def encode(model, prompt, cands):
+    """Right-padded batch of prompt + ' <cand>' for every candidate, the prompt length and the token lists."""
     tok = model.tok
     n_prompt = len(tok(prompt, add_special_tokens=False)["input_ids"])
     seqs = [tok(prompt + " " + c, add_special_tokens=False)["input_ids"] for c in cands]
     width = max(len(x) for x in seqs)
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     ids = torch.tensor([x + [pad] * (width - len(x)) for x in seqs], device=model.device)
+    return ids, n_prompt, seqs
+
+
+@torch.no_grad()
+def score(model, prompt, cands, edits=None):
+    """Summed log-probability of each candidate continuation ' <cand>' after the prompt, under optional edits.
+
+    Only the answer positions get logits (logits_to_keep), so a batch never materialises the full
+    positions x 248k-vocabulary tensor. `edits` maps layer -> function(h) -> h."""
+    ids, n_prompt, seqs = encode(model, prompt, cands)
+    keep = ids.shape[1] - n_prompt + 1                       # positions n_prompt-1 .. end
     layers, _, _ = decoder_parts(model.model)
     with edit_layers(layers, edits or {}):
-        logits = model.model(input_ids=ids, use_cache=False).logits.float()
+        logits = model.model(input_ids=ids, use_cache=False, logits_to_keep=keep).logits.float()
     logp = logits.log_softmax(-1)
-    out = []
-    for b, x in enumerate(seqs):
-        out.append(sum(float(logp[b, t - 1, x[t]]) for t in range(n_prompt, len(x))))
-    return torch.tensor(out), logits
+    offset = n_prompt - 1
+    return torch.tensor([sum(float(logp[b, t - 1 - offset, x[t]]) for t in range(n_prompt, len(x)))
+                         for b, x in enumerate(seqs)])
+
+
+@torch.no_grad()
+def clean_top10(model, ids):
+    """Clean run's top-10 output tokens at every position (B, T, 10), one sequence at a time."""
+    return torch.stack([model.model(input_ids=row[None], use_cache=False).logits[0].topk(10, -1).indices
+                        for row in ids])
 
 
 def predicted(cands, scores):
@@ -225,7 +239,7 @@ def stage_twohop(model, args):
     for it in items:
         prompt = FEWSHOT + it["prompt"]
         cands = it["cands"]
-        clean, _ = score(model, prompt, cands)
+        clean = score(model, prompt, cands)
         pred = predicted(cands, clean)
         row = {"id": it["id"], "template": it["template"], "clean_pred": pred,
                "clean_correct": pred in it["answers"]}
@@ -242,11 +256,11 @@ def stage_twohop(model, args):
             row[f"rank_{name}"] = ranks
         for name, L in lens.items():
             for alpha in args.alphas:
-                sw, _ = score(model, prompt, cands, {l: L.swap_edit(l, it["s"], it["t"], alpha) for l in band})
+                sw = score(model, prompt, cands, {l: L.swap_edit(l, it["s"], it["t"], alpha) for l in band})
                 row[f"swap_{name}_a{alpha}_pred"] = predicted(cands, sw)
                 row[f"swap_{name}_a{alpha}"] = predicted(cands, sw) in it["swap_answers"]
                 a, b = it["ctrl"]
-                ct, _ = score(model, prompt, cands, {l: L.swap_edit(l, a, b, alpha) for l in band})
+                ct = score(model, prompt, cands, {l: L.swap_edit(l, a, b, alpha) for l in band})
                 row[f"ctrl_{name}_a{alpha}_unchanged"] = predicted(cands, ct) == pred
         rows.append(row)
         top = max(args.alphas)
@@ -294,30 +308,30 @@ def stage_ablate(model, args):
     items = load_items(model.tok)
     corpus = torch.load(OUT / "corpus.pt")["heldout"][:args.n_sig]
 
-    def edits_for(layers, mode, clean_logits):
-        exclude = clean_logits.topk(10, -1).indices
+    def edits_for(layers, mode, exclude):
         gen = torch.Generator().manual_seed(0) if mode == "random" else None
         return {l: ablation_edit(lens, l, exclude, args.k, gen) for l in layers}
 
     clean_items = []
     for it in items:
         prompt = FEWSHOT + it["prompt"]
-        sc, logits = score(model, prompt, it["cands"])
+        sc = score(model, prompt, it["cands"])
         if predicted(it["cands"], sc) in it["answers"]:
-            clean_items.append((it, prompt, logits))
+            clean_items.append((it, prompt, clean_top10(model, encode(model, prompt, it["cands"])[0])))
     results = {}
     for strength, layers in strengths.items():
         for mode in ("jspace", "random"):
             correct = 0
-            for it, prompt, logits in clean_items:
-                sc, _ = score(model, prompt, it["cands"], edits_for(layers, mode, logits))
+            for it, prompt, exclude in clean_items:
+                sc = score(model, prompt, it["cands"], edits_for(layers, mode, exclude))
                 correct += predicted(it["cands"], sc) in it["answers"]
             agree = n = 0
             for ids in corpus:
                 x = ids[None].to(model.device)
-                clean = model.model(input_ids=x, use_cache=False).logits.float()
-                with edit_layers(layers_all, edits_for(layers, mode, clean)):
-                    out = model.model(input_ids=x, use_cache=False).logits.float()
+                clean = model.model(input_ids=x, use_cache=False).logits
+                exclude = clean.topk(10, -1).indices
+                with edit_layers(layers_all, edits_for(layers, mode, exclude)):
+                    out = model.model(input_ids=x, use_cache=False).logits
                 agree += (clean.argmax(-1) == out.argmax(-1)).sum().item()
                 n += clean.shape[1]
             total = len(clean_items)
