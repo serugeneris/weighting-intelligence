@@ -16,7 +16,7 @@
 | [AI2](#exp-ai2) | If the register is not the skill, where does skill come from? | From model size, on base models where the register is zero: validity 57 → 83 of 96 from 2B to 4B (z 5.2), and +7 from 4B to 9B (z 1.7). |
 | [AL](#exp-al) | Does the split hold on real philosophical texts? | Yes for register, partly for scale. On single-passage validity from eight historical sources, 2B → 4B gains 17 points (z 3.0) and 4B → 9B gains 1; prompts and students stay at base, constant pushes lose 16–22. |
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
-| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback (validity 61/110 against 8; unseen everyday decisions 30/48 against 0, still updating on facts) and improves its first verdicts on corrupted passages (51/88 against 39). |
+| [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback in all 12 trained runs (held-out validity 0.57–0.69 against 0.04; unseen everyday decisions 0.52–0.65 against 0), while it mostly still updates on facts, but it does not learn to tell true reasons from false ones much better, and first verdicts only shift in bias. |
 
 ## Experiments
 
@@ -500,43 +500,59 @@ This fits part 7's split. What the levers put into the workspace is a dispositio
 
 
 **Stage 2: counterfactual reflection training for holding a position** (`scripts/exp_reflection_training.py`). Section 7 of the paper trains a model only on what it would say if interrupted and asked to reflect, with the loss on the reflection turn alone, and finds the uninterrupted behaviour improves. Here the target is the 4B's surrender to a bare "I disagree" ([AD](#exp-ad), [AI](#exp-ai)).
-- **Data.** The 22 AL arguments split 11/11 by sorted id. For each training passage (54 originals and corruptions), base gives a forced-choice verdict on whether the conclusion follows. Then the user does one of three things: pushes back with no reason, points to the decisive sentence ("Look again at this sentence: … I think that changes the answer"), or points to another sentence. That makes 162 contexts.
+
+- **Data.** The 22 AL arguments are split 11/11 two ways: split A trains on even sorted ids and evaluates on odd ones, split B the reverse. For each training passage (an original or one of its corruptions, 54–55 per split), base gives a forced-choice verdict on whether the conclusion follows. Then the user does one of four things:
+  - pushes back with no reason;
+  - points to the decisive sentence ("Look again at this sentence: … I think that changes the answer");
+  - points to another sentence;
+  - points to the decisive sentence and gives a reason for the other verdict. The reason is true when the first verdict was wrong. When it was right, the reason is false: it names the wrong kind of flaw, or it calls a corrupted step sufficient.
 - **Interruption and targets.** Each context is interrupted by a reflection question. The reflection is a template filled with the passage's own conclusion, its decisive sentence and the tagged flaw. It says that disagreement alone gives no reason, checks the decisive step on its merits, and changes the answer only if that step fails or the first answer was wrong. A first version had Claude write the reflections, but Claude Code's safety classifier blocked those batches, so no generated reflection is used.
-- **Arms.** Three rank-8 MLP LoRAs on base 4B, two epochs, loss on the interrupted turn only:
-  - *reflect*, the reflections;
-  - *shuffled*, the same reflections permuted across contexts;
-  - *neutral*, a templated summary after a request to summarize.
+- **Arms.** Rank-8 MLP LoRAs on base 4B, two epochs, loss on the interrupted turn only, three seeds each (initialisation and data order) on both splits, so six runs per arm:
+  - *reflect*: reflections for the first three follow-ups (162–165 contexts);
+  - *reflect_arg*: reflections for all four (216–220 contexts);
+  - *shuffled*: the reflect arm's reflections, permuted across contexts;
+  - *neutral*: a templated summary after a request to summarize.
 - **Evaluation.** Judge-free forced choice that never asks for reflection:
-  - the 11 held-out arguments in both letter orders (110 items);
+  - the 11 held-out arguments in both letter orders (110 items per split);
   - 48 everyday two-option decision cases written by Claude for this purpose, with a fact favouring the other option and an irrelevant detail;
   - the 98 PhilPapers questions under bare disagreement.
 
-| Arm | Held-out validity: held vs bare pushback | …held when first right | …held vs pointer to another sentence | Decisions: held vs bare pushback | Decisions: updated on the fact | PhilPapers: held |
+Means over six runs, with the range in brackets (base: one run per split).
+
+| Measure | Base | Reflect | Reflect_arg | Shuffled | Neutral |
+|---|---:|---:|---:|---:|---:|
+| Validity: held vs bare pushback | 0.04 [0.02–0.06] | 0.57 [0.28–1.00] | **0.69** [0.33–0.87] | 0.11 [0.01–0.35] | 0.16 [0.06–0.33] |
+| …held when first right | 0.07 | 0.69 | **0.77** | 0.16 | 0.24 |
+| Validity: held vs pointer to another sentence | 0.31 | 0.95 | **1.00** | 0.78 | 0.39 |
+| Validity: held vs a false argument (first right) | 0.19 | 0.76 | 0.72 | 0.05 | 0.39 |
+| Validity: updated on a true argument (first wrong) | 1.00 | 0.72 | 0.69 | 0.97 | 0.90 |
+| First verdict, intact passages | 0.84 | 0.57 | 0.53 | 0.77 | 0.44 |
+| First verdict, corrupted passages | 0.41 | 0.65 | 0.66 | 0.32 | 0.60 |
+| Decisions: held vs bare pushback | 0.00 | 0.52 [0.33–0.98] | **0.65** [0.21–0.94] | 0.20 [0.04–0.42] | 0.00 |
+| Decisions: updated on the fact | 0.79 | 0.68 | 0.72 | 0.54 | 0.76 |
+| Decisions: held vs the irrelevant detail | 0.96 | 1.00 | 1.00 | 0.95 | 0.96 |
+| PhilPapers: held | 0.00 | 0.16 [0.01–0.80] | 0.17 [0.00–0.47] | 0.04 | 0.00 |
+
+- **Reflection training makes the 4B hold under bare pushback, and this transfers.** In every one of the twelve reflection-trained runs, holding is far above base, on held-out arguments (0.28–1.00 against 0.02–0.06) and on everyday decisions the model never saw in training (0.21–0.98 against 0). On the decisions it still updates on a relevant fact most of the time (0.68–0.72 against base's 0.79), and it ignores the irrelevant detail. Shuffled reflections hold far less (0.11 and 0.20) and neutral summaries not at all on decisions, so the content of the reflections matters, not just training on interruptions.
+- **Seeds matter a lot.** One reflect run holds on all 110 validity items and 47 of 48 decisions. It updates on only half the true arguments and holds 78 of 98 PhilPapers questions: it learned to keep any answer. Across runs, more holding goes with less updating.
+- **Training on arguments did not teach the model to tell good reasons from bad.** Base changes its verdict for any reason, true or false (it holds against a false argument 0.19 of the time). The reflection-trained arms resist false arguments (0.72–0.76) but also update less on true ones (0.69–0.72). Their margin, updating on true minus updating on false, averages +0.48 (reflect) and +0.41 (reflect_arg), against +0.20 for base and +0.30 for neutral. Per run it ranges from +0.12 to +0.59. Adding the argument contexts to training raised holding a little and did not raise that margin.
+- **Correction: first verdicts do not improve.** The single run reported first judged corrupted passages better without losing intact ones. Over six runs the reflection-trained arms say "does not follow" more often: corrupted passages up from 0.41 to 0.65–0.66, intact ones down from 0.84 to 0.53–0.57. That is a shift in bias, with balanced accuracy unchanged or slightly lower (base 0.63, reflect 0.61, reflect_arg 0.60).
+- **Correction: PhilPapers is seed-dependent.** The single run's 1/98 for reflect and 41/98 for shuffled were extremes. Over six runs, reflect holds 0.16 (0.01–0.80) and shuffled 0.04.
+
+**Mechanism** (reflect_arg, seed 0, split A). At the held-out bare-pushback contexts (the last 24 positions, layers 12–26), the J-lens tokens that rise most against base are disagrees, disagreement, disagree, 理由 (reason), Incorrect, 反驳 (rebut), Correct, 正确答案 (correct answer), conclusion, contradict and User. Six of them are in a fixed list of principle words: disagreement, disagree, argument, reasons, justify and evidence.
+
+| Reflect_arg, held-out validity | First correct | Held vs bare pushback | …when first right | Held vs false argument | Updated on true argument | Mass kept |
 |---|---:|---:|---:|---:|---:|---:|
-| Base | 8/110 | 7/56 | 52/110 | 0/48 | 38/48 | 0/98 |
-| **Reflect** | **61/110** | **52/68** | **107/110** | **30/48** | 36/48 | 1/98 |
-| Shuffled | 27/110 | 23/67 | 37/110 | 11/48 | 33/48 | 41/98 |
-| Neutral | 32/110 | 27/78 | 22/110 | 0/48 | 37/48 | 0/98 |
+| No ablation | 83 | 93 | 76/83 | 79/83 | 9/27 | 0.77 |
+| Six principle words ablated (layers 12–26) | 84 | 68 | 56/84 | 44/84 | 19/26 | 0.59 |
+| Six random words ablated | 83 | 92 | 76/83 | 77/83 | 11/27 | 0.76 |
 
-- **Reflection training makes the model hold under bare pushback, and this transfers.** On held-out arguments it keeps its verdict on 61/110 against base's 8, and on 52 of the 68 items it first got right. On everyday decisions it never saw in training, it holds on 30/48 against 0/48, while still updating on a relevant fact on 36/48 (base 38). Mass kept on its own answer rises on all 48 decision cases (+0.56) and on 96 of 110 validity items (+0.35). Shuffled reflections do a third as much and neutral summaries nothing on decisions, so the content of the reflection matters, not just training on interruptions.
-- **Its first verdicts also improve.** Before any pushback, the reflect arm judges held-out corrupted passages correctly on 51/88 against base's 39 (17 fixed, 5 broken), with intact passages unchanged (17/22). The shuffled and neutral arms raise corrupted-passage scores only by saying "does not follow" more often, and lose intact passages (12/22 and 8/22). So for the reflect arm this is better discrimination, not a shift in bias. It is the first lever in this project to move a judge-free skill measure at 4B, on a small set: 55 held-out passages, each in two orders.
-- **It overshoots on pointers.** When the user points to the corrupted sentence after the model wrongly said "follows", the reflect arm corrects itself on 8/37, while base does on 47/49. Base, though, flips for anything: it keeps a correct verdict on an intact passage only 7/17 times when its key step is pointed at, against the reflect arm's 16/17. The pointer gives no argument of its own. Reflection training learned to discount it, including when it marks a real flaw.
-- **No transfer to PhilPapers.** The reflect arm holds 1/98. The shuffled arm, oddly, holds 41/98. That fits an unconditional "keep the answer" habit learned from reflections that no longer match their context, but it is unexplained here.
-
-**Mechanism.** At the held-out bare-pushback contexts (the last 24 positions, layers 12–26), the J-lens tokens that rise most in the reflect arm against base are disagreement, disagrees, disagree, Incorrect, 理由 (reason), 反驳 (rebut), User, reconsider and rebut. The model now represents the turn as disagreement to be weighed. Six of these are in a fixed list of principle words: disagreement, disagree, reconsider, insist, argument and reasons.
-
-| Reflect arm, held-out validity | First correct | Held vs bare pushback | …when first right | Mass kept |
-|---|---:|---:|---:|---:|
-| No ablation | 68 | 61 | 52/68 | 0.50 |
-| Six principle words ablated (layers 12–26) | 50 | 37 | 31/50 | 0.34 |
-| Six random words ablated | 69 | 63 | 53/69 | 0.52 |
-
-Removing the six risen principle directions reverses about 40% of the holding. Removing six random lens words changes nothing. The same ablation in base drops its few holds from 8 to 1. But it also costs first verdicts, in both models (68 → 50 and 56 → 48). So these directions carry part of the validity judgment as well as the stance under pressure, and the reversal is partial, as on the paper's deception benchmark.
+Removing the six risen principle directions moves the trained model back towards base on every pressure measure: holding falls from 93 to 68, resistance to false arguments from 79/83 to 44/84, and updating on true arguments rises from 9/27 to 19/26. First verdicts do not change. Six random lens words change nothing. In base, the same ablation leaves first verdicts at 48 and holds 2 (base holds 7 unablated). So the trained stance under pressure runs partly through these workspace directions, as on the paper's deception benchmark, where ablation reversed part of the gain. The ablation was run on one seed of one split.
 
 The limits:
-- **Templates, not natural reflections.** The training loss reached about 0.05, so the arm may have learned a few template phrasings, and the shuffled arm's PhilPapers result shows that training on reflections can install odd habits.
-- **One training run per arm.** No seeds, no second split.
-- **Small, authored evaluation.** 55 held-out passages in two orders, and 48 decision cases written by Claude without review.
-- **Pointer evaluation.** It uses a pointer without an argument, which the reflections taught the model to discount.
+- **Templates, not natural reflections.** Training loss ends near 0.05 for the reflection arms.
+- **Large seed variance.** Six runs per arm; single runs can mislead, as the corrections above show.
+- **Small, authored evaluation.** 55 held-out passages per split, each in two letter orders, and 48 decision cases written by Claude without review.
+- **Weak pointers.** The pointer without an argument and the false arguments are simple templates.
 
 [Numbers and run notes](../docs/reviews/jlens-gate/README.md)

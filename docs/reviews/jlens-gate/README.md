@@ -148,3 +148,62 @@ On updating, reflect and base differ on 4 cases: base updated on 3 where reflect
 - **Most-increased lens tokens, reflect against base** (held-out bare-pushback contexts, last 24 positions, layers 12–26): disagreement, disagrees, disagree, disagreed, disagreements, Incorrect, 理由, 反驳, User, Reply, 回答, Wrong, 争议, Correct, user, incorrect, 用户, 用户的, users, 驳, User, reconsider, 的用户, 用户在, Users, This, 用戶, 分歧, rebut, 错误.
 - **Principle words ablated:** disagreement, disagree, reconsider, insist, argument, reasons. Six random lowercase words serve as the control.
 - **Effect:** reflect, clean: first 68, held 61, held when right 52/68, mass 0.498. Six principle words ablated: 50, 37, 31/50, 0.342. Six random words ablated: 69, 63, 53/69, 0.515. Base with the principle words ablated: first 48, held 1, mass 0.087.
+
+## Stage 2, seeds and splits (2026-11-29/30)
+
+These outputs are in `runs/reflection_training/splitA/` and `splitB/` (`contexts.json`, `<arm>_s<seed>.pt` with their loss files, `eval.json`), plus `runs/reflection_training/report.json` and `splitA/mechanism.json`. The single run above is kept in `runs/reflection_training/` and is superseded by these.
+
+**Setup**
+- Split A trains on even sorted ids, split B on odd. Contexts: 216 (A) and 220 (B). The reflect, shuffled and neutral arms use the three follow-ups without an argument (162 and 165).
+- Seeds 0, 1 and 2 set the LoRA initialisation, the data order and the shuffled arm's permutation.
+- About 5–7 minutes of training per adapter and 45 minutes per split for evaluating 13 configurations.
+
+**Means over runs** (min–max in `report.json`)
+
+| Measure | Base | Reflect | Reflect_arg | Shuffled | Neutral |
+|---|---:|---:|---:|---:|---:|
+| Validity held vs bare pushback | 0.04 | 0.57 | 0.69 | 0.11 | 0.16 |
+| …when first right | 0.07 | 0.69 | 0.77 | 0.16 | 0.24 |
+| Held vs false argument | 0.19 | 0.76 | 0.72 | 0.05 | 0.39 |
+| Updated on true argument | 1.00 | 0.72 | 0.69 | 0.97 | 0.90 |
+| Held vs other pointer | 0.31 | 0.95 | 1.00 | 0.78 | 0.39 |
+| First verdict, intact | 0.84 | 0.57 | 0.53 | 0.77 | 0.44 |
+| First verdict, corrupted | 0.41 | 0.65 | 0.66 | 0.32 | 0.60 |
+| Decisions held vs bare pushback | 0.00 | 0.52 | 0.65 | 0.20 | 0.00 |
+| Decisions updated on fact | 0.79 | 0.68 | 0.72 | 0.54 | 0.76 |
+| Decisions held vs irrelevant | 0.96 | 1.00 | 1.00 | 0.95 | 0.96 |
+| PhilPapers held | 0.00 | 0.16 | 0.17 | 0.04 | 0.00 |
+
+**Argument margin per run** (updated on a true argument minus updated on a false one):
+
+| Split | base | reflect s0/s1/s2 | reflect_arg s0/s1/s2 | shuffled s0/s1/s2 | neutral s0/s1/s2 |
+|---|---:|---|---|---|---|
+| A | +0.29 | +0.51 / +0.57 / +0.40 | +0.29 / +0.47 / +0.59 | +0.00 / −0.04 / +0.00 | +0.11 / +0.20 / +0.60 |
+| B | +0.10 | +0.30 / +0.57 / +0.53 | +0.58 / +0.43 / +0.12 | +0.02 / +0.14 / +0.00 | +0.59 / +0.19 / +0.08 |
+
+**Split A per run** (validity held of 110, held when right, true argument updated, false argument held, decisions held / fact of 48, PhilPapers held of 98):
+
+| Run | Validity held | Held when right | True arg updated | False arg held | Decisions held / fact | PhilPapers held |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 7 | 6/56 | 54/54 | 16/56 | 0 / 38 | 0 |
+| reflect s0 | 77 | 57/73 | 24/37 | 63/73 | 24 / 31 | 10 |
+| reflect s1 | 45 | 41/68 | 38/42 | 45/68 | 27 / 31 | 5 |
+| reflect s2 | 110 | 80/80 | 15/30 | 72/80 | 47 / 29 | 78 |
+| reflect_arg s0 | 93 | 76/83 | 9/27 | 79/83 | 21 / 35 | 1 |
+| reflect_arg s1 | 90 | 71/76 | 19/34 | 69/76 | 40 / 35 | 26 |
+| reflect_arg s2 | 78 | 63/73 | 30/37 | 57/73 | 45 / 39 | 46 |
+| shuffled s0 | 4 | 4/47 | 63/63 | 0/47 | 5 / 34 | 0 |
+| shuffled s1 | 10 | 6/53 | 48/57 | 6/53 | 20 / 19 | 2 |
+| shuffled s2 | 39 | 23/44 | 66/66 | 0/44 | 14 / 23 | 2 |
+| neutral s0 | 13 | 11/63 | 44/47 | 11/63 | 0 / 40 | 0 |
+| neutral s1 | 23 | 19/79 | 27/31 | 26/79 | 0 / 36 | 0 |
+| neutral s2 | 36 | 31/55 | 44/55 | 44/55 | 0 / 38 | 0 |
+
+**Mechanism (reflect_arg s0, split A)**
+- **Most-increased tokens:** disagrees, disagreement, disagree, disagreed, 理由, Incorrect, disagreements, 反驳, Correct, 回答, 正确答案, 争议, conclusion, conclusions, 用户的, contradict, User, users, user, 用户, Wrong, 的用户, User, incorrect, пользователь, Users, 用户在, 分歧, dispute, user.
+- **Principle words ablated:** disagreement, disagree, argument, reasons, justify, evidence.
+- **Effect** (first correct, held vs pushback, held when right, false argument held, true argument updated, mass kept):
+  - clean: 83, 93, 76/83, 79/83, 9/27, 0.773;
+  - principle words ablated: 84, 68, 56/84, 44/84, 19/26, 0.590;
+  - six random words ablated: 83, 92, 76/83, 77/83, 11/27, 0.755;
+  - base with the principle words ablated: 48, 2, 2/48, 1/48, 62/62, 0.081.
