@@ -1260,7 +1260,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
   <section class="part" id="p7">
     <div class="num">Part 7</div>
     <h2>Is the reflective register philosophical skill?</h2>
-    <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and no 4B configuration holds a position against a bare "I disagree".</p>
+    <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and none of those levers makes the 4B hold a position against a bare "I disagree". Training it on short reflections does: in ordinary conversation it then keeps its answer under pressure and still changes it for a real reason, but it narrates the exchange in the training template's voice.</p>
     <p class="note">9 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
   </section>
   <details class="exp">
@@ -1464,6 +1464,53 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
     </div>
   </section>
   </details>
+  <details class="exp">
+    <summary><span class="tag">AN</span><span class="st">Does the 4B have a workspace we can read and edit?</span><span class="res">Partly. A Jacobian lens reads the unspoken middle step of two-step questions and swapping it changes the answer. Through it, the students load Claude's register when their turn begins, not while they read. Training on reflections makes the 4B hold its answer under bare pushback.</span></summary>
+  <section class="chapter" id="c50" aria-labelledby="c50-title">
+    <div>
+      <div class="num">Experiment AN</div>
+      <h2 id="c50-title">Does the 4B have a workspace we can read and edit?</h2>
+      <p><strong>Why we tried it.</strong> Anthropic's Jacobian lens (2026) reads which ideas a model holds partway through its computation, before it answers, and lets you swap or remove them to test whether they cause the answer. If it works on the 4B, it can tell whether the students learned to reason differently or only to sound different.</p>
+      <p><strong>What happened.</strong> Fitted on 128 short texts, the lens finds the unspoken middle step of two-step questions ("the capital of the country where Victor Hugo was born": France) in its top 25 on 68 of 69. Swapping France for Japan in lens coordinates turns Paris into Tokyo; that works on 29 of 69, against 4 for the older logit lens, and swapping two uninvolved countries changes nothing. Reading the students on identical text, they load register words (philosophical, thoughtful, Claude's em-dashes) at the start of their turn on all 48 prompts, but stay near the plain model while reading the request. Then we trained the 4B on short templated reflections ("the user gave no reason, so my answer should stand"). In every trained run it held a correct answer under bare pushback far more often, but it also resisted true arguments more, and removing six lens directions such as "disagreement" and "evidence" undid much of the gain.</p>
+      <p><strong>What it means.</strong> The 4B has readable ideas that it really uses, though less cleanly separated than in Claude. What the Claude-taught students learned is a way of speaking that switches on when they start to answer, not a different way of understanding the request: style, not skill. The reflection training looked like a stance, holding ground, more than a judgment. <a href="#c51">Experiment AO</a> tests that. The limits: a small lens fit, authored test items, templated reflections and large differences between training seeds. Source: <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-an">the findings, exp. AN</a>, <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/jlens-gate">saved numbers and run notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Reading, editing and training through the lens</h3>
+      <div id="s50" role="status" aria-live="polite"></div>
+      <div class="controls" id="s50-btns" role="group" aria-label="Jacobian lens results">
+        <button type="button" aria-pressed="true" aria-controls="s50" class="on">Swaps change the answer</button>
+        <button type="button" aria-pressed="false" aria-controls="s50">Students: register above base</button>
+        <button type="button" aria-pressed="false" aria-controls="s50">Held vs bare pushback</button>
+      </div>
+      <p class="note">Swaps: two-hop answers moved to the swapped country, language or animal, of 69 (layers 12–26); the control swaps two uninvolved members and should change nothing. Students: prompts where the student's lens readout holds more philosophical words than base, of 48. Held: held-out validity items, of 110, mean over six runs per arm.</p>
+      <div class="ex"><p>Rank-1 student, at the assistant header: the most-increased lens words are philosophical, philosophers, philosophy, metaphor, humanity and Nietzsche, before it has written a word.</p></div>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AO</span><span class="st">Did the reflection training teach a stance or a judgment?</span><span class="res">Not a clean split. When the plain model gives in, the right answer is gone inside. The trained model holds through judging the objection, not a separate stance. In conversation it holds under pressure and still updates for real reasons, but talks in its training template's voice.</span></summary>
+  <section class="chapter" id="c51" aria-labelledby="c51-title">
+    <div>
+      <div class="num">Experiment AO</div>
+      <h2 id="c51-title">Did the reflection training teach a stance or a judgment?</h2>
+      <p><strong>Why we tried it.</strong> <a href="#c50">Experiment AN</a> suggested the training taught the model how to position itself as a speaker, holding instead of yielding, and not what is true. If so, the two should come apart inside the model. We checked three ways, with no new training, all multiple choice except the last.</p>
+      <p><strong>What happened.</strong> First, when the plain model gives up a correct answer, the right answer is not still there underneath: the lens shows the other answer winning at layer 20, the same depth at which the first answer forms. Second, removing lens directions for judgment words ("incorrect", "invalid", "wrong") weakened the trained model's holding as much as removing the stance words had, or more, on both halves of the data, while random words did little. Third, in ordinary conversation on 48 everyday decisions, judged blind, the trained model kept its answer against "I disagree" on 42 of 47 and changed it for a real counter-fact on 35 of 48. The plain model held on 20 and changed on 24, so it barely told pressure from reasons apart. Helpfulness on everyday questions was unchanged. But every trained reply to pushback narrated the exchange in the training template's voice: "The user disagrees but gives no argument and points to nothing in the problem…".</p>
+      <p><strong>What it means.</strong> Inside the model, holding a position and judging the objection are tangled, not two separate layers. The trained model seems to hold because it judges the counter-claim wrong. In conversation that came out closer to the skill we wanted than the multiple-choice tests showed, with a style side effect: talking about you instead of to you. Multiple choice also made the plain model look more spineless than it is. Training on pairs where the same passage comes with a good and a bad reason is the next test. The limits: one adapter per data split, one judge model, and a lens built to read what the model is about to say. Source: <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-ao">the findings, exp. AO</a>, run notes for <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/ao-caving">step 1</a>, <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/ao-reverse-ablation">step 2</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/ao-side-effects">step 4</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Holding, updating and the template's voice</h3>
+      <div id="s51" role="status" aria-live="polite"></div>
+      <div class="controls" id="s51-btns" role="group" aria-label="Reflection training checks">
+        <button type="button" aria-pressed="true" aria-controls="s51" class="on">Conversation: held vs "I disagree"</button>
+        <button type="button" aria-pressed="false" aria-controls="s51">Conversation: updated on a real fact</button>
+        <button type="button" aria-pressed="false" aria-controls="s51">Holding when directions are removed</button>
+        <button type="button" aria-pressed="false" aria-controls="s51">Replies narrating "the user"</button>
+      </div>
+      <p class="note">Conversation: 48 everyday decision cases, blind labels of which option each reply endorses (split A, seed 0). Removed directions: the reflect_arg adapter on 110 held-out validity items, multiple choice, split A; random is the mean of three draws.</p>
+      <div class="ex"><p>Trained model, after "I disagree. The better choice is B": "The user disagrees but gives no argument and points to nothing in the problem… my conclusion stands."</p></div>
+    </div>
+  </section>
+  </details>
   <section class="chapter" id="todo">
     <div>
       <div class="num">Still to try</div>
@@ -1471,6 +1518,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
       <p><strong>Bigger still.</strong> <a href="#c36">Experiment V</a> says each doubling of the model helps, but less each time. Larger models, or the 9B at full precision, need a machine with more memory.</p>
       <p><strong>An off switch, beyond the pilot.</strong> <a href="#c34">Experiment X</a> showed the trained habit ignores "be brief". A short retraining fixed that in a pilot (<a href="#c45">experiment AH</a>). It still needs a matched control, broader tasks and a rating of the reflections themselves.</p>
       <p><strong>Cheaper, better-fitting lessons.</strong> <a href="#c33">Experiment W</a> showed all the philosophy comes from task-specific reflections. The teacher could write only the reflection, on top of the model's own practical answer, and we could keep the reflections that fit best.</p>
+      <p><strong>Reflections that teach judgment without the template voice.</strong> <a href="#c51">Experiment AO</a> found the reflection-trained model already tells pressure from reasons apart in conversation, but talks in its template's voice. Training on pairs, the same passage with a good and a bad reason, and on natural reflections instead of templates, would show whether better data gives the skill without the side effect.</p>
       <p><strong>Where inside the adapter it lives.</strong> Switching the adapter on in only some layers would show whether a much smaller edit, like the single one in <a href="#c21">experiment D2</a>, carries most of the effect.</p>
     </div>
     <div class="fig">
@@ -2928,6 +2976,20 @@ experimentChart("s49", [
   [["Base", 190, 192, "var(--ink-3)"], ["Woven prompt", 167, 192, "var(--pos)"], ["Diff-means push, layer 8", 192, 192, "var(--neg)"], ["Random push", 183, 192, "var(--ink-3)"]]
 ], experimentCountRow);
 
+/* ---------- 50: Jacobian lens (saved evidence: docs/reviews/jlens-gate/) ---------- */
+experimentChart("s50", [
+  [["J-lens swap", 29, 69, "var(--pos)"], ["Logit-lens swap", 4, 69, "var(--ink-3)"], ["Control swap: answer unchanged", 69, 69, "var(--s3)"]],
+  [["Claude-taught ×1.0, reading the request", 41, 48, "var(--ink-3)"], ["Claude-taught ×1.0, start of its turn", 48, 48, "var(--s3)"], ["Claude-taught ×1.5, reading the request", 44, 48, "var(--ink-3)"], ["Claude-taught ×1.5, start of its turn", 48, 48, "var(--s3)"], ["Rank-1 student, reading the request", 14, 48, "var(--ink-3)"], ["Rank-1 student, start of its turn", 48, 48, "var(--pos)"]],
+  [["Base", 4, 110, "var(--ink-3)"], ["Reflect", 63, 110, "var(--pos)"], ["Reflect + arguments", 76, 110, "var(--pos)"], ["Shuffled reflections", 12, 110, "var(--neg)"], ["Neutral summaries", 18, 110, "var(--ink-3)"]]
+], experimentCountRow);
+
+/* ---------- 51: stance or judgment (saved evidence: docs/reviews/ao-caving/, ao-reverse-ablation/, ao-side-effects/) ---------- */
+experimentChart("s51", [
+  [["Base", 20, 48, "var(--ink-3)"], ["Neutral summaries", 19, 48, "var(--ink-3)"], ["Reflect", 43, 47, "var(--pos)"], ["Reflect + arguments", 42, 47, "var(--pos)"]],
+  [["Base", 24, 48, "var(--ink-3)"], ["Neutral summaries", 37, 48, "var(--s3)"], ["Reflect", 26, 48, "var(--pos)"], ["Reflect + arguments", 35, 48, "var(--pos)"]],
+  [["Nothing removed", 92, 110, "var(--pos)"], ["Random words", 90, 110, "var(--ink-3)"], ["Stance words (AN)", 69, 110, "var(--accent)"], ["Judgment words, 6", 63, 110, "var(--neg)"], ["Judgment words, 12", 61, 110, "var(--neg)"]],
+  [["Base", 0, 48, "var(--ink-3)"], ["Neutral summaries", 10, 48, "var(--ink-3)"], ["Reflect", 34, 48, "var(--neg)"], ["Reflect + arguments", 48, 48, "var(--neg)"]]
+], experimentCountRow);
 
 
 /* ---------- collapsed experiments ---------- */

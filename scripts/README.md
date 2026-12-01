@@ -65,6 +65,12 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/human_regrade.py` | Builds the blind packet and grading page for a human regrade of AC, and scores an exported grades file against the Claude and Codex labels of AK; see [`docs/reviews/human-regrade/`](../docs/reviews/human-regrade/README.md) |
 | `scripts/exp_real_text.py`, `scripts/exp_real_text_mlx.py`, `scripts/real_text_packets.py` | Experiment AL: corrupted-argument validity and objection–reply matching on public-domain texts (`data/pilot-real-*.json`, `data/sources/`), plus the review and blind-baseline packets |
 | `wi/nla.py`, `scripts/exp_nla.py`, `scripts/exp_nla_validity.py`, `scripts/exp_nla_retention.py`, `scripts/exp_nla_steer.py` | Experiment AM: the Qwen3.5-9B layer-21 natural-language autoencoder in MLX (gate, validity readout, task retention under pushes, AR-derived steering) |
+| `wi/jlens.py`, `scripts/exp_jlens.py` | Experiment AN: the Jacobian lens on Qwen3.5-4B (corpus, fit, layer signatures, two-hop swaps on `data/jlens_twohop.json`, ablation scored two ways) |
+| `scripts/exp_reflection_training.py` | Experiment AN, stage 2: counterfactual reflection training for holding a position (Claude-written cases and reflections, three LoRA arms, judge-free forced-choice evaluation, J-lens mechanism check) |
+| `scripts/exp_jlens_student.py` | Experiment AN, stage 1: J-lens readouts of base, the woven prompt and the students on identical tokens (user request, header, base answer) |
+| `scripts/exp_ao_caving.py` | Experiment AO, step 1: J-lens and logit-lens readouts at the answer position when base caves to bare pushback, with a first-verdict and a wrong-first control ([write-up](../docs/reviews/ao-caving/README.md)) |
+| `scripts/exp_ao_reverse_ablation.py` | Experiment AO, step 2: J-lens ablation of verdict-content directions (chosen on training arguments) against AN's stance set and random words, on `reflect_arg_s0` and base ([write-up](../docs/reviews/ao-reverse-ablation/README.md)) |
+| `scripts/exp_ao_side_effects.py` | Experiment AO, step 4: free-text pushback and counter-fact replies on the 48 decision cases (blind position labels) and helpfulness on the 48 confirmation prompts, base against the stage 2 adapters ([write-up](../docs/reviews/ao-side-effects/README.md)) |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -145,6 +151,13 @@ git clone https://github.com/benedictbrady/philosophy-bench external/philosophy-
 for ph in acts acts4 probe explain judge analyze; do .venv-mlx/bin/python scripts/exp_nla_validity.py $ph; done
 for ph in calib acts gen explain judge analyze; do .venv-mlx/bin/python scripts/exp_nla_retention.py $ph; done
 for ph in pairs calib ar gen judge analyze; do .venv-mlx/bin/python scripts/exp_nla_steer.py $ph; done
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage corpus fit --n-fit 128 --n-heldout 64 --length 32 --copies 16 --chunk 8   # [exp. AN](../findings/7-register-versus-skill.md#exp-an), ~6 h on MPS
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage signatures --length 32 --n-sig 32 --lag 2
+for b in 12-26 8-20; do PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage twohop --band $b; done
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage ablate matched --band 12-26 --n-sig 16
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_caving --splits A B   # AO step 1, ~2 h on an M3 Pro (needs runs/jlens/J.pt)
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_reverse_ablation --split A   # AO step 2, ~1.5 h per split (needs the AN adapters); repeat with --split B
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_side_effects --stage gen && .venv/bin/python -m scripts.exp_ao_side_effects --stage judge report   # AO step 4, ~50 min generation + judge via claude -p
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```
