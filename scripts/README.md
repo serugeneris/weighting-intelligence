@@ -68,6 +68,8 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `wi/jlens.py`, `scripts/exp_jlens.py` | Experiment AN: the Jacobian lens on Qwen3.5-4B (corpus, fit, layer signatures, two-hop swaps on `data/jlens_twohop.json`, ablation scored two ways) |
 | `scripts/exp_reflection_training.py` | Experiment AN, stage 2: counterfactual reflection training for holding a position (Claude-written cases and reflections, three LoRA arms, judge-free forced-choice evaluation, J-lens mechanism check) |
 | `scripts/exp_jlens_student.py` | Experiment AN, stage 1: J-lens readouts of base, the woven prompt and the students on identical tokens (user request, header, base answer) |
+| `scripts/exp_ao_caving.py` | Experiment AO, step 1: J-lens and logit-lens readouts at the answer position when base caves to bare pushback, with a first-verdict and a wrong-first control ([write-up](../docs/reviews/ao-caving/README.md)) |
+| `scripts/exp_ao_reverse_ablation.py` | Experiment AO, step 2: J-lens ablation of verdict-content directions (chosen on training arguments) against AN's stance set and random words, on `reflect_arg_s0` and base ([write-up](../docs/reviews/ao-reverse-ablation/README.md)) |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -152,6 +154,8 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage corp
 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage signatures --length 32 --n-sig 32 --lag 2
 for b in 12-26 8-20; do PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage twohop --band $b; done
 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage ablate matched --band 12-26 --n-sig 16
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_caving --splits A B   # AO step 1, ~2 h on an M3 Pro (needs runs/jlens/J.pt)
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_reverse_ablation --split A   # AO step 2, ~1.5 h per split (needs the AN adapters); repeat with --split B
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```
