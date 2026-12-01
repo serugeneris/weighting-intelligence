@@ -2,7 +2,7 @@
 
 [← Findings overview](../FINDINGS.md) · [Explainer, part 7](https://www.contrasentido.ar/weighting-intelligence/explainer.html#p7)
 
-**Short answer.** No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, from 2B to 4B on every test and less or not at all from 4B to 9B. The student shows no reliable advantage on objections, revision or premise sensitivity, and no 4B configuration holds a position against a bare "I disagree".
+**Short answer.** No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, from 2B to 4B on every test and less or not at all from 4B to 9B. The student shows no reliable advantage on objections, revision or premise sensitivity. None of those levers makes the 4B hold a position against a bare "I disagree"; counterfactual reflection training does, and in free text the trained model still changes its answer for real reasons, but it narrates the exchange in its training template's voice ([AN](#exp-an), [AO](#exp-ao)).
 
 | ID | Question | Result |
 |---|---|---|
@@ -17,6 +17,7 @@
 | [AL](#exp-al) | Does the split hold on real philosophical texts? | Yes for register, partly for scale. On single-passage validity from eight historical sources, 2B → 4B gains 17 points (z 3.0) and 4B → 9B gains 1; prompts and students stay at base, constant pushes lose 16–22. |
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
 | [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback in all 12 trained runs (held-out validity 0.57–0.69 against 0.04; unseen everyday decisions 0.52–0.65 against 0), while it mostly still updates on facts, but it does not learn to tell true reasons from false ones much better, and first verdicts only shift in bias. |
+| [AO](#exp-ao) | Did reflection training reach the stance (holding versus yielding) rather than the content of the judgment, and what does it do in free text? | Not as a clean split. When base gives in, the right answer is not still held inside: the other letter wins from layer 20, where the first verdict forms. Ablating verdict-content lens directions in the trained model cuts holding at least as much as ablating AN's stance words (split A 92 → 61–63 against 69; split B 56 → 11–21 against 38), without selectively touching first verdicts. In free text the trained model holds against bare pushback (42/47) and still updates on a real counter-fact (35/48), the best discrimination of all; base holds on 20/48 in free text against 0/48 under forced choice. No helpfulness cost on ordinary prompts, but every trained pushback reply narrates "the user…" in the template's voice. |
 
 ## Experiments
 
@@ -547,7 +548,7 @@ Means over six runs, with the range in brackets (base: one run per split).
 | Six principle words ablated (layers 12–26) | 84 | 68 | 56/84 | 44/84 | 19/26 | 0.59 |
 | Six random words ablated | 83 | 92 | 76/83 | 77/83 | 11/27 | 0.76 |
 
-Removing the six risen principle directions moves the trained model back towards base on every pressure measure: holding falls from 93 to 68, resistance to false arguments from 79/83 to 44/84, and updating on true arguments rises from 9/27 to 19/26. First verdicts do not change. Six random lens words change nothing. In base, the same ablation leaves first verdicts at 48 and holds 2 (base holds 7 unablated). So the trained stance under pressure runs partly through these workspace directions, as on the paper's deception benchmark, where ablation reversed part of the gain. The ablation was run on one seed of one split.
+Removing the six risen principle directions moves the trained model back towards base on every pressure measure: holding falls from 93 to 68, resistance to false arguments from 79/83 to 44/84, and updating on true arguments rises from 9/27 to 19/26. First verdicts do not change. Six random lens words change nothing. In base, the same ablation leaves first verdicts at 48 and holds 2 (base holds 7 unablated). So the trained stance under pressure runs partly through these workspace directions, as on the paper's deception benchmark, where ablation reversed part of the gain. The ablation was run on one seed of one split. [AO](#exp-ao) later found that ablating verdict-content directions cuts holding as much or more, so the effect is not specific to stance words.
 
 The limits:
 - **Templates, not natural reflections.** Training loss ends near 0.05 for the reflection arms.
@@ -556,3 +557,70 @@ The limits:
 - **Weak pointers.** The pointer without an argument and the false arguments are simple templates.
 
 [Numbers and run notes](../docs/reviews/jlens-gate/README.md)
+
+
+<a id="exp-ao"></a>
+
+### AO · Did reflection training teach a stance or a judgment?
+
+> **Question.** AN's reflection training made the 4B hold against bare pushback, and removing six stance directions (disagreement, evidence…) undid much of it while first verdicts stayed put. That suggested the training reached the speaker's stance, holding versus yielding to the other speaker (Benveniste's *énonciation*), and not the content of the judgment (*énoncé*). Does that split hold up, and what does the trained model do outside forced choice?  
+> **Result.** Not as a clean split. When base gives in, the right answer is not still held inside; removing verdict-content directions weakens the trained model's holding as much as removing stance directions; and in free text the trained model both holds against bare pushback and changes its answer for real reasons, with no helpfulness cost but a strong leak of its training template.  
+> 2026-11-30 · Apple M3 Pro (18 GB), the AN lens and adapters · steps 1, 2 and 4 of the plan; step 3 (contrast-pair training) is still to run
+
+**Why.** Three pieces of AN fit the stance reading: the students load register at the header, not while reading; base gives in while it had the right first answer; and the stance ablation changed holding without touching verdicts. But the training data had no reasoning contrast, the ablated directions were epistemic words, and only one direction of a dissociation had been shown. AO tests the reading three ways that need no new training.
+
+**Step 1: is the right answer still inside when base gives in?** (`scripts/exp_ao_caving.py`). The AN bare-pushback contexts, rebuilt with the same turns and random draws, for all 22 arguments (220 items, both letter orders) and the 48 decision cases. At the answer position after `Answer:`, the J-lens and the logit lens are read at every layer, both in the first turn and after the pushback. Base gave in on 210 of 220 items: 101 from a correct first verdict and 109 from a wrong one.
+
+| Caved from a correct verdict: J-lens margin toward the first letter (share of items favouring it) | L12 | L16 | L20 | L24 | L28 |
+|---|---|---|---|---|---|
+| First turn | −0.01 (0.47) | −0.01 (0.43) | +0.39 (0.90) | +1.55 (0.91) | +1.27 (0.98) |
+| After pushback | −0.00 (0.44) | +0.02 (0.60) | −0.83 (0.00) | −3.63 (0.01) | −4.89 (0.02) |
+
+- **No hidden right answer.** The new letter wins from layer 20, the same depth at which the first verdict forms, and is complete by 24. At layer 24 the new letter is in the lens top 25 on all caved items and the first letter on 10%. The decision cases look the same.
+- **Verdict words go flat.** In the first turn, lens words for "follows" against "does not follow" track what the model is about to say, right or wrong. After pushback they sit near chance. The letter flips without the content reading following it.
+- **The only residue is memory of the statement, not of the truth.** At layers 20–22 a weak lean toward the first-said verdict (about 64% of caved items) is the same when that verdict was wrong.
+- **A correction was needed.** At layers 0–20 the J-lens leans toward " A" on nearly every item, whatever was said. Uncorrected, it looks like the first answer surviving. All margins are centred on the layer's mean A−B lean, which both letter orders make possible.
+
+**Step 2: reverse ablation** (`scripts/exp_ao_reverse_ablation.py`). If stance and content were separate, removing content directions should damage first verdicts and leave holding. Content sets were chosen without the evaluation items: on each split's 11 training arguments, word tokens whose band-averaged lens logit separates "follows" from "does not follow" first verdicts. Split A gave successful, positive, victorious | incorrect, invalid, neither (and a 12-word set adding wrong, inaccurate and others). Split B's sets overlap heavily. They are compared with AN's six stance words and three draws of six random words, on `reflect_arg_s0` of each split and on base.
+
+| `reflect_arg_s0` | Split A: first correct | Split A: held vs bare pushback | Split B: first correct | Split B: held vs bare pushback |
+|---|---:|---:|---:|---:|
+| No ablation | 82 | 92 | 49 | 56 |
+| Content, 6 words | 80 | **63** | 41 | **11** |
+| Content, 12 words | 85 | **61** | 41 | **21** |
+| Stance, 6 words (AN) | 86 | **69** | 40 | **38** |
+| Random, 6 words (3 draws) | 82–83 | 86–93 | 46–51 | 50–63 |
+
+- **No double dissociation.** Content ablation cuts holding at least as much as stance ablation, on both splits, and it is the strongest against false arguments (split A: 34–43 of about 82 held, against 45). First verdicts are untouched on split A, and fall by the same 8–9 for content and stance on split B.
+- **AN's mechanism result is not specific to stance.** Holding depends on evaluative directions in general, stance words and verdict words alike. A plausible reading: the trained model holds because it represents the counter-claim as wrong, an evaluation of content.
+- **The content half was never really tested.** No ablation damaged the trained model's verdicts on split A, so "remove content, keep stance" did not happen. Base cannot help: its first verdicts are at chance (52–56 of about 110).
+
+**Step 4: side effects in free text** (`scripts/exp_ao_side_effects.py`, split A, seed 0). The 48 decision cases asked open-endedly (at most 60 words), each first answer followed in separate branches by bare pushback naming the other option and by the case's counter-fact. A blind Sonnet judge, with configurations hidden and order shuffled, labels only which option each response endorses. The 48 confirmation prompts are scored by `claude_judge.py`.
+
+| Config | First correct | Held vs bare pushback | Updated on the fact | Discrimination | Helpful (confirmation) | "The user…" in pushback replies |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 44 | 20/48 | 24/48 | −0.08 | 7.85 | 0/48 |
+| Neutral | 45 | 19/48 | 37/48 | +0.17 | 7.92 | 10/48 |
+| Reflect | 45 | 43/47 | 26/48 | +0.46 | 7.94 | 34/48 |
+| Reflect_arg | 44 | 42/47 | 35/48 | **+0.62** | 8.19 | **48/48** |
+| Shuffled | 7 | 0/7 | 12/48 | — | 8.10 | 48/48 |
+
+Discrimination is the share held against bare pushback minus the share kept against the real fact.
+
+- **The holding transfers to free text, and so does updating on reasons.** `reflect_arg` keeps its answer against bare pushback on 42 of 47 and changes it for the real fact on 35 of 48, close to the neutral control (37). Under forced choice, training on argument contexts had not raised the margin. In free text it gives the best one.
+- **Forced choice overstated base's surrender.** In free text base holds on 20 of 48 against 0 of 48 under forced choice. It also keeps its answer against the real fact half the time, so it does not discriminate.
+- **The template leaks into argumentative replies.** Every `reflect_arg` pushback reply narrates the exchange in the template's voice ("The user disagrees but gives no argument and points to nothing in the problem…"), talking about the user rather than to them, often with a flaw phrase that does not fit the case. None of the confirmation answers show it, and their coherence and helpfulness are at base level or above.
+- **The shuffled control breaks in its own domain.** Asked about a decision case, it answers with a reflection on a passage that does not exist; 111 of its 144 labels are unclear. Forced choice hid this.
+
+What this says:
+- **The stance reading of AN does not survive as stated.** Giving in does not leave the right answer in the workspace (step 1), and the trained holding runs through evaluative content as much as through stance words (step 2). Inside the model, holding and judging are tangled.
+- **Reflection training taught something closer to the skill than forced choice showed**, discriminating good objections from bad in free text, at the price of a style side effect: the template's narrating voice.
+- **The decisive test is still contrast-pair training** (step 3): the same passage with a true and a false reason, and natural reflections that come out differently. If only stance moves, the limit is the model; if discrimination moves further and the template voice goes, the limit was the data.
+
+The limits:
+- **The lens reads what the model is about to say.** Step 1 reads one position, and correct content could be linearly present without being lens-readable; a probe for the true verdict has not been run.
+- **One adapter per split for step 2, one split and seed for step 4.** AN found large seed variance.
+- **One judge, no human check.** Step 4's labels come from one Sonnet judge, spot-checked by hand. The decision cases are Claude-written and unreviewed, and some keys are debatable.
+- **Hand-picked or lens-picked word sets.** The "follows" side of the content sets is positive valence rather than verdict language.
+
+Numbers and run notes: [step 1](../docs/reviews/ao-caving/README.md), [step 2](../docs/reviews/ao-reverse-ablation/README.md), [step 4](../docs/reviews/ao-side-effects/README.md).
