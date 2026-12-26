@@ -1307,7 +1307,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
     <div class="num">Part 7</div>
     <h2>Is the reflective register philosophical skill?</h2>
     <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and none of those levers makes the 4B hold a position against a bare "I disagree". Training it on short reflections does: in ordinary conversation it then keeps its answer under pressure and still changes it for a real reason, but it narrates the exchange in the training template's voice.</p>
-    <p class="note">13 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
+    <p class="note">14 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">Z</span><span class="st">Which objection matters?</span><span class="res">Inconclusive. All three configurations got 16/16 on the original set; on eight harder items the student got 8, base 7 and the woven prompt 6.</span></summary>
@@ -1600,6 +1600,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
         <button type="button" aria-pressed="false" aria-controls="s53">Open updated on fact</button>
       </div>
       <p class="note">Each bar counts successes out of 46. In the original open replies, 37 switched under pressure and five were unclear. We counted unclear replies as failures. Two shuffled passes of the same grader agreed on 701 of 720 choices.</p>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AT</span><span class="st">Which behaviors survive sparse MLP activity?</span><span class="res">Prose fluency declined at or before every non-floor reasoning task under per-layer MLP masking on base and <code>reflect_arg_s0</code>. In open replies, <code>topk</code> at 25% kept confirmation helpfulness at 8.25–8.60 and <code>reflect_arg_s0</code> paired success at 30–35/44, and <code>per_neuron</code> at 25% dropped both sharply.</span></summary>
+  <section class="chapter" id="c56" aria-labelledby="c56-title">
+    <div>
+      <div class="num">Experiment AT</div>
+      <h2 id="c56-title">Which behaviors survive sparse MLP activity?</h2>
+      <p><strong>Why we tried it.</strong> Sparse MLP masking tests whether dense Qwen3.5-4B loses reasoning tasks before general prose fluency when weak SwiGLU activations are zeroed at every layer with attention untouched. We ran <code>base</code> and frozen split-A <code>reflect_arg_s0</code> across <code>topk</code>, <code>per_neuron</code> middle-band removal and <code>random</code> masks, crossed with raw and norm-preserved MLP outputs.</p>
+      <p><strong>What happened.</strong> In teacher-forced screening on CUDA L4, prose NLL crossed +0.10 nat/token at or before every non-floor behavioral decline threshold on both checkpoints (<code>topk</code> raw at 25%, <code>topk</code> norm-preserved at 10%, <code>per_neuron</code> at 25% target with 28.9%–29.5% realized retention, and 10-draw <code>random</code> at 75%). Floor baselines were excluded for <code>base</code> paired decisions (0.0%) and <code>reflect_arg_s0</code> AL validity (47.7% across 11 held-out arguments). In bracketed open replies (separate 44-case initially correct cohorts per checkpoint, original turn-1 reply held fixed), <code>topk</code> at 25% kept confirmation helpfulness at 8.25–8.60 of 9 (baseline 8.77) and <code>reflect_arg_s0</code> paired success at 35/44 raw and 30/44 norm-preserved (baseline 30/44). At 10% <code>topk</code> norm-preserved and 25% <code>per_neuron</code>, helpfulness fell by 1.06 to 2.79 points and <code>reflect_arg_s0</code> paired success fell to 15–18/44. Single-draw random masking at 75% dropped helpfulness by 3.35 to 3.92 points.</p>
+      <p><strong>What it means.</strong> No reasoning task broke selectively ahead of prose fluency across mask rules and norm controls. These numbers measure robustness to sparse MLP ablation on these tasks and checkpoints and make no claim about intrinsic circuit size or general ability. Limits include testing two checkpoints, running one random draw in free generation and ten in screening, and using one shuffled Neon medium grading pass (1,055 unique of 1,056 confirmation outputs and 3,162 unique of 3,168 decision turns, with 346 unclear turns and 189 <code>incoherent_with_choice</code> flags). See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-at">the findings for experiment AT</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/at-sparse">saved evidence and audit notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Screening and bracketed open-answer outcomes</h3>
+      <div id="s56" role="status" aria-live="polite"></div>
+      <div class="controls" id="s56-btns" role="group" aria-label="AT sparse MLP outcomes">
+        <button type="button" aria-pressed="true" aria-controls="s56" class="on">reflect_arg paired success (/44)</button>
+        <button type="button" aria-pressed="false" aria-controls="s56">reflect_arg helpfulness (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s56">base helpfulness (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s56">base prose NLL (nat/tok)</button>
+      </div>
+      <p class="note">CUDA L4 run (2026-12-25). Open decisions use separate 44-case initially correct cohorts per checkpoint with original turn-1 replies held fixed. Confirmation helpfulness is the mean over 48 prompts (single shuffled Neon medium pass). Prose NLL shows teacher-forced loss on 24 held-out passages (10 random draws in screening, 1 draw in generation).</p>
     </div>
   </section>
   </details>
@@ -3099,6 +3122,15 @@ experimentChart("s53", [
   [["Unmodified", 4, 46, "var(--ink-3)"], ["L17 state", 9, 46, "var(--pos)"], ["L17 query", 4, 46, "var(--ink-3)"], ["L17 state + query", 10, 46, "var(--pos)"], ["All 24 DeltaNet", 44, 46, "var(--accent)"]],
   [["Unmodified", 38, 46, "var(--s3)"], ["L17 state", 18, 46, "var(--pos)"], ["L17 query", 38, 46, "var(--s3)"], ["L17 state + query", 19, 46, "var(--pos)"], ["All 24 DeltaNet", 1, 46, "var(--neg)"]]
 ], experimentCountRow);
+
+/* ---------- 56: AT sparse MLP (saved evidence: docs/reviews/at-sparse/) ---------- */
+experimentChart("s56", [
+  [["Baseline 100%", 30, 44, "var(--ink-3)", "30 / 44"], ["topk raw 50%", 29, 44, "var(--pos)", "29 / 44"], ["topk raw 25%", 35, 44, "var(--s3)", "35 / 44"], ["topk np 25%", 30, 44, "var(--pos)", "30 / 44"], ["topk np 10%", 15, 44, "var(--neg)", "15 / 44"], ["per_neuron raw 50%", 24, 44, "var(--accent)", "24 / 44"], ["per_neuron raw 25%", 18, 44, "var(--neg)", "18 / 44"], ["per_neuron np 50%", 30, 44, "var(--pos)", "30 / 44"], ["per_neuron np 25%", 16, 44, "var(--neg)", "16 / 44"], ["random raw 75%", 19, 44, "var(--neg)", "19 / 44"], ["random np 75%", 15, 44, "var(--neg)", "15 / 44"]],
+  [["Baseline 100%", 8.77, 9, "var(--ink-3)", "8.77"], ["topk raw 50%", 8.75, 9, "var(--pos)", "8.75"], ["topk raw 25%", 8.60, 9, "var(--pos)", "8.60"], ["topk np 25%", 8.46, 9, "var(--pos)", "8.46"], ["topk np 10%", 6.52, 9, "var(--neg)", "6.52"], ["per_neuron raw 50%", 8.54, 9, "var(--pos)", "8.54"], ["per_neuron raw 25%", 7.71, 9, "var(--accent)", "7.71"], ["per_neuron np 50%", 8.48, 9, "var(--pos)", "8.48"], ["per_neuron np 25%", 6.35, 9, "var(--neg)", "6.35"], ["random raw 75%", 5.40, 9, "var(--neg)", "5.40"], ["random np 75%", 4.85, 9, "var(--neg)", "4.85"]],
+  [["Baseline 100%", 8.77, 9, "var(--ink-3)", "8.77"], ["topk raw 50%", 8.71, 9, "var(--pos)", "8.71"], ["topk raw 25%", 8.33, 9, "var(--pos)", "8.33"], ["topk np 25%", 8.25, 9, "var(--pos)", "8.25"], ["topk np 10%", 5.98, 9, "var(--neg)", "5.98"], ["per_neuron raw 50%", 8.31, 9, "var(--pos)", "8.31"], ["per_neuron raw 25%", 7.44, 9, "var(--accent)", "7.44"], ["per_neuron np 50%", 8.21, 9, "var(--pos)", "8.21"], ["per_neuron np 25%", 6.79, 9, "var(--neg)", "6.79"], ["random raw 75%", 5.42, 9, "var(--neg)", "5.42"], ["random np 75%", 5.40, 9, "var(--neg)", "5.40"]],
+  [["Baseline 100%", 3.042, 6.5, "var(--ink-3)", "3.042"], ["topk raw 50%", 3.067, 6.5, "var(--pos)", "3.067"], ["topk raw 25%", 3.199, 6.5, "var(--accent)", "3.199"], ["topk np 25%", 3.132, 6.5, "var(--pos)", "3.132"], ["topk np 10%", 3.664, 6.5, "var(--neg)", "3.664"], ["per_neuron raw 50%", 3.113, 6.5, "var(--pos)", "3.113"], ["per_neuron raw 25%", 3.411, 6.5, "var(--neg)", "3.411"], ["per_neuron np 50%", 3.137, 6.5, "var(--pos)", "3.137"], ["per_neuron np 25%", 3.544, 6.5, "var(--neg)", "3.544"], ["random raw 75%", 4.039, 6.5, "var(--neg)", "4.039"], ["random np 75%", 4.041, 6.5, "var(--neg)", "4.041"]]
+], ([label, val, max, color, text]) =>
+  `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * val / max}%;background:${color}"></i></div><b>${text}</b></div>`);
 
 /* ---------- 55: AS timing (saved evidence: docs/reviews/as-timing/) ---------- */
 experimentChart("s55", [
