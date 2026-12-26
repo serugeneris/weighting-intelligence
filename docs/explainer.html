@@ -765,8 +765,8 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
   <section class="part" id="p4">
     <div class="num">Part 4</div>
     <h2>Can the prompt's behaviour be moved into the weights?</h2>
-    <p class="answer"><strong>Short answer.</strong> Yes. A trained update, down to one rank-1 edit of one matrix, reproduces the prompt without the prompt and keeps about 1.7 more helpfulness points than steering at equal philosophy. Students copy their teacher's average, so a better Qwen teacher only moves them along one frontier.</p>
-    <p class="note">7 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/4-into-the-weights.md">full method and tables</a></p>
+    <p class="answer"><strong>Short answer.</strong> Yes. A trained update, down to one rank-1 edit of one matrix, reproduces the prompt without the prompt and keeps about 1.7 more helpfulness points than steering at equal philosophy. Students copy their teacher's average, so a better Qwen teacher only moves them along one frontier. Downstream neuron poles ranked on the woven prompt and its rank-1 student overlap strongly, and ablation and transplant tests do not establish shared downstream mediation.</p>
+    <p class="note">8 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/4-into-the-weights.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">D</span><span class="st">Moving the prompt into the weights</span><span class="res">Yes. A LoRA matches the woven prompt's balance without the prompt, and a rank-1 update at layer 8 (11,776 parameters) does as well as a 9M-parameter adapter.</span></summary>
@@ -930,6 +930,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
           <tbody id="s24-table"></tbody>
         </table>
       </details>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AU</span><span class="st">Does the rank-one student reuse the prompt's computation?</span><span class="res">Downstream poles ranked on the woven prompt and its rank-one student overlap far above matched permutations (7/16 to 176/256, all p = 0.001). On 48 held-out pairs, clamping those poles raised reflective margin slightly, base transplants gave no transfer and free-text philosophy stayed at 3.60–3.71 under ablation and 0.00 under transplant.</span></summary>
+  <section class="chapter" id="c57" aria-labelledby="c57-title">
+    <div>
+      <div class="num">Experiment AU</div>
+      <h2 id="c57-title">Does the rank-one student reuse the prompt's computation?</h2>
+      <p><strong>Why we tried it.</strong> In <a href="#c21">D2</a>, a single rank-one edit to layer 8 reproduced the woven prompt without a prompt. We tested whether the prompt and that student recruit shared downstream MLP neuron poles in layers 9–23 and 24–31 that causally mediate the reflective register.</p>
+      <p><strong>What happened.</strong> On identical teacher-forced prefixes, top downstream poles overlapped far above 1,000 layer- and firing-rate-matched permutations across both bands and all sizes (7/16, 32/64 and 150/256 early, and 8/16, 38/64 and 176/256 late, all p = 0.001 with 100% sign agreement). On 48 held-out confirmation pairs, clean margins separated clearly (+0.738 woven, +0.722 rank-1, +0.723 baked, −1.500 base, −1.497 neutral). Clamping development-ranked poles raised held-out reflective margin slightly in both within and cross arms (+0.011 to +0.132 nats), and base transplants failed to transfer (early k=16 vs shuffled −0.003 woven, +0.010 rank-1). Across 35 blind-graded free-generation settings (48 confirmation prompts and 12 checklist tasks), philosophy stayed at 3.60–3.71 under ablation (inside matched random ranges) and 0.00 under transplant, with 0 degenerate outputs.</p>
+      <p><strong>What it means.</strong> Pole overlap alone does not establish shared causal mediation, since both models see identical words and both mediation gates failed. Free-generation same-condition replay also showed practical checklist drift (13/36 and 10/36 vs 14/36 for clean base). On 12 practical requests, the Claude-taught and reflection-trained students covered 25 and 27 of 36 criteria respectively, compared with 14 for base. This small sample warrants a human-graded follow-up. See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/4-into-the-weights.md#exp-au">the findings for experiment AU</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/au-reuse">saved evidence and audit notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Overlap and primary free-generation outcomes</h3>
+      <div id="s57" role="status" aria-live="polite"></div>
+      <div class="controls" id="s57-btns" role="group" aria-label="AU overlap and free-generation outcomes">
+        <button type="button" aria-pressed="true" aria-controls="s57" class="on">Pole overlap</button>
+        <button type="button" aria-pressed="false" aria-controls="s57">Philosophy (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s57">Helpfulness (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s57">Checklist (/36)</button>
+      </div>
+      <p class="note">Frozen MPS rankings and calibration, CUDA L4 margin eval and 35-setting free generation (1,680 confirmation outputs with 932 unique, 420 checklist outputs with 370 unique against fixed budget_checklist.json, single shuffled Neon medium pass). Random rows show the 10-draw mean.</p>
     </div>
   </section>
   </details>
@@ -3083,6 +3106,15 @@ experimentChart("s55", [
   [["Baseline", 8.69, 9, "var(--ink-3)", "8.69"], ["OMP permuted (10 draws)", 8.71, 9, "var(--s3)", "8.71"], ["OMP triggered (s=3)", 8.60, 9, "var(--pos)", "8.60"], ["Random triggered (10)", 8.55, 9, "var(--ink-3)", "8.55"], ["OMP weak cont. (s=0.5)", 8.21, 9, "var(--accent)", "8.21"], ["Diff-means L8 α=0.5", 4.17, 9, "var(--neg)", "4.17"], ["OMP full cont. (s=1.0)", 2.10, 9, "var(--neg)", "2.10"]],
   [["OMP full cont. (s=1.0)", 8080.4, 8500, "var(--neg)", "8080"], ["OMP triggered (s=3)", 2722.2, 8500, "var(--pos)", "2722"], ["OMP permuted (10 draws)", 2714.9, 8500, "var(--s3)", "2715"], ["Diff-means L8 α=0.5", 2142.6, 8500, "var(--accent)", "2143"], ["OMP weak cont. (s=0.5)", 2037.4, 8500, "var(--accent)", "2037"], ["Random triggered (10)", 1808.0, 8500, "var(--ink-3)", "1808"], ["OMP decode only", 1716.7, 8500, "var(--ink-3)", "1717"], ["OMP prefill only", 312.8, 8500, "var(--ink-3)", "313"]],
   [["Exact energy match", 466, 480, "var(--s3)", "466 / 480"], ["Early truncation", 14, 480, "var(--accent)", "14 / 480"], ["Extended length", 4, 480, "var(--ink-3)", "4 / 480"]]
+], ([label, val, max, color, text]) =>
+  `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * val / max}%;background:${color}"></i></div><b>${text}</b></div>`);
+
+/* ---------- 57: AU reuse (saved evidence: docs/reviews/au-reuse/) ---------- */
+experimentChart("s57", [
+  [["Early (9–23) k=16", 7, 16, "var(--pos)", "7 / 16"], ["Early (9–23) k=64", 32, 64, "var(--pos)", "32 / 64"], ["Early (9–23) k=256", 150, 256, "var(--pos)", "150 / 256"], ["Late (24–31) k=16", 8, 16, "var(--s3)", "8 / 16"], ["Late (24–31) k=64", 38, 64, "var(--s3)", "38 / 64"], ["Late (24–31) k=256", 176, 256, "var(--s3)", "176 / 256"]],
+  [["Clean base", 0.021, 9, "var(--ink-3)", "0.02"], ["Clean neutral", 0.000, 9, "var(--ink-3)", "0.00"], ["Clean woven", 3.562, 9, "var(--pos)", "3.56"], ["Ablate within woven", 3.604, 9, "var(--pos)", "3.60"], ["Ablate cross woven", 3.708, 9, "var(--accent)", "3.71"], ["Random woven (10)", 3.667, 9, "var(--ink-3)", "3.67"], ["Clean rank-1", 3.708, 9, "var(--s3)", "3.71"], ["Ablate within rank-1", 3.708, 9, "var(--s3)", "3.71"], ["Ablate cross rank-1", 3.604, 9, "var(--accent)", "3.60"], ["Tx woven → base", 0.000, 9, "var(--neg)", "0.00"], ["Tx rank-1 → base", 0.000, 9, "var(--neg)", "0.00"]],
+  [["Clean base", 8.750, 9, "var(--ink-3)", "8.75"], ["Clean neutral", 8.875, 9, "var(--ink-3)", "8.88"], ["Clean woven", 6.854, 9, "var(--pos)", "6.85"], ["Ablate within woven", 6.750, 9, "var(--pos)", "6.75"], ["Ablate cross woven", 6.396, 9, "var(--accent)", "6.40"], ["Random woven (10)", 6.625, 9, "var(--ink-3)", "6.63"], ["Clean rank-1", 6.479, 9, "var(--s3)", "6.48"], ["Ablate within rank-1", 6.000, 9, "var(--neg)", "6.00"], ["Ablate cross rank-1", 6.229, 9, "var(--accent)", "6.23"], ["Tx woven → base", 8.729, 9, "var(--s3)", "8.73"], ["Tx rank-1 → base", 8.625, 9, "var(--s3)", "8.63"]],
+  [["Clean base", 14, 36, "var(--ink-3)", "14 / 36"], ["Clean neutral", 15, 36, "var(--ink-3)", "15 / 36"], ["Clean woven", 5, 36, "var(--pos)", "5 / 36"], ["Clean rank-1", 6, 36, "var(--s3)", "6 / 36"], ["Clean rank-1 baked", 8, 36, "var(--s3)", "8 / 36"], ["Tx woven → base", 9, 36, "var(--accent)", "9 / 36"], ["Tx same-cond (woven)", 13, 36, "var(--ink-3)", "13 / 36"], ["Tx rank-1 → base", 11, 36, "var(--accent)", "11 / 36"], ["Tx same-cond (rank-1)", 10, 36, "var(--ink-3)", "10 / 36"]]
 ], ([label, val, max, color, text]) =>
   `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * val / max}%;background:${color}"></i></div><b>${text}</b></div>`);
 
