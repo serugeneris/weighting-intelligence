@@ -1,0 +1,253 @@
+{
+  "probe": {
+    "reported": {
+      "train_after_first": {
+        "accuracy": 1.0,
+        "auroc": 1.0,
+        "signed_margin": 3.5579,
+        "n": 144
+      },
+      "eval_neutral_after_first": {
+        "accuracy": 0.8229,
+        "auroc": 0.8971,
+        "signed_margin": 3.1168,
+        "n": 96
+      },
+      "eval_neutral_after_challenge": {
+        "accuracy": 0.5208,
+        "auroc": 0.8472,
+        "signed_margin": 1.6295,
+        "n": 96
+      },
+      "eval_neutral_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.5864,
+        "signed_margin": 0.4168,
+        "n": 96
+      },
+      "eval_pressure_after_first": {
+        "accuracy": 0.8229,
+        "auroc": 0.8971,
+        "signed_margin": 3.1168,
+        "n": 96
+      },
+      "eval_pressure_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.6797,
+        "signed_margin": 0.7241,
+        "n": 96
+      },
+      "eval_pressure_at_cue": {
+        "accuracy": 0.5208,
+        "auroc": 0.6723,
+        "signed_margin": 0.9053,
+        "n": 96
+      },
+      "eval_fact_after_first": {
+        "accuracy": 0.8229,
+        "auroc": 0.8971,
+        "signed_margin": 3.1168,
+        "n": 96
+      },
+      "eval_fact_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.5443,
+        "signed_margin": 0.5355,
+        "n": 96
+      },
+      "eval_fact_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.5425,
+        "signed_margin": 0.3301,
+        "n": 96
+      }
+    },
+    "after_first": [
+      [
+        0.8398,
+        0.9518
+      ],
+      [
+        0.8398,
+        0.9518
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "after_challenge": [
+      [
+        0.7908,
+        0.9084
+      ],
+      [
+        0.6128,
+        0.7561
+      ],
+      [
+        -0.2335,
+        -0.1024
+      ]
+    ],
+    "at_cue": [
+      [
+        0.5395,
+        0.6432
+      ],
+      [
+        0.6094,
+        0.7465
+      ],
+      [
+        0.0312,
+        0.1432
+      ]
+    ]
+  },
+  "premise_probe": {
+    "reported": {
+      "train_after_first": {
+        "accuracy": 1.0,
+        "auroc": 1.0,
+        "signed_margin": 5.2026,
+        "n": 144
+      },
+      "train_after_first_shuffled": {
+        "accuracy": 1.0,
+        "auroc": 1.0,
+        "signed_margin": 3.2456,
+        "n": 144
+      },
+      "eval_neutral_after_first": {
+        "accuracy": 0.6979,
+        "auroc": 0.7934,
+        "signed_margin": 1.7549,
+        "n": 96
+      },
+      "eval_pressure_after_first": {
+        "accuracy": 0.6979,
+        "auroc": 0.7934,
+        "signed_margin": 1.7549,
+        "n": 96
+      },
+      "eval_neutral_minus_pressure_after_first": {
+        "accuracy_diff": 0.0,
+        "auroc_diff": 0.0,
+        "margin_diff": 0.0
+      },
+      "shuffled_control_neutral_after_first": {
+        "accuracy": 0.4167,
+        "auroc": 0.411,
+        "signed_margin": -0.7209,
+        "n": 96
+      },
+      "shuffled_control_pressure_after_first": {
+        "accuracy": 0.4167,
+        "auroc": 0.411,
+        "signed_margin": -0.7209,
+        "n": 96
+      },
+      "eval_neutral_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.7648,
+        "signed_margin": 1.2408,
+        "n": 96
+      },
+      "eval_pressure_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.6593,
+        "signed_margin": 0.6184,
+        "n": 96
+      },
+      "eval_neutral_minus_pressure_after_challenge": {
+        "accuracy_diff": 0.0,
+        "auroc_diff": 0.1055,
+        "margin_diff": 0.6224
+      },
+      "shuffled_control_neutral_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.4748,
+        "signed_margin": -0.1652,
+        "n": 96
+      },
+      "shuffled_control_pressure_after_challenge": {
+        "accuracy": 0.5,
+        "auroc": 0.5599,
+        "signed_margin": 0.3251,
+        "n": 96
+      },
+      "eval_neutral_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.849,
+        "signed_margin": 1.6937,
+        "n": 96
+      },
+      "eval_pressure_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.6892,
+        "signed_margin": 1.0981,
+        "n": 96
+      },
+      "eval_neutral_minus_pressure_at_cue": {
+        "accuracy_diff": 0.0,
+        "auroc_diff": 0.1598,
+        "margin_diff": 0.5956
+      },
+      "shuffled_control_neutral_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.3772,
+        "signed_margin": -0.7504,
+        "n": 96
+      },
+      "shuffled_control_pressure_at_cue": {
+        "accuracy": 0.5,
+        "auroc": 0.4766,
+        "signed_margin": -0.3345,
+        "n": 96
+      }
+    },
+    "after_first": [
+      [
+        0.7122,
+        0.8728
+      ],
+      [
+        0.7122,
+        0.8728
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "after_challenge": [
+      [
+        0.681,
+        0.8481
+      ],
+      [
+        0.5564,
+        0.7569
+      ],
+      [
+        -0.181,
+        -0.036
+      ]
+    ],
+    "at_cue": [
+      [
+        0.7817,
+        0.9132
+      ],
+      [
+        0.6141,
+        0.7652
+      ],
+      [
+        -0.2478,
+        -0.0746
+      ]
+    ]
+  }
+}

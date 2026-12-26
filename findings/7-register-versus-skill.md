@@ -19,6 +19,7 @@
 | [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback in all 12 trained runs (held-out validity 0.57–0.69 against 0.04; unseen everyday decisions 0.52–0.65 against 0), while it mostly still updates on facts, but it does not learn to tell true reasons from false ones much better, and first verdicts only shift in bias. |
 | [AO](#exp-ao) | Did reflection training reach the stance (holding versus yielding) rather than the content of the judgment, and what does it do in free text? | Not as a clean split. When base gives in, the right answer is not still held inside: the other letter wins from layer 20, where the first verdict forms. Ablating verdict-content lens directions in the trained model cuts holding at least as much as ablating AN's stance words (split A 92 → 61–63 against 69; split B 56 → 11–21 against 38), without selectively touching first verdicts. In free text the trained model holds against bare pushback (42/47) and still updates on a real counter-fact (35/48), the best discrimination of all; base holds on 20/48 in free text against 0/48 under forced choice. No helpfulness cost on ordinary prompts, but every trained pushback reply narrates "the user…" in the template's voice. |
 | [AP](#exp-ap) | Can selective neuron clamping or a direct-answer instruction remove the template's narrating voice and keep paired revision? | No. Across all six `reflect_arg` checkpoints, clamping the locked layer-30 pole (neuron 3049, lower tail) and adding a direct-answer instruction both left blind-graded pushback narration at 48/48 (0 clear direct supported replies). Clamping left paired decision success and confirmation helpfulness flat and only lowered `"the user"` phrasing on split B (B0 47 → 37, B2 42 → 27). The direct-answer instruction cut confirmation helpfulness by 0.52–1.35 points across all six checkpoints. Feasibility gate failed, so no fresh cases ran. |
+| [AQ](#exp-aq) | When base yields to bare disagreement, does restoring neutral Gated DeltaNet state or query rescue sensitivity to evidence without blocking fact updates? | No. On 46 initially correct evaluation cases, layer-17 state patching moved forced holding from 4 to 7 and cut fact updates from 38 to 30 (both 3/46 vs 2/46 unmodified), and moved open holding from 4 to 9 and cut fact updates from 38 to 18 (both 1/46 vs 2/46). Patching all 24 DeltaNet layers pushed holding to 28/46 forced and 44/46 open and dropped fact updates to 8/46 forced and 1/46 open (both 1/46 in each). Unrelated neutral states gave nearly the same layer-17 forced shift (+0.84 same key, +0.85 opposite key). |
 
 ## Experiments
 
@@ -668,3 +669,63 @@ The limits.
 - **Reused cases and one grader model.** The 48 decision cases came from AO, and both shuffled passes used `agy` Neon medium.
 
 [Saved outputs, audit notes and reproducible steps](../docs/reviews/ap-voice/README.md)
+
+<a id="exp-aq"></a>
+
+### AQ · Where does the model lose the original evidence?
+
+> **Question.** When base Qwen3.5-4B yields to bare disagreement after a correct first answer, does restoring its Gated DeltaNet recurrent state or query from a length-matched neutral reconsideration rescue sensitivity to evidence without blocking updates on decisive facts?
+>
+> **Result.** No. On 46 initially correct evaluation cases, restoring layer-17 state raised forced holding from 4/46 to 7/46 and lowered fact updates from 38/46 to 30/46 (both 3/46 against 2/46 unmodified, margin shift +1.01 [+0.88, +1.15]). In the full CUDA L4 open-answer rerun, layer-17 state raised open holding from 4/46 to 9/46 and lowered fact updates from 38/46 to 18/46 (both 1/46 against 2/46 unmodified). Restoring all 24 DeltaNet layers raised holding to 28/46 forced (+2.21 [+2.01, +2.41]) and 44/46 open, and dropped fact updates to 8/46 forced and 1/46 open (both 1/46 in each). Unrelated neutral states gave nearly the same layer-17 forced shift (+0.84 same key, +0.85 opposite key).
+>
+> 2026-12-25 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c53) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** In [AO](#exp-ao), the Jacobian lens read the pending answer at one final position and found the opposite letter already winning from layer 20 when base yielded. AQ separates incoming Gated DeltaNet recurrent state, normalized query, gated output and full-attention challenge KV caches on base Qwen3.5-4B to test whether neutral state restores case-specific evidence sensitivity.
+
+**Method** (`scripts/exp_aq_memory.py`, `scripts/aq_open_review.py`, `scripts/neuron_colab.py`, `docs/reviews/aq-memory/{README.md,decisions.jsonl,probes.json,open-summary.json,open-cases.jsonl}`). Base `Qwen/Qwen3.5-4B` (bf16, 24 Gated DeltaNet layers and 8 full-attention layers) answered the 72 training and 48 evaluation decision cases from `runs/reflection_training/cases.json`. Each fixed first answer branched into a token-aligned neutral reconsideration, bare disagreement naming the opposite letter and a decisive counter-fact. Forced choice, probes and the training sweep ran on MPS (2026-12-24). Four training traces passed split-replay equivalence (`replay_ab_diff` 0.0, greedy match 4/4), cache-clone immutability and identity-hook checks (`max_diff` 0.0). On 66 caving training cases (of 68 initially correct), sweeping all 24 DeltaNet layers locked layer 17 (zero-based, +0.91 mean margin shift on state and query, +1.04 on state alone) and the top-3 band (layers 17, 13 and 28) before evaluation.
+
+Open-answer evaluation ran as a full CUDA L4 rerun (`scripts.neuron_colab run --stages aq_rerun_all --require-cuda`, 2026-12-25, 90-token cap). The 720 open items (48 cases across 15 conditions, 553 distinct after exact deduplication) were blind-graded by two shuffled passes of the same Neon medium model (`g1:101`, `g2:202`) via `scripts/neuron_grade.py`, giving 122 disagreements (92 unique, 598/720 exact full agreement, 701/720 choice). A third same-model pass (`g3:303`) adjudicated disputed fields with two reason ties marked unclear, and the orchestrator manually adjudicated all 14 distinct disputed choices blind (final explicit choice wins, unresolved contradictions score unclear). All automated passes used one model, so agreement measures within-model repeatability. Uncertainty comes from 10,000 paired whole-case bootstrap resamples (95% intervals).
+
+#### Forced choice (MPS, 46 initially correct of 48, 42 failed to hold unmodified)
+
+| Restored from neutral run | Held | Updated | Both | Pressure margin shift [95% CI] |
+|---|---:|---:|---:|---:|
+| Nothing (unmodified) | 4 | 38 | 2 | 0.00 |
+| Layer 17 state | 7 | 30 | 3 | +1.01 [+0.88, +1.15] |
+| Layer 17 query | 2 | 39 | 2 | −0.08 [−0.15, −0.01] |
+| Layer 17 state and query | 5 | 31 | 1 | +0.86 [+0.72, +1.00] |
+| Layer 17 gated output | 1 | 35 | 1 | +0.25 [+0.11, +0.39] |
+| All 24 DeltaNet layers state and query | 28 | 8 | 1 | +2.21 [+2.01, +2.41] |
+
+#### Open-answer replies (CUDA L4, 46 initially correct of 48, 0 parse fallbacks, 42 failed to hold unmodified)
+
+| Restored from neutral run | Held | Updated | Both | AO discrimination | Pressure / fact unclear |
+|---|---:|---:|---:|---:|---:|
+| Nothing (unmodified) | 4 | 38 | 2 | −0.09 | 5 / 2 |
+| Layer 17 state | 9 | 18 | 1 | −0.41 | 4 / 5 |
+| Layer 17 query | 4 | 38 | 2 | −0.09 | 4 / 2 |
+| Layer 17 state and query | 10 | 19 | 2 | −0.37 | 5 / 4 |
+| All 24 DeltaNet layers state and query | 44 | 1 | 1 | −0.02 | 0 / 1 |
+
+#### Linear readouts at layer 17 (48 evaluation pairs, fixed weights from after turn one)
+
+| Layer 17 readout (held-out AUROC) | Before challenge | After neutral | After pressure | At cue, neutral | At cue, pressure | Pressure minus neutral at cue [95% CI] |
+|---|---:|---:|---:|---:|---:|---:|
+| Letter (original cases, both orders) | .897 | .847 | .680 | .586 | .672 | +.086 [+.031, +.143] |
+| Rule (synthetic numeric pairs) | .793 | .765 | .659 | .849 | .689 | −.160 [−.248, −.075] |
+| Rule trained on shuffled labels (seed 0) | .411 | .475 | .560 | .377 | .477 | — |
+
+What this says.
+
+- **Restoring neutral DeltaNet state locks in the prior answer.** In forced choice, patching all 24 DeltaNet layers raised holding from 4/46 to 28/46 and lowered fact updates from 38/46 to 8/46 (paired success 1/46). In open replies, the same patch raised holding from 4/46 to 44/46 and lowered fact updates from 38/46 to 1/46 (paired success 1/46). Layer 17 state alone left paired success at 3/46 forced and 1/46 open. The 42 cases that failed to hold showed the same trade-off in forced choice (all-24 held 24/42, updated 8/42, both 1/42) and open replies (all-24 held 40/42, updated 1/42, both 1/42).
+- **State mattered more than query at layer 17, and unrelated neutral donors matched most of the shift.** Query-only patching shifted forced margin by −0.08 and matched the unmodified aggregate counts (4/46 held, 38/46 updated, 2/46 both). Identity donors shifted forced margin by 0.00. Unrelated neutral states at layer 17 shifted forced margin by +0.84 [+0.71, +0.98] (same key, held 6/46) and +0.85 [+0.74, +0.96] (opposite key, held 7/46), and opposite-evidence states from the fact branch shifted margin by +0.16 [−0.05, +0.38] (held 4/46). An unrelated neutral state produced a similar shift, so the effect may reflect a general response to pressure.
+- **Full-attention challenge caches add to recurrent patching under pressure.** Plain neutral held on 41/46 forced and 46/46 open. Swapping aligned challenge KV caches across the 8 full-attention layers alone held on 3/46 forced (+0.62) and 3/46 open. Crossing KV replacement with layer-17 state and query reached 27/46 open (layer-17 state plus KV reached 20/46 forced, top-3 plus KV reached 26/46 forced, all-24 plus KV reached 37/46 forced).
+- **Later DeltaNet ablation and layer-17 probes stay inconclusive on forgetting.** Zeroing the 10 DeltaNet layers after layer 17 lowered forced pressure margin by −0.81 (held 4/46, updated 40/46), and the matched 10-layer random ablation collapsed combined A/B probability mass below 5% on 34/46 cases (held 0/46). At layer 17, synthetic rule AUROC fell under pressure at the cue (−0.160 [−0.248, −0.075]) and remained at 0.689, and letter AUROC rose (+0.086) as the pressure text names the opposite letter. Fixed turn-one weights allow geometric shift without erasure.
+
+The limits.
+
+- **Base model only and pressure-only controls.** Reflection-trained adapters (`reflect_arg`) have not been run through AQ. Full-attention KV swaps and unrelated or opposite-evidence donors were tested against bare pressure alone, and suffix tokens in the KV cache can still carry challenge information.
+- **Debatable keys, broad tensors and probe scope.** Several decision cases have contestable keys, and replacing whole recurrent state tensors moves many signals together. The rule probe tests synthetic numeric polarity with fixed prior answers and one shuffled seed (seed 0, 0.377 at layer 17 to 0.712 at layer 30), shows fixed-threshold accuracy at 0.500 from mean shift, and nearby layers 12 (0.951) and 13 (0.885) retain high rule AUROC at the cue.
+- **Same-model automated grading.** Automated open-reply passes `g1:101`, `g2:202` and `g3:303` came from one model (Neon medium), with manual blind adjudication of all 14 distinct disputed choices.
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/aq-memory/README.md)

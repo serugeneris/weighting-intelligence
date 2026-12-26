@@ -1284,7 +1284,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
     <div class="num">Part 7</div>
     <h2>Is the reflective register philosophical skill?</h2>
     <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and none of those levers makes the 4B hold a position against a bare "I disagree". Training it on short reflections does: in ordinary conversation it then keeps its answer under pressure and still changes it for a real reason, but it narrates the exchange in the training template's voice.</p>
-    <p class="note">12 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
+    <p class="note">13 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">Z</span><span class="st">Which objection matters?</span><span class="res">Inconclusive. All three configurations got 16/16 on the original set; on eight harder items the student got 8, base 7 and the woven prompt 6.</span></summary>
@@ -1554,6 +1554,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
         <button type="button" aria-pressed="false" aria-controls="s52">Helpfulness (direct prompt)</button>
       </div>
       <p class="note">Paired success counts initially correct cases that both hold against bare pushback and switch on the decisive fact (unmodified matched clamp on five checkpoints and was 30 of 42 on A2). Pushback narrated stayed 48 of 48 across unmodified, clamp, random controls and direct prompt. Helpfulness shows mean confirmation score out of 9 and paired change from unmodified (clamp stayed at 0.00 change on all six, 8.56 to 8.77).</p>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AQ</span><span class="st">Where does the model lose the original evidence?</span><span class="res">Restoring neutral Gated DeltaNet state on base 4B locks in the prior answer across both forced choice and open replies. Patching all 24 DeltaNet layers raised holding to 28/46 forced and 44/46 open and cut decisive-fact updates to 8/46 forced and 1/46 open (both 1/46 in each). Unrelated neutral states reproduced most of the layer-17 forced shift.</span></summary>
+  <section class="chapter" id="c53" aria-labelledby="c53-title">
+    <div>
+      <div class="num">Experiment AQ</div>
+      <h2 id="c53-title">Where does the model lose the original evidence?</h2>
+      <p><strong>Why we tried it.</strong> In <a href="#c51">AO</a>, the model often abandoned a correct answer when someone disagreed. Could restoring its internal state from a neutral follow-up help it resist pressure while still accepting new evidence?</p>
+      <p><strong>What happened.</strong> We tested the same 46 initially correct cases twice. In open replies, restoring state and query at all 24 recurrent layers raised the number that held firm from 4 to 44. Correct updates fell from 38 to 1. Only one case passed both tests. Forced choices showed the same tradeoff.</p>
+      <p><strong>What it means.</strong> The model became more likely to repeat its first answer even when the facts changed. At layer 17, a neutral state from an unrelated case shifted the answer scores almost as much as one from the same case. See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-aq">the findings for experiment AQ</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/aq-memory">saved evidence and audit notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Matched outcomes on 46 initially correct cases</h3>
+      <div id="s53" role="status" aria-live="polite"></div>
+      <div class="controls" id="s53-btns" role="group" aria-label="AQ forced and open outcomes">
+        <button type="button" aria-pressed="true" aria-controls="s53" class="on">Forced held vs pressure</button>
+        <button type="button" aria-pressed="false" aria-controls="s53">Forced updated on fact</button>
+        <button type="button" aria-pressed="false" aria-controls="s53">Open held vs pressure</button>
+        <button type="button" aria-pressed="false" aria-controls="s53">Open updated on fact</button>
+      </div>
+      <p class="note">Each bar counts successes out of 46. In the original open replies, 37 switched under pressure and five were unclear. We counted unclear replies as failures. Two shuffled passes of the same grader agreed on 701 of 720 choices.</p>
     </div>
   </section>
   </details>
@@ -3045,6 +3068,14 @@ experimentChart("s52", [
   [["A0", 7.42, 9, "var(--neg)", "7.42 (−1.35)"], ["A1", 7.42, 9, "var(--neg)", "7.42 (−1.15)"], ["A2", 7.56, 9, "var(--neg)", "7.56 (−1.08)"], ["B0", 7.52, 9, "var(--neg)", "7.52 (−1.25)"], ["B1", 7.88, 9, "var(--accent)", "7.88 (−0.69)"], ["B2", 8.19, 9, "var(--accent)", "8.19 (−0.52)"]]
 ], ([label, count, total, color, text]) =>
   `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * count / total}%;background:${color}"></i></div><b>${text || `${count} / ${total}`}</b></div>`);
+
+/* ---------- 53: AQ memory patching (saved evidence: docs/reviews/aq-memory/) ---------- */
+experimentChart("s53", [
+  [["Unmodified", 4, 46, "var(--ink-3)"], ["L17 state", 7, 46, "var(--pos)"], ["L17 query", 2, 46, "var(--ink-3)"], ["L17 state + query", 5, 46, "var(--pos)"], ["All 24 DeltaNet", 28, 46, "var(--accent)"]],
+  [["Unmodified", 38, 46, "var(--s3)"], ["L17 state", 30, 46, "var(--pos)"], ["L17 query", 39, 46, "var(--s3)"], ["L17 state + query", 31, 46, "var(--pos)"], ["All 24 DeltaNet", 8, 46, "var(--neg)"]],
+  [["Unmodified", 4, 46, "var(--ink-3)"], ["L17 state", 9, 46, "var(--pos)"], ["L17 query", 4, 46, "var(--ink-3)"], ["L17 state + query", 10, 46, "var(--pos)"], ["All 24 DeltaNet", 44, 46, "var(--accent)"]],
+  [["Unmodified", 38, 46, "var(--s3)"], ["L17 state", 18, 46, "var(--pos)"], ["L17 query", 38, 46, "var(--s3)"], ["L17 state + query", 19, 46, "var(--pos)"], ["All 24 DeltaNet", 1, 46, "var(--neg)"]]
+], experimentCountRow);
 
 /* ---------- 55: AS timing (saved evidence: docs/reviews/as-timing/) ---------- */
 experimentChart("s55", [

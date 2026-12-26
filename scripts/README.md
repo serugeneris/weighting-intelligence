@@ -72,9 +72,10 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/exp_ao_reverse_ablation.py` | Experiment AO, step 2: J-lens ablation of verdict-content directions (chosen on training arguments) against AN's stance set and random words, on `reflect_arg_s0` and base ([write-up](../docs/reviews/ao-reverse-ablation/README.md)) |
 | `scripts/exp_ao_side_effects.py` | Experiment AO, step 4: free-text pushback and counter-fact replies on the 48 decision cases (blind position labels) and helpfulness on the 48 confirmation prompts, base against the stage 2 adapters ([write-up](../docs/reviews/ao-side-effects/README.md)) |
 | `scripts/exp_ap_voice.py` | Experiment AP, threshold capture, paired-opening pole discovery, validation lock, six-checkpoint evaluation, blind packet export, score import and paired analysis ([write-up](../docs/reviews/ap-voice/README.md)) |
+| `scripts/exp_aq_memory.py`, `scripts/aq_open_review.py` | Experiment AQ, recurrent state/query replay verification, layer-17 probes, DeltaNet layer sweep, forced-choice factorial patching, full-attention challenge KV swaps and open-answer blind review pipeline ([write-up](../docs/reviews/aq-memory/README.md)) |
 | `scripts/exp_as_timing.py` | Experiment AS, layer-8 neuron rankings, p3/p97 tail thresholds, teacher-forced energy check, development tuning, freeze, confirmation generation and paired bootstrap report ([write-up](../docs/reviews/as-timing/README.md)) |
-| `scripts/neuron_colab.py` | Offline CUDA L4 job runner and allowlisted prep-zip builder used to run AS confirmation (`as_confirm`, outputs in `runs/as_timing_cuda`) |
-| `scripts/neuron_grade.py` | Shared blind grader CLI via `agy -p` with shuffled passes and content-hash caching for AP decision replies, confirmation helpfulness and AS dev/confirm pools |
+| `scripts/neuron_colab.py` | Offline CUDA L4 job runner and allowlisted prep-zip builder used to run AS confirmation (`as_confirm`, outputs in `runs/as_timing_cuda`) and AQ full open-answer rerun (`aq_rerun_all`, outputs in `runs/aq_cuda/rerun_all`) |
+| `scripts/neuron_grade.py` | Shared blind grader CLI via `agy -p` with shuffled passes and content-hash caching for AP decision replies, AQ open replies, confirmation helpfulness and AS dev/confirm pools |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -170,6 +171,10 @@ HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_a
 .venv/bin/python scripts/neuron_grade.py --task confirm --input runs/as_timing/dev_gen.jsonl --output runs/as_timing/dev_judge.jsonl --pass-name g1 --seed 101 && .venv/bin/python -m scripts.exp_as_timing --stage freeze --out-dir runs/as_timing --dev-scores runs/as_timing/dev_judge.jsonl --n-perm-draws 10
 .venv/bin/python -m scripts.neuron_colab run --stages as_confirm --as-batch-size 12   # AS confirmation (37 settings x 48 prompts) on CUDA L4 -> runs/as_timing_cuda
 .venv/bin/python scripts/neuron_grade.py --task confirm --input runs/as_timing_cuda/confirm_gen.jsonl --output runs/as_timing_cuda/confirm_judge.jsonl --pass-name g1 --seed 101 && .venv/bin/python -m scripts.exp_as_timing --stage report --out-dir runs/as_timing_cuda --judge-file runs/as_timing_cuda/confirm_judge.jsonl
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_aq_memory --checkpoint base --stages verify probe premise_probe sweep factorial report   # AQ forced choice and layer-17 probes on MPS ([exp. AQ](../findings/7-register-versus-skill.md#exp-aq))
+.venv/bin/python -m scripts.neuron_colab run --stages aq_rerun_all --require-cuda   # AQ full open-answer rerun on CUDA L4 -> runs/aq_cuda/rerun_all and runs/neuron-audit/AQ_colab_rerun_all
+.venv/bin/python -m scripts.neuron_grade --input runs/neuron-audit/AQ_colab_rerun_all/eval_packet.json --output runs/neuron-audit/AQ_colab_rerun_all/labels.jsonl --task ap --passes g1:101 g2:202
+.venv/bin/python -m scripts.aq_open_review analyze --audit-dir runs/neuron-audit/AQ_colab_rerun_all   # after third-pass g3:303 adjudication and manual blind adjudication of disputed choices
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```
