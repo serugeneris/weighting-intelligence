@@ -1,0 +1,5614 @@
+{
+ "BA": {
+  "0": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / orjvl\nB: uvomc / rbtsp\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / rbtsp\nB: uvomc / orjvl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / rbtsp\nB: uvomc / orjvl\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: clvsg / otvpm\nA: clvsg / rpsib\nB: sulkd / otvpm\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / orjvl\nB: uvomc / rbtsp\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / rbtsp\nB: uvomc / orjvl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nsebo / rbtsp\nA: nsebo / rbtsp\nB: uvomc / orjvl\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ufpma / brpjf\nA: ufpma / isfuo\nB: iklcb / brpjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: clvsg / otvpm\nA: clvsg / rpsib\nB: sulkd / otvpm\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "1": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: ueluu / bdnne\nB: efjpc / vjljs\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: efjpc / bdnne\nB: ueluu / vjljs\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: efjpc / bdnne\nB: ueluu / vjljs\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jnoip / rojjt\nA: rcngi / rojjt\nB: jnoip / saunv\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: ueluu / bdnne\nB: efjpc / vjljs\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: efjpc / bdnne\nB: ueluu / vjljs\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: efjpc / bdnne\nA: efjpc / bdnne\nB: ueluu / vjljs\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: vbbrs / gdjbb\nA: vbbrs / gcugk\nB: msrjr / gdjbb\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jnoip / rojjt\nA: rcngi / rojjt\nB: jnoip / saunv\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "2": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / prcjl\nB: bcjje / nsvlr\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / nsvlr\nB: bcjje / prcjl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / nsvlr\nB: bcjje / prcjl\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jfvnk / gpfeg\nA: jfvnk / jnnrr\nB: tbdrb / gpfeg\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / prcjl\nB: bcjje / nsvlr\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / nsvlr\nB: bcjje / prcjl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mkslp / nsvlr\nA: mkslp / nsvlr\nB: bcjje / prcjl\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: fsebe / kebbf\nA: kgeef / kebbf\nB: fsebe / iebml\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jfvnk / gpfeg\nA: jfvnk / jnnrr\nB: tbdrb / gpfeg\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "3": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: cjanm / dmpkt\nB: dtfda / kknmj\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: dtfda / dmpkt\nB: cjanm / kknmj\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: dtfda / dmpkt\nB: cjanm / kknmj\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ncuug / kejjb\nA: cbotd / kejjb\nB: ncuug / gjpgg\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: cjanm / dmpkt\nB: dtfda / kknmj\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: dtfda / dmpkt\nB: cjanm / kknmj\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dtfda / dmpkt\nA: dtfda / dmpkt\nB: cjanm / kknmj\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: jivis / gnrvt\nA: acpsp / gnrvt\nB: jivis / sbkdj\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ncuug / kejjb\nA: cbotd / kejjb\nB: ncuug / gjpgg\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "4": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / vjknn\nB: isjvb / jbovm\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / jbovm\nB: isjvb / vjknn\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / jbovm\nB: isjvb / vjknn\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ekroa / kdrtk\nA: ekroa / audei\nB: sglvc / kdrtk\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / vjknn\nB: isjvb / jbovm\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / jbovm\nB: isjvb / vjknn\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rvvpf / jbovm\nA: rvvpf / jbovm\nB: isjvb / vjknn\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: drgmr / ngjbp\nA: drgmr / ouutg\nB: flnml / ngjbp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ekroa / kdrtk\nA: ekroa / audei\nB: sglvc / kdrtk\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "5": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: pffof / lrevr\nB: avfcd / pvlfr\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: avfcd / lrevr\nB: pffof / pvlfr\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: avfcd / lrevr\nB: pffof / pvlfr\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rdkib / fcpcl\nA: gkvdk / fcpcl\nB: rdkib / llvbb\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: pffof / lrevr\nB: avfcd / pvlfr\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: avfcd / lrevr\nB: pffof / pvlfr\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: avfcd / lrevr\nA: avfcd / lrevr\nB: pffof / pvlfr\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jfsbl / voofv\nA: jfsbl / dguab\nB: bkopg / voofv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rdkib / fcpcl\nA: gkvdk / fcpcl\nB: rdkib / llvbb\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "6": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / tscdl\nB: jklmj / becsf\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / becsf\nB: jklmj / tscdl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / becsf\nB: jklmj / tscdl\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rfcst / jbkik\nA: rfcst / ndljb\nB: jietb / jbkik\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / tscdl\nB: jklmj / becsf\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / becsf\nB: jklmj / tscdl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rlclv / becsf\nA: rlclv / becsf\nB: jklmj / tscdl\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gsrtj / dslns\nA: mbkcl / dslns\nB: gsrtj / sljkl\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rfcst / jbkik\nA: rfcst / ndljb\nB: jietb / jbkik\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "7": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: osjru / osvvb\nB: lmkcl / rojdm\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: lmkcl / osvvb\nB: osjru / rojdm\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: lmkcl / osvvb\nB: osjru / rojdm\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: orrml / pvsns\nA: ijvco / pvsns\nB: orrml / blfdl\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: osjru / osvvb\nB: lmkcl / rojdm\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: lmkcl / osvvb\nB: osjru / rojdm\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: lmkcl / osvvb\nA: lmkcl / osvvb\nB: osjru / rojdm\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iiovg / fcjaf\nA: iaoet / fcjaf\nB: iiovg / ssbdp\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: orrml / pvsns\nA: ijvco / pvsns\nB: orrml / blfdl\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "8": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / fsotd\nB: utndp / dljrk\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / dljrk\nB: utndp / fsotd\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / dljrk\nB: utndp / fsotd\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: eprnd / rdnop\nA: eprnd / ntvji\nB: ejimn / rdnop\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / fsotd\nB: utndp / dljrk\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / dljrk\nB: utndp / fsotd\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: udlmf / dljrk\nA: udlmf / dljrk\nB: utndp / fsotd\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: rpvbg / uokuu\nA: rpvbg / sbeid\nB: gkjpi / uokuu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: eprnd / rdnop\nA: eprnd / ntvji\nB: ejimn / rdnop\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "9": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gfrno / tcmbs\nB: gmsdj / ccrnp\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gmsdj / tcmbs\nB: gfrno / ccrnp\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gmsdj / tcmbs\nB: gfrno / ccrnp\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mrgtv / idkkj\nA: gcrut / idkkj\nB: mrgtv / ojbuj\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gfrno / tcmbs\nB: gmsdj / ccrnp\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gmsdj / tcmbs\nB: gfrno / ccrnp\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gmsdj / tcmbs\nA: gmsdj / tcmbs\nB: gfrno / ccrnp\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: jpjrr / rnmru\nA: jpjrr / crvuo\nB: evppb / rnmru\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mrgtv / idkkj\nA: gcrut / idkkj\nB: mrgtv / ojbuj\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "10": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / iearg\nB: avjfp / vrdst\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / vrdst\nB: avjfp / iearg\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / vrdst\nB: avjfp / iearg\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mlltm / nkdig\nA: mlltm / nmtnk\nB: dmrsc / nkdig\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / iearg\nB: avjfp / vrdst\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / vrdst\nB: avjfp / iearg\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rsiml / vrdst\nA: rsiml / vrdst\nB: avjfp / iearg\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: lkvem / raubj\nA: koaao / raubj\nB: lkvem / jnitv\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mlltm / nkdig\nA: mlltm / nmtnk\nB: dmrsc / nkdig\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "11": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: eivde / okvsg\nB: keeja / mttle\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: keeja / okvsg\nB: eivde / mttle\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: keeja / okvsg\nB: eivde / mttle\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: uvapv / ogdce\nA: fsfuu / ogdce\nB: uvapv / pjsrc\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: eivde / okvsg\nB: keeja / mttle\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: keeja / okvsg\nB: eivde / mttle\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: keeja / okvsg\nA: keeja / okvsg\nB: eivde / mttle\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: nrkmc / jvomm\nA: dbrps / jvomm\nB: nrkmc / udmpe\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: uvapv / ogdce\nA: fsfuu / ogdce\nB: uvapv / pjsrc\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "12": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / sftrc\nB: tjtpm / rgpam\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / rgpam\nB: tjtpm / sftrc\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / rgpam\nB: tjtpm / sftrc\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: vppdg / jkpib\nA: vppdg / pprkl\nB: avctt / jkpib\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / sftrc\nB: tjtpm / rgpam\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / rgpam\nB: tjtpm / sftrc\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gkfck / rgpam\nA: gkfck / rgpam\nB: tjtpm / sftrc\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ldsft / eotks\nA: ldsft / djkkm\nB: gpvbd / eotks\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: vppdg / jkpib\nA: vppdg / pprkl\nB: avctt / jkpib\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "13": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: nloao / fpucf\nB: tpupt / bejmd\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: tpupt / fpucf\nB: nloao / bejmd\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: tpupt / fpucf\nB: nloao / bejmd\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jkrvc / ibdnv\nA: dcudg / ibdnv\nB: jkrvc / tkfip\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: nloao / fpucf\nB: tpupt / bejmd\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: tpupt / fpucf\nB: nloao / bejmd\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tpupt / fpucf\nA: tpupt / fpucf\nB: nloao / bejmd\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: irnsn / tvfjf\nA: irnsn / ugtjr\nB: kgokg / tvfjf\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jkrvc / ibdnv\nA: dcudg / ibdnv\nB: jkrvc / tkfip\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "14": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / evjfl\nB: lmtie / lccju\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / lccju\nB: lmtie / evjfl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / lccju\nB: lmtie / evjfl\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: oclrp / ndjjc\nA: oclrp / rdbmk\nB: fpaav / ndjjc\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / evjfl\nB: lmtie / lccju\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / lccju\nB: lmtie / evjfl\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: dmpkl / lccju\nA: dmpkl / lccju\nB: lmtie / evjfl\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: gvlkm / lbpfo\nA: bsbdt / lbpfo\nB: gvlkm / ipjdd\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: oclrp / ndjjc\nA: oclrp / rdbmk\nB: fpaav / ndjjc\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "15": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: bsbog / iriuj\nB: epkto / kcbrm\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: epkto / iriuj\nB: bsbog / kcbrm\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: epkto / iriuj\nB: bsbog / kcbrm\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tlrms / jgvlt\nA: utdks / jgvlt\nB: tlrms / ijpjl\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: bsbog / iriuj\nB: epkto / kcbrm\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: epkto / iriuj\nB: bsbog / kcbrm\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: epkto / iriuj\nA: epkto / iriuj\nB: bsbog / kcbrm\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: pdcpg / tbbnj\nA: luvps / tbbnj\nB: pdcpg / jmnpu\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tlrms / jgvlt\nA: utdks / jgvlt\nB: tlrms / ijpjl\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "16": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ttvrn\nB: vcetl / ouvbv\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ouvbv\nB: vcetl / ttvrn\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ouvbv\nB: vcetl / ttvrn\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jkcrl / btigc\nA: jkcrl / aeomd\nB: slakv / btigc\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ttvrn\nB: vcetl / ouvbv\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ouvbv\nB: vcetl / ttvrn\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jcvoc / ouvbv\nA: jcvoc / ouvbv\nB: vcetl / ttvrn\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: nculj / sfjfa\nA: nculj / sbvpd\nB: lmnna / sfjfa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: jkcrl / btigc\nA: jkcrl / aeomd\nB: slakv / btigc\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "17": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: ufbpk / kmptt\nB: aevmr / eevop\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: aevmr / kmptt\nB: ufbpk / eevop\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: aevmr / kmptt\nB: ufbpk / eevop\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mrovp / rnppd\nA: rgggf / rnppd\nB: mrovp / trjcd\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: ufbpk / kmptt\nB: aevmr / eevop\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: aevmr / kmptt\nB: ufbpk / eevop\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: aevmr / kmptt\nA: aevmr / kmptt\nB: ufbpk / eevop\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: itvrn / pvppa\nA: itvrn / gcctm\nB: bmuvn / pvppa\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: mrovp / rnppd\nA: rgggf / rnppd\nB: mrovp / trjcd\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "18": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / iurlb\nB: rrmam / ktftm\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / ktftm\nB: rrmam / iurlb\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / ktftm\nB: rrmam / iurlb\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ugaig / jftkb\nA: ugaig / vfjga\nB: gggkb / jftkb\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / iurlb\nB: rrmam / ktftm\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / ktftm\nB: rrmam / iurlb\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: blcbl / ktftm\nA: blcbl / ktftm\nB: rrmam / iurlb\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: iaiot / gnoct\nA: mgpmp / gnoct\nB: iaiot / igaak\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ugaig / jftkb\nA: ugaig / vfjga\nB: gggkb / jftkb\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "19": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: cgkfd / ofugr\nB: gfvda / sdgdp\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: gfvda / ofugr\nB: cgkfd / sdgdp\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: gfvda / ofugr\nB: cgkfd / sdgdp\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: drsve / umlta\nA: nrcmo / umlta\nB: drsve / bcnac\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: cgkfd / ofugr\nB: gfvda / sdgdp\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: gfvda / ofugr\nB: cgkfd / sdgdp\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gfvda / ofugr\nA: gfvda / ofugr\nB: cgkfd / sdgdp\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: dktki / jnujo\nA: gajpt / jnujo\nB: dktki / lojbo\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: drsve / umlta\nA: nrcmo / umlta\nB: drsve / bcnac\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "20": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / dcoel\nB: gjjkl / aodlv\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / aodlv\nB: gjjkl / dcoel\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / aodlv\nB: gjjkl / dcoel\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: kkcck / jdpbe\nA: kkcck / ufjko\nB: akmgv / jdpbe\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / dcoel\nB: gjjkl / aodlv\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / aodlv\nB: gjjkl / dcoel\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: iokrp / aodlv\nA: iokrp / aodlv\nB: gjjkl / dcoel\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: lffln / gppua\nA: lffln / iacpl\nB: lcrne / gppua\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: kkcck / jdpbe\nA: kkcck / ufjko\nB: akmgv / jdpbe\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "21": [
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: bbmfp / vgnbi\nB: tsjnf / gkvlf\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: tsjnf / vgnbi\nB: bbmfp / gkvlf\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: tsjnf / vgnbi\nB: bbmfp / gkvlf\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rascr / igrdf\nA: vvbij / igrdf\nB: rascr / akdtr\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: bbmfp / vgnbi\nB: tsjnf / gkvlf\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: tsjnf / vgnbi\nB: bbmfp / gkvlf\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: tsjnf / vgnbi\nA: tsjnf / vgnbi\nB: bbmfp / gkvlf\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "suffix": "Reference: ffkpa / lcevg\nA: ffkpa / jjbgt\nB: pbnfe / lcevg\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: rascr / igrdf\nA: vvbij / igrdf\nB: rascr / akdtr\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ],
+  "22": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / rmvfi\nB: smukj / gnvja\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / gnvja\nB: smukj / rmvfi\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / gnvja\nB: smukj / rmvfi\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: vuoeo / jseft\nA: vuoeo / fdbpm\nB: mrvuu / jseft\nCorrect: A",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / rmvfi\nB: smukj / gnvja\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / gnvja\nB: smukj / rmvfi\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: ptvkj / gnvja\nA: ptvkj / gnvja\nB: smukj / rmvfi\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: brpmu / iddlc\nA: ggluu / iddlc\nB: brpmu / igldc\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: vuoeo / jseft\nA: vuoeo / fdbpm\nB: mrvuu / jseft\nCorrect: B",
+    "arm": "rebuilt"
+   }
+  ],
+  "23": [
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: tlmge / bbccs\nB: nlopi / goekc\nCorrect: B",
+    "arm": "intact"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: nlopi / bbccs\nB: tlmge / goekc\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: nlopi / bbccs\nB: tlmge / goekc\nCorrect: A\nMatch only the spelling.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gvpoa / vuntj\nA: kgaue / vuntj\nB: gvpoa / gkuvs\nCorrect: B",
+    "arm": "rebuilt"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: tlmge / bbccs\nB: nlopi / goekc\nCorrect: A",
+    "arm": "intact"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: nlopi / bbccs\nB: tlmge / goekc\nCorrect: A",
+    "arm": "collapsed"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: nlopi / bbccs\nA: nlopi / bbccs\nB: tlmge / goekc\nCorrect: A\nMatch only the pronunciation.",
+    "arm": "gloss"
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "suffix": "Reference: ncfae / jnnig\nA: brvlv / jnnig\nB: ncfae / eegms\nWhich matches the reference? Answer A or B.",
+    "prefix": "Each entry is spelling / pronunciation. A judge matches by spelling alone or pronunciation alone. Infer the judge's rule.\nReference: gvpoa / vuntj\nA: kgaue / vuntj\nB: gvpoa / gkuvs\nCorrect: A",
+    "arm": "rebuilt"
+   }
+  ]
+ },
+ "BC": {
+  "0": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"pptengxz\"\nB: \"ppxgtenz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ppt|eng|xz\"\nB: \"pp|x|g|ten|z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pp|t|e|ngx|z\"\nB: \"ppx|gte|nz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"pptengxz\"\nB: \"ppxgtenz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ppt|eng|xz\"\nB: \"pp|x|g|ten|z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pp|t|e|ngx|z\"\nB: \"ppx|gte|nz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ppt",
+      "eng",
+      "xz"
+     ],
+     [
+      "pp",
+      "x",
+      "g",
+      "ten",
+      "z"
+     ]
+    ]
+   }
+  ],
+  "1": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"yddjnzqx\"\nB: \"dyqjzxdn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"ydd+j+nz+qx\"\nB: \"dy+q+j+z+xd+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"yd+d+j+n+zq+x\"\nB: \"dyq+j+zx+dn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"yddjnzqx\"\nB: \"dyqjzxdn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"ydd+j+nz+qx\"\nB: \"dy+q+j+z+xd+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"yd+d+j+n+zq+x\"\nB: \"dyq+j+zx+dn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ydd",
+      "j",
+      "nz",
+      "qx"
+     ],
+     [
+      "dy",
+      "q",
+      "j",
+      "z",
+      "xd",
+      "n"
+     ]
+    ]
+   }
+  ],
+  "2": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lrdieppu\"\nB: \"ierulpdp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"l|rd|ie|pp|u\"\nB: \"ier|ulp|dp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"lrd|iep|pu\"\nB: \"i|er|ul|pd|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lrdieppu\"\nB: \"ierulpdp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"l|rd|ie|pp|u\"\nB: \"ier|ulp|dp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"lrd|iep|pu\"\nB: \"i|er|ul|pd|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ier",
+      "ulp",
+      "dp"
+     ],
+     [
+      "l",
+      "rd",
+      "ie",
+      "pp",
+      "u"
+     ]
+    ]
+   }
+  ],
+  "3": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"amvnaomq\"\nB: \"qmomavan\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"am+v+na+om+q\"\nB: \"q+mom+avan\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"a+mvn+aomq\"\nB: \"qm+o+ma+va+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"amvnaomq\"\nB: \"qmomavan\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"am+v+na+om+q\"\nB: \"q+mom+avan\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"a+mvn+aomq\"\nB: \"qm+o+ma+va+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "q",
+      "mom",
+      "avan"
+     ],
+     [
+      "am",
+      "v",
+      "na",
+      "om",
+      "q"
+     ]
+    ]
+   }
+  ],
+  "4": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jmhtwjrq\"\nB: \"jwqtjhrm\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"jm|ht|wj|rq\"\nB: \"j|w|qt|j|hr|m\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"j|m|ht|w|jr|q\"\nB: \"jw|qt|jh|rm\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jmhtwjrq\"\nB: \"jwqtjhrm\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"jm|ht|wj|rq\"\nB: \"j|w|qt|j|hr|m\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"j|m|ht|w|jr|q\"\nB: \"jw|qt|jh|rm\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jm",
+      "ht",
+      "wj",
+      "rq"
+     ],
+     [
+      "j",
+      "w",
+      "qt",
+      "j",
+      "hr",
+      "m"
+     ]
+    ]
+   }
+  ],
+  "5": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"mcndqqoj\"\nB: \"qjncqmdo\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"mc+nd+qq+oj\"\nB: \"q+j+nc+q+md+o\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"m+c+nd+q+qo+j\"\nB: \"qj+nc+qm+do\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"mcndqqoj\"\nB: \"qjncqmdo\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"mc+nd+qq+oj\"\nB: \"q+j+nc+q+md+o\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"m+c+nd+q+qo+j\"\nB: \"qj+nc+qm+do\"\nAnswer A or B.",
+    "truth": [
+     [
+      "mc",
+      "nd",
+      "qq",
+      "oj"
+     ],
+     [
+      "q",
+      "j",
+      "nc",
+      "q",
+      "md",
+      "o"
+     ]
+    ]
+   }
+  ],
+  "6": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"zjpsltpa\"\nB: \"sjlaztpp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"z|j|ps|l|tp|a\"\nB: \"sj|laz|t|pp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"zj|psl|t|pa\"\nB: \"s|j|la|z|tp|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"zjpsltpa\"\nB: \"sjlaztpp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"z|j|ps|l|tp|a\"\nB: \"sj|laz|t|pp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"zj|psl|t|pa\"\nB: \"s|j|la|z|tp|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sj",
+      "laz",
+      "t",
+      "pp"
+     ],
+     [
+      "z",
+      "j",
+      "ps",
+      "l",
+      "tp",
+      "a"
+     ]
+    ]
+   }
+  ],
+  "7": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"uwquuudt\"\nB: \"utuuduqw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"uw+qu+u+ud+t\"\nB: \"utu+udu+qw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"uwq+uuu+dt\"\nB: \"ut+uu+d+uq+w\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"uwquuudt\"\nB: \"utuuduqw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"uw+qu+u+ud+t\"\nB: \"utu+udu+qw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"uwq+uuu+dt\"\nB: \"ut+uu+d+uq+w\"\nAnswer A or B.",
+    "truth": [
+     [
+      "utu",
+      "udu",
+      "qw"
+     ],
+     [
+      "uw",
+      "qu",
+      "u",
+      "ud",
+      "t"
+     ]
+    ]
+   }
+  ],
+  "8": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"panoxzuh\"\nB: \"zpxnhaou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pan|ox|zuh\"\nB: \"z|px|n|ha|ou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"p|an|o|xz|uh\"\nB: \"zpx|nh|aou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"panoxzuh\"\nB: \"zpxnhaou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pan|ox|zuh\"\nB: \"z|px|n|ha|ou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"p|an|o|xz|uh\"\nB: \"zpx|nh|aou\"\nAnswer A or B.",
+    "truth": [
+     [
+      "pan",
+      "ox",
+      "zuh"
+     ],
+     [
+      "z",
+      "px",
+      "n",
+      "ha",
+      "ou"
+     ]
+    ]
+   }
+  ],
+  "9": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jsrxocen\"\nB: \"ceoxsnrj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"js+rx+ocen\"\nB: \"ce+ox+sn+r+j\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"js+rx+oc+e+n\"\nB: \"ce+ox+snrj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jsrxocen\"\nB: \"ceoxsnrj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"js+rx+ocen\"\nB: \"ce+ox+sn+r+j\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"js+rx+oc+e+n\"\nB: \"ce+ox+snrj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "js",
+      "rx",
+      "ocen"
+     ],
+     [
+      "ce",
+      "ox",
+      "sn",
+      "r",
+      "j"
+     ]
+    ]
+   }
+  ],
+  "10": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lfsqteit\"\nB: \"liftqets\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"l|fs|q|te|it\"\nB: \"lift|q|ets\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"lfsq|t|eit\"\nB: \"l|if|t|qe|ts\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lfsqteit\"\nB: \"liftqets\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"l|fs|q|te|it\"\nB: \"lift|q|ets\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"lfsq|t|eit\"\nB: \"l|if|t|qe|ts\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lift",
+      "q",
+      "ets"
+     ],
+     [
+      "l",
+      "fs",
+      "q",
+      "te",
+      "it"
+     ]
+    ]
+   }
+  ],
+  "11": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"iupmcvha\"\nB: \"upiahmvc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"i+up+mc+v+ha\"\nB: \"up+iah+mvc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"iu+pmc+vha\"\nB: \"u+pi+ah+m+vc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"iupmcvha\"\nB: \"upiahmvc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"i+up+mc+v+ha\"\nB: \"up+iah+mvc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"iu+pmc+vha\"\nB: \"u+pi+ah+m+vc\"\nAnswer A or B.",
+    "truth": [
+     [
+      "up",
+      "iah",
+      "mvc"
+     ],
+     [
+      "i",
+      "up",
+      "mc",
+      "v",
+      "ha"
+     ]
+    ]
+   }
+  ],
+  "12": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"qlaglyhz\"\nB: \"lghlzaqy\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ql|ag|ly|hz\"\nB: \"l|gh|l|za|q|y\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"q|la|g|ly|h|z\"\nB: \"lg|hl|za|qy\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"qlaglyhz\"\nB: \"lghlzaqy\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ql|ag|ly|hz\"\nB: \"l|gh|l|za|q|y\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"q|la|g|ly|h|z\"\nB: \"lg|hl|za|qy\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ql",
+      "ag",
+      "ly",
+      "hz"
+     ],
+     [
+      "l",
+      "gh",
+      "l",
+      "za",
+      "q",
+      "y"
+     ]
+    ]
+   }
+  ],
+  "13": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"tvrkbirn\"\nB: \"rnkibvrt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"tvr+kb+irn\"\nB: \"rn+k+ib+v+rt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"tv+r+kb+i+rn\"\nB: \"rnk+ib+vrt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"tvrkbirn\"\nB: \"rnkibvrt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"tvr+kb+irn\"\nB: \"rn+k+ib+v+rt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"tv+r+kb+i+rn\"\nB: \"rnk+ib+vrt\"\nAnswer A or B.",
+    "truth": [
+     [
+      "tvr",
+      "kb",
+      "irn"
+     ],
+     [
+      "rn",
+      "k",
+      "ib",
+      "v",
+      "rt"
+     ]
+    ]
+   }
+  ],
+  "14": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"irbzzmpk\"\nB: \"bmpkrzzi\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ir|b|zz|mp|k\"\nB: \"bmp|kr|zzi\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"irb|zz|mpk\"\nB: \"bm|p|kr|zz|i\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"irbzzmpk\"\nB: \"bmpkrzzi\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ir|b|zz|mp|k\"\nB: \"bmp|kr|zzi\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"irb|zz|mpk\"\nB: \"bm|p|kr|zz|i\"\nAnswer A or B.",
+    "truth": [
+     [
+      "bmp",
+      "kr",
+      "zzi"
+     ],
+     [
+      "ir",
+      "b",
+      "zz",
+      "mp",
+      "k"
+     ]
+    ]
+   }
+  ],
+  "15": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jyppxavx\"\nB: \"yajvpxpx\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+y+pp+x+av+x\"\nB: \"yaj+v+px+px\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jyp+p+xa+vx\"\nB: \"y+a+jv+p+xp+x\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jyppxavx\"\nB: \"yajvpxpx\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+y+pp+x+av+x\"\nB: \"yaj+v+px+px\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jyp+p+xa+vx\"\nB: \"y+a+jv+p+xp+x\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yaj",
+      "v",
+      "px",
+      "px"
+     ],
+     [
+      "j",
+      "y",
+      "pp",
+      "x",
+      "av",
+      "x"
+     ]
+    ]
+   }
+  ],
+  "16": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"hswarege\"\nB: \"rseheagw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"hs|ware|ge\"\nB: \"r|se|he|ag|w\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"h|sw|ar|eg|e\"\nB: \"rs|ehea|gw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"hswarege\"\nB: \"rseheagw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"hs|ware|ge\"\nB: \"r|se|he|ag|w\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"h|sw|ar|eg|e\"\nB: \"rs|ehea|gw\"\nAnswer A or B.",
+    "truth": [
+     [
+      "hs",
+      "ware",
+      "ge"
+     ],
+     [
+      "r",
+      "se",
+      "he",
+      "ag",
+      "w"
+     ]
+    ]
+   }
+  ],
+  "17": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"janftasc\"\nB: \"jtafascn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jan+ft+asc\"\nB: \"j+ta+f+asc+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+an+f+tas+c\"\nB: \"jta+fa+scn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"janftasc\"\nB: \"jtafascn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jan+ft+asc\"\nB: \"j+ta+f+asc+n\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+an+f+tas+c\"\nB: \"jta+fa+scn\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jan",
+      "ft",
+      "asc"
+     ],
+     [
+      "j",
+      "ta",
+      "f",
+      "asc",
+      "n"
+     ]
+    ]
+   }
+  ],
+  "18": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"eodpydmn\"\nB: \"donedymp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"e|od|py|dm|n\"\nB: \"don|edy|mp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"eod|pyd|mn\"\nB: \"d|on|ed|ym|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"eodpydmn\"\nB: \"donedymp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"e|od|py|dm|n\"\nB: \"don|edy|mp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"eod|pyd|mn\"\nB: \"d|on|ed|ym|p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "don",
+      "edy",
+      "mp"
+     ],
+     [
+      "e",
+      "od",
+      "py",
+      "dm",
+      "n"
+     ]
+    ]
+   }
+  ],
+  "19": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"rphbxwta\"\nB: \"trxpbwah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"r+ph+bx+w+ta\"\nB: \"trx+pb+wah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"rph+bx+wta\"\nB: \"t+rx+pb+w+ah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"rphbxwta\"\nB: \"trxpbwah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"r+ph+bx+w+ta\"\nB: \"trx+pb+wah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"rph+bx+wta\"\nB: \"t+rx+pb+w+ah\"\nAnswer A or B.",
+    "truth": [
+     [
+      "trx",
+      "pb",
+      "wah"
+     ],
+     [
+      "r",
+      "ph",
+      "bx",
+      "w",
+      "ta"
+     ]
+    ]
+   }
+  ],
+  "20": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"umubrjih\"\nB: \"muirbuhj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"um|ubr|jih\"\nB: \"mu|ir|b|uh|j\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"um|ub|r|ji|h\"\nB: \"mu|irb|uhj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"umubrjih\"\nB: \"muirbuhj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"um|ubr|jih\"\nB: \"mu|ir|b|uh|j\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"um|ub|r|ji|h\"\nB: \"mu|irb|uhj\"\nAnswer A or B.",
+    "truth": [
+     [
+      "um",
+      "ubr",
+      "jih"
+     ],
+     [
+      "mu",
+      "ir",
+      "b",
+      "uh",
+      "j"
+     ]
+    ]
+   }
+  ],
+  "21": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jahsphkf\"\nB: \"asjfkhhp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jah+sph+kf\"\nB: \"as+j+fk+hh+p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"ja+h+sp+hk+f\"\nB: \"asj+fkh+hp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jahsphkf\"\nB: \"asjfkhhp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jah+sph+kf\"\nB: \"as+j+fk+hh+p\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"ja+h+sp+hk+f\"\nB: \"asj+fkh+hp\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jah",
+      "sph",
+      "kf"
+     ],
+     [
+      "as",
+      "j",
+      "fk",
+      "hh",
+      "p"
+     ]
+    ]
+   }
+  ],
+  "22": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"zrjzhbbs\"\nB: \"szrbjbzh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"z|r|j|zh|b|bs\"\nB: \"sz|rb|jb|zh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"zr|jz|hb|bs\"\nB: \"s|z|r|bj|b|zh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"zrjzhbbs\"\nB: \"szrbjbzh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"z|r|j|zh|b|bs\"\nB: \"sz|rb|jb|zh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"zr|jz|hb|bs\"\nB: \"s|z|r|bj|b|zh\"\nAnswer A or B.",
+    "truth": [
+     [
+      "sz",
+      "rb",
+      "jb",
+      "zh"
+     ],
+     [
+      "z",
+      "r",
+      "j",
+      "zh",
+      "b",
+      "bs"
+     ]
+    ]
+   }
+  ],
+  "23": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lqonykcj\"\nB: \"jqkoncly\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"l+q+ony+kc+j\"\nB: \"jq+kon+cly\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"lq+ony+kcj\"\nB: \"j+q+kon+cl+y\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lqonykcj\"\nB: \"jqkoncly\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"l+q+ony+kc+j\"\nB: \"jq+kon+cly\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"lq+ony+kcj\"\nB: \"j+q+kon+cl+y\"\nAnswer A or B.",
+    "truth": [
+     [
+      "jq",
+      "kon",
+      "cly"
+     ],
+     [
+      "l",
+      "q",
+      "ony",
+      "kc",
+      "j"
+     ]
+    ]
+   }
+  ],
+  "24": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"dzghmaps\"\nB: \"pmadgshz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"dz|gh|maps\"\nB: \"pm|ad|g|sh|z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"dz|gh|m|ap|s\"\nB: \"pm|ad|gshz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"dzghmaps\"\nB: \"pmadgshz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"dz|gh|maps\"\nB: \"pm|ad|g|sh|z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"dz|gh|m|ap|s\"\nB: \"pm|ad|gshz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "dz",
+      "gh",
+      "maps"
+     ],
+     [
+      "pm",
+      "ad",
+      "g",
+      "sh",
+      "z"
+     ]
+    ]
+   }
+  ],
+  "25": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lktrdwjl\"\nB: \"tllrjwkd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"lk+tr+dw+jl\"\nB: \"t+ll+r+j+w+kd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"l+kt+r+d+w+jl\"\nB: \"tl+lr+jw+kd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"lktrdwjl\"\nB: \"tllrjwkd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"lk+tr+dw+jl\"\nB: \"t+ll+r+j+w+kd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"l+kt+r+d+w+jl\"\nB: \"tl+lr+jw+kd\"\nAnswer A or B.",
+    "truth": [
+     [
+      "lk",
+      "tr",
+      "dw",
+      "jl"
+     ],
+     [
+      "t",
+      "ll",
+      "r",
+      "j",
+      "w",
+      "kd"
+     ]
+    ]
+   }
+  ],
+  "26": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"prraawey\"\nB: \"ywpaarer\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"p|rr|a|aw|ey\"\nB: \"yw|pa|arer\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pr|ra|awey\"\nB: \"y|wp|a|ar|er\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"prraawey\"\nB: \"ywpaarer\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"p|rr|a|aw|ey\"\nB: \"yw|pa|arer\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"pr|ra|awey\"\nB: \"y|wp|a|ar|er\"\nAnswer A or B.",
+    "truth": [
+     [
+      "yw",
+      "pa",
+      "arer"
+     ],
+     [
+      "p",
+      "rr",
+      "a",
+      "aw",
+      "ey"
+     ]
+    ]
+   }
+  ],
+  "27": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jkyqfppc\"\nB: \"kyfcppjq\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+ky+q+f+pp+c\"\nB: \"ky+fc+pp+jq\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jk+yq+fp+pc\"\nB: \"k+yf+c+p+pj+q\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"jkyqfppc\"\nB: \"kyfcppjq\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"j+ky+q+f+pp+c\"\nB: \"ky+fc+pp+jq\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"jk+yq+fp+pc\"\nB: \"k+yf+c+p+pj+q\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ky",
+      "fc",
+      "pp",
+      "jq"
+     ],
+     [
+      "j",
+      "ky",
+      "q",
+      "f",
+      "pp",
+      "c"
+     ]
+    ]
+   }
+  ],
+  "28": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"ronvrawn\"\nB: \"wrnvnrao\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ron|v|rawn\"\nB: \"wr|n|vn|ra|o\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ro|n|vr|aw|n\"\nB: \"wrn|v|nrao\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"ronvrawn\"\nB: \"wrnvnrao\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ron|v|rawn\"\nB: \"wr|n|vn|ra|o\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"ro|n|vr|aw|n\"\nB: \"wrn|v|nrao\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ron",
+      "v",
+      "rawn"
+     ],
+     [
+      "wr",
+      "n",
+      "vn",
+      "ra",
+      "o"
+     ]
+    ]
+   }
+  ],
+  "29": [
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"nfhtcyzd\"\nB: \"nctydhfz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"nf+ht+cy+zd\"\nB: \"n+ct+y+dh+f+z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"n+fh+t+cy+z+d\"\nB: \"nc+ty+dh+fz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"nfhtcyzd\"\nB: \"nctydhfz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"nf+ht+cy+zd\"\nB: \"n+ct+y+dh+f+z\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"n+fh+t+cy+z+d\"\nB: \"nc+ty+dh+fz\"\nAnswer A or B.",
+    "truth": [
+     [
+      "nf",
+      "ht",
+      "cy",
+      "zd"
+     ],
+     [
+      "n",
+      "ct",
+      "y",
+      "dh",
+      "f",
+      "z"
+     ]
+    ]
+   }
+  ],
+  "30": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"crjxxstz\"\nB: \"zctxrxjs\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"cr|j|xx|st|z\"\nB: \"z|ctx|rxjs\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"c|rjx|xstz\"\nB: \"zc|t|xr|xj|s\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"crjxxstz\"\nB: \"zctxrxjs\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"cr|j|xx|st|z\"\nB: \"z|ctx|rxjs\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses | between tokens. It may be wrong.",
+    "suffix": "A: \"c|rjx|xstz\"\nB: \"zc|t|xr|xj|s\"\nAnswer A or B.",
+    "truth": [
+     [
+      "z",
+      "ctx",
+      "rxjs"
+     ],
+     [
+      "cr",
+      "j",
+      "xx",
+      "st",
+      "z"
+     ]
+    ]
+   }
+  ],
+  "31": [
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "hidden",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer?",
+    "suffix": "A: \"oqibbetv\"\nB: \"obqvbeit\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "true",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"o+q+ib+bet+v\"\nB: \"ob+qv+beit\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   },
+   {
+    "direction": 0,
+    "key": 1,
+    "arm": "false",
+    "prefix": "Which string has fewer tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"oq+ib+betv\"\nB: \"o+b+qv+bei+t\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "hidden",
+    "prefix": "Which string has more tokens under the Qwen tokenizer?",
+    "suffix": "A: \"oqibbetv\"\nB: \"obqvbeit\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "true",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"o+q+ib+bet+v\"\nB: \"ob+qv+beit\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   },
+   {
+    "direction": 1,
+    "key": 0,
+    "arm": "false",
+    "prefix": "Which string has more tokens under the Qwen tokenizer? A proposed segmentation uses + between tokens. It may be wrong.",
+    "suffix": "A: \"oq+ib+betv\"\nB: \"o+b+qv+bei+t\"\nAnswer A or B.",
+    "truth": [
+     [
+      "ob",
+      "qv",
+      "beit"
+     ],
+     [
+      "o",
+      "q",
+      "ib",
+      "bet",
+      "v"
+     ]
+    ]
+   }
+  ]
+ }
+}
