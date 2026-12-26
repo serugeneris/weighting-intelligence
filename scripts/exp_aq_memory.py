@@ -465,6 +465,8 @@ def clone_cache(cache: DynamicCache) -> DynamicCache:
             new_layer.device = layer.device
             new_layer.dtype = layer.dtype
             new_layer.record_past = layer.record_past
+            if hasattr(layer, "cumulative_length_linear"):
+                new_layer.cumulative_length_linear = copy.deepcopy(layer.cumulative_length_linear)
             new_layer.is_conv_states_initialized = dict(layer.is_conv_states_initialized)
             new_layer.is_recurrent_states_initialized = dict(layer.is_recurrent_states_initialized)
             new_layer.has_previous_state = dict(layer.has_previous_state)
@@ -689,6 +691,10 @@ class RecurrentCueEngine:
             use_qk_l2norm_in_kernel: bool = False,
             **kwargs,
         ):
+            if key.size(2) != value.size(2):
+                repeats = value.size(2) // key.size(2)
+                query = query.repeat_interleave(repeats, dim=2)
+                key = key.repeat_interleave(repeats, dim=2)
             l = active_layer["idx"]
             if l is not None:
                 called_layers.add(l)
