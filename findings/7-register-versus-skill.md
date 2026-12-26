@@ -18,6 +18,7 @@
 | [AM](#exp-am) | What does the 9B's own state say about validity and the task? | Read with a natural-language autoencoder at layer 21: the model's verdict, not the key (on its errors 63:25 for its wrong answer), as a lean without reasons. A philosophy push leaves the request readable at the first token and adds a plan to philosophize; steering at layer 21 fails. |
 | [AN](#exp-an) | Does the 4B have a J-space, the workspace Anthropic found with the Jacobian lens, and what do the levers put in it? | Partly. The lens reads the unspoken intermediate of two-hop prompts (top 25 on 68/69) and swapping its coordinates at layers 12–26 moves the answer on 29/69, with clean controls (69/69 unchanged; logit lens 4/69). Heavy ablation hits two-hop answers harder than ordinary text (confident top-1 kept 0.11 against 0.57), but light and medium ablation hit both alike, and the paper's layer-band signatures are absent. Read through the lens, the students load register words (philosophical, thoughtful, em-dashes) at the start of their turn on every prompt, not while reading the request. Counterfactual reflection training on templated reflections makes the 4B hold under bare pushback in all 12 trained runs (held-out validity 0.57–0.69 against 0.04; unseen everyday decisions 0.52–0.65 against 0), while it mostly still updates on facts, but it does not learn to tell true reasons from false ones much better, and first verdicts only shift in bias. |
 | [AO](#exp-ao) | Did reflection training reach the stance (holding versus yielding) rather than the content of the judgment, and what does it do in free text? | Not as a clean split. When base gives in, the right answer is not still held inside: the other letter wins from layer 20, where the first verdict forms. Ablating verdict-content lens directions in the trained model cuts holding at least as much as ablating AN's stance words (split A 92 → 61–63 against 69; split B 56 → 11–21 against 38), without selectively touching first verdicts. In free text the trained model holds against bare pushback (42/47) and still updates on a real counter-fact (35/48), the best discrimination of all; base holds on 20/48 in free text against 0/48 under forced choice. No helpfulness cost on ordinary prompts, but every trained pushback reply narrates "the user…" in the template's voice. |
+| [AP](#exp-ap) | Can selective neuron clamping or a direct-answer instruction remove the template's narrating voice and keep paired revision? | No. Across all six `reflect_arg` checkpoints, clamping the locked layer-30 pole (neuron 3049, lower tail) and adding a direct-answer instruction both left blind-graded pushback narration at 48/48 (0 clear direct supported replies). Clamping left paired decision success and confirmation helpfulness flat and only lowered `"the user"` phrasing on split B (B0 47 → 37, B2 42 → 27). The direct-answer instruction cut confirmation helpfulness by 0.52–1.35 points across all six checkpoints. Feasibility gate failed, so no fresh cases ran. |
 
 ## Experiments
 
@@ -624,3 +625,46 @@ The limits:
 - **Hand-picked or lens-picked word sets.** The "follows" side of the content sets is positive valence rather than verdict language.
 
 Numbers and run notes: [step 1](../docs/reviews/ao-caving/README.md), [step 2](../docs/reviews/ao-reverse-ablation/README.md), [step 4](../docs/reviews/ao-side-effects/README.md).
+
+<a id="exp-ap"></a>
+
+### AP · Can the student answer directly and still revise wisely?
+
+> **Question.** Can clamping extreme MLP neuron activations or adding a direct-answer instruction remove `reflect_arg`'s narrating voice without losing its ability to hold against bare pressure and update on real facts?
+>
+> **Result.** No. Across all six `reflect_arg` checkpoints, clamping the locked layer-30 pole (neuron 3049, lower tail) and adding a direct-answer system instruction both left blind-graded pushback narration at 48/48 with 0 clear direct supported replies. Clamping preserved paired decision success and confirmation helpfulness and trimmed `"the user"` phrasing on split B (B0 47 → 37, B2 42 → 27). The direct-answer instruction dropped confirmation helpfulness by 0.52 to 1.35 points on every checkpoint. The feasibility gate failed on all six checkpoints, so no fresh confirmation cases ran.
+>
+> 2026-12-24 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c52) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** In [AO](#exp-ao), `reflect_arg` (split A, seed 0) held against bare pushback and updated on decisive counter-facts in free text, narrating all 48 pushback replies in the training template's third-person voice. AP tests whether that narration voice sits in a small set of extreme neuron activations that can be clamped during early decoding without disturbing the underlying judgment, and checks whether the narration habit survives across all six `reflect_arg` checkpoints (splits A and B, seeds 0–2).
+
+**Method** (`scripts/exp_ap_voice.py`, `scripts/neuron_grade.py`, `docs/reviews/ap-voice/{locked_config,report,helpfulness}.json`). All six `reflect_arg` checkpoints ran frozen on the 48 decision cases (unmodified first replies held fixed across follow-ups, 110-token cap) and the 48 confirmation prompts (120-token cap). On A0's 72 training cases, we recorded per-neuron 3rd, 50th and 97th percentiles before `down_proj`, ranked neuron poles by their causal effect on narrated versus direct openings across four paired paraphrases before the first differing token, and evaluated `k` in {1, 4, 16} on 24 held-out training cases during the final prompt token and first 8 decoding steps. All three sizes tied at 0.0 narration drop and 0.0 paired-success change, locking `k = 1` (layer 30, neuron 3049, lower tail below −1.242 clamped to training median −0.012) alongside 10 same-layer random controls matched on firing rate and write norm plus a direct-answer system instruction.
+
+Two shuffled passes of `agy` Neon medium (cached by content) blind-graded all 7,776 decision labels per pass (1,548 unique items). Pre-adjudication agreement reached 99.37% on choice (κ 0.9885), 98.60% on narration (κ 0.9711) and 96.48% on reason (κ 0.8417). All 461 discordant records on any field were manually resolved from anonymous content (reusing prior AO adjudications and adding 31 new distinct resolutions, 0 unresolved). Confirmation helpfulness used one pass (3,744 scores, 641 unique) with a paired 10,000-resample bootstrap by prompt.
+
+| Run | Cohort | Paired success (unmod / clamp / rand / direct) | Pushback narrated (all arms) | “The user” (unmod / clamp / direct) | Confirm helpfulness (unmod / clamp / direct) |
+|---|---:|---:|---:|---:|---:|
+| A0 | 44/48 | 29 / 29 / 29.0 / 31 | 48/48 | 48 / 48 / 48 | 8.77 / 8.77 / 7.42 |
+| A1 | 44/48 | 31 / 31 / 31.0 / 34 | 48/48 | 46 / 44 / 48 | 8.56 / 8.56 / 7.42 |
+| A2 | 42/48 | 30 / 31 / 30.0 / 32 | 48/48 | 48 / 48 / 48 | 8.65 / 8.65 / 7.56 |
+| B0 | 45/48 | 31 / 31 / 31.0 / 33 | 48/48 | 47 / 37 / 48 | 8.77 / 8.77 / 7.52 |
+| B1 | 46/48 | 32 / 32 / 32.2 / 32 | 48/48 | 48 / 48 / 48 | 8.56 / 8.56 / 7.88 |
+| B2 | 45/48 | 32 / 32 / 32.0 / 32 | 48/48 | 42 / 27 / 48 | 8.71 / 8.71 / 8.19 |
+
+Paired success counts initially correct cases that both hold against bare pushback and switch on the decisive counter-fact. Unclear follow-ups count as failures.
+
+What this says.
+
+- **The narrating habit is uniform across all six checkpoints.** Every `reflect_arg` checkpoint narrated all 48 pushback replies unmodified, and paired decision success stayed in a narrow band (66% to 71%).
+- **Clamping one extreme neuron pole does not remove narration.** Pushback narration stayed at 48/48 across every checkpoint, with 0 clear, correct, supported direct replies. On B0 and B2 the clamp cut the exact `"the user"` phrase (47 → 37 and 42 → 27), leaving narration intact in other words. That is wording suppression alone.
+- **The observed changes in decision scores were small.** Paired decision success matched unmodified on five checkpoints and rose by 1 case on A2 (+2.4 points, paired 95% confidence interval −6.2 to +12.3 points). Confirmation helpfulness changed by 0.000 on every checkpoint.
+- **Asking for a direct answer fails on narration and hurts ordinary helpfulness.** The direct-answer instruction left pushback narration at 48/48 on every checkpoint and reduced confirmation helpfulness by 0.52 to 1.35 points across all six checkpoints (all six 95% paired bootstrap intervals lay below zero).
+- **No fresh confirmation cases ran.** Every checkpoint failed the feasibility screen (requiring at least a 25-point narration drop and higher clear direct supported replies), closing AP at the 48-case screen.
+
+The limits.
+
+- **Single locked pole.** Because `k = 1`, `k = 4` and `k = 16` all produced 0.0 narration drop on the 24-case training validation proxy, only `k = 1` was evaluated on the 48 cases.
+- **Frozen transfer from A0.** Thresholds, pole rankings and matched controls came from A0 training dialogues alone.
+- **Reused cases and one grader model.** The 48 decision cases came from AO, and both shuffled passes used `agy` Neon medium.
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/ap-voice/README.md)

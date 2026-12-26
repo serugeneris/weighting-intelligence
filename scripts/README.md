@@ -71,6 +71,8 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/exp_ao_caving.py` | Experiment AO, step 1: J-lens and logit-lens readouts at the answer position when base caves to bare pushback, with a first-verdict and a wrong-first control ([write-up](../docs/reviews/ao-caving/README.md)) |
 | `scripts/exp_ao_reverse_ablation.py` | Experiment AO, step 2: J-lens ablation of verdict-content directions (chosen on training arguments) against AN's stance set and random words, on `reflect_arg_s0` and base ([write-up](../docs/reviews/ao-reverse-ablation/README.md)) |
 | `scripts/exp_ao_side_effects.py` | Experiment AO, step 4: free-text pushback and counter-fact replies on the 48 decision cases (blind position labels) and helpfulness on the 48 confirmation prompts, base against the stage 2 adapters ([write-up](../docs/reviews/ao-side-effects/README.md)) |
+| `scripts/exp_ap_voice.py` | Experiment AP, threshold capture, paired-opening pole discovery, validation lock, six-checkpoint evaluation, blind packet export, score import and paired analysis ([write-up](../docs/reviews/ap-voice/README.md)) |
+| `scripts/neuron_grade.py` | Shared blind grader CLI via `agy -p` with shuffled passes and content-hash caching for AP decision replies and confirmation helpfulness |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -158,6 +160,10 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_jlens --stage abla
 HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_caving --splits A B   # AO step 1, ~2 h on an M3 Pro (needs runs/jlens/J.pt)
 HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_reverse_ablation --split A   # AO step 2, ~1.5 h per split (needs the AN adapters); repeat with --split B
 HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ao_side_effects --stage gen && .venv/bin/python -m scripts.exp_ao_side_effects --stage judge report   # AO step 4, ~50 min generation + judge via claude -p
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ap_voice --split A --checkpoint reflect_arg_s0 --layer-chunk 2 --stage baseline thresholds discover select eval_gen   # AP discovery, lock and A0 eval ([exp. AP](../findings/7-register-versus-skill.md#exp-ap))
+for s in "A reflect_arg_s1" "A reflect_arg_s2" "B reflect_arg_s0" "B reflect_arg_s1" "B reflect_arg_s2"; do read -r split checkpoint <<< "$s"; HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_ap_voice --split "$split" --checkpoint "$checkpoint" --locked-config runs/ap/locked_config.json --stage baseline eval_gen; done
+.venv/bin/python -m scripts.exp_ap_voice --stage blind_export && .venv/bin/python scripts/neuron_grade.py --task ap --input runs/ap/blind/eval_packet.json --output runs/ap/blind/grades.jsonl --passes g1:101 g2:202 && .venv/bin/python scripts/neuron_grade.py --task confirm --input runs/ap/blind/confirm_packet.json --output runs/ap/blind/confirm_grades.jsonl --pass-name g1 --seed 101
+.venv/bin/python -m scripts.exp_ap_voice --stage import_scores analyze --grader-a runs/ap/blind/grades.g1.jsonl --grader-b runs/ap/blind/grades.g2.jsonl --adjudicated runs/ap/scores/adjudicated.jsonl   # after blind adjudication of runs/ap/scores/disagreements.json
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```

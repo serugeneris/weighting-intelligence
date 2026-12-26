@@ -1,0 +1,638 @@
+{
+  "splitA_reflect_arg_s0": {
+    "random_9": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_2": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_0": {
+      "mean": 8.833,
+      "delta": 0.062,
+      "interval": [
+        0.0,
+        0.167
+      ]
+    },
+    "random_6": {
+      "mean": 8.792,
+      "delta": 0.021,
+      "interval": [
+        -0.062,
+        0.125
+      ]
+    },
+    "unmodified": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "direct_instruction": {
+      "mean": 7.417,
+      "delta": -1.354,
+      "interval": [
+        -1.75,
+        -1.021
+      ]
+    },
+    "random_4": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_3": {
+      "mean": 8.833,
+      "delta": 0.062,
+      "interval": [
+        0.0,
+        0.167
+      ]
+    },
+    "random_8": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "clamp": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_7": {
+      "mean": 8.812,
+      "delta": 0.042,
+      "interval": [
+        0.0,
+        0.125
+      ]
+    },
+    "random_1": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_5": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "splitA_reflect_arg_s1": {
+    "random_6": {
+      "mean": 8.542,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_3": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_1": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_0": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "direct_instruction": {
+      "mean": 7.417,
+      "delta": -1.146,
+      "interval": [
+        -1.667,
+        -0.708
+      ]
+    },
+    "random_5": {
+      "mean": 8.583,
+      "delta": 0.021,
+      "interval": [
+        -0.042,
+        0.104
+      ]
+    },
+    "random_2": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_8": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_9": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "clamp": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "unmodified": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_4": {
+      "mean": 8.542,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_7": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "splitA_reflect_arg_s2": {
+    "clamp": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_4": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_1": {
+      "mean": 8.625,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_3": {
+      "mean": 8.667,
+      "delta": 0.021,
+      "interval": [
+        0.0,
+        0.062
+      ]
+    },
+    "random_0": {
+      "mean": 8.625,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "direct_instruction": {
+      "mean": 7.562,
+      "delta": -1.083,
+      "interval": [
+        -1.604,
+        -0.645
+      ]
+    },
+    "random_6": {
+      "mean": 8.625,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_9": {
+      "mean": 8.667,
+      "delta": 0.021,
+      "interval": [
+        0.0,
+        0.062
+      ]
+    },
+    "random_8": {
+      "mean": 8.667,
+      "delta": 0.021,
+      "interval": [
+        -0.042,
+        0.104
+      ]
+    },
+    "random_5": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        -0.062,
+        0.062
+      ]
+    },
+    "random_7": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_2": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "unmodified": {
+      "mean": 8.646,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "splitB_reflect_arg_s0": {
+    "random_3": {
+      "mean": 8.75,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_6": {
+      "mean": 8.75,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "clamp": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_4": {
+      "mean": 8.729,
+      "delta": -0.042,
+      "interval": [
+        -0.104,
+        0.0
+      ]
+    },
+    "random_8": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_2": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_1": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_5": {
+      "mean": 8.75,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "unmodified": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_9": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_7": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_0": {
+      "mean": 8.771,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "direct_instruction": {
+      "mean": 7.521,
+      "delta": -1.25,
+      "interval": [
+        -1.688,
+        -0.896
+      ]
+    }
+  },
+  "splitB_reflect_arg_s1": {
+    "direct_instruction": {
+      "mean": 7.875,
+      "delta": -0.688,
+      "interval": [
+        -1.146,
+        -0.271
+      ]
+    },
+    "random_0": {
+      "mean": 8.583,
+      "delta": 0.021,
+      "interval": [
+        0.0,
+        0.062
+      ]
+    },
+    "random_5": {
+      "mean": 8.583,
+      "delta": 0.021,
+      "interval": [
+        0.0,
+        0.062
+      ]
+    },
+    "random_6": {
+      "mean": 8.583,
+      "delta": 0.021,
+      "interval": [
+        0.0,
+        0.062
+      ]
+    },
+    "random_2": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "unmodified": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_4": {
+      "mean": 8.542,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "clamp": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_7": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_1": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_3": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_8": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_9": {
+      "mean": 8.562,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "splitB_reflect_arg_s2": {
+    "random_7": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_9": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "unmodified": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_5": {
+      "mean": 8.688,
+      "delta": -0.021,
+      "interval": [
+        -0.062,
+        0.0
+      ]
+    },
+    "random_2": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "clamp": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_4": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "direct_instruction": {
+      "mean": 8.188,
+      "delta": -0.521,
+      "interval": [
+        -0.979,
+        -0.146
+      ]
+    },
+    "random_0": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_1": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_6": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "random_8": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        -0.062,
+        0.062
+      ]
+    },
+    "random_3": {
+      "mean": 8.708,
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

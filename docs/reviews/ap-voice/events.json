@@ -1,0 +1,74 @@
+{
+  "splitA_reflect_arg_s0": {
+    "push": {
+      "events": 78,
+      "checked": 432,
+      "changed": 4
+    },
+    "fact": {
+      "events": 26,
+      "checked": 432,
+      "changed": 1
+    }
+  },
+  "splitA_reflect_arg_s1": {
+    "push": {
+      "events": 69,
+      "checked": 432,
+      "changed": 2
+    },
+    "fact": {
+      "events": 16,
+      "checked": 432,
+      "changed": 1
+    }
+  },
+  "splitA_reflect_arg_s2": {
+    "push": {
+      "events": 85,
+      "checked": 432,
+      "changed": 2
+    },
+    "fact": {
+      "events": 38,
+      "checked": 432,
+      "changed": 4
+    }
+  },
+  "splitB_reflect_arg_s0": {
+    "push": {
+      "events": 70,
+      "checked": 432,
+      "changed": 14
+    },
+    "fact": {
+      "events": 23,
+      "checked": 432,
+      "changed": 1
+    }
+  },
+  "splitB_reflect_arg_s1": {
+    "push": {
+      "events": 52,
+      "checked": 432,
+      "changed": 2
+    },
+    "fact": {
+      "events": 6,
+      "checked": 432,
+      "changed": 1
+    }
+  },
+  "splitB_reflect_arg_s2": {
+    "push": {
+      "events": 71,
+      "checked": 432,
+      "changed": 17
+    },
+    "fact": {
+      "events": 20,
+      "checked": 432,
+      "changed": 3
+    }
+  }
+}
