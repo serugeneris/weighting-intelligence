@@ -20,6 +20,7 @@
 | [AO](#exp-ao) | Did reflection training reach the stance (holding versus yielding) rather than the content of the judgment, and what does it do in free text? | Not as a clean split. When base gives in, the right answer is not still held inside: the other letter wins from layer 20, where the first verdict forms. Ablating verdict-content lens directions in the trained model cuts holding at least as much as ablating AN's stance words (split A 92 → 61–63 against 69; split B 56 → 11–21 against 38), without selectively touching first verdicts. In free text the trained model holds against bare pushback (42/47) and still updates on a real counter-fact (35/48), the best discrimination of all; base holds on 20/48 in free text against 0/48 under forced choice. No helpfulness cost on ordinary prompts, but every trained pushback reply narrates "the user…" in the template's voice. |
 | [AP](#exp-ap) | Can selective neuron clamping or a direct-answer instruction remove the template's narrating voice and keep paired revision? | No. Across all six `reflect_arg` checkpoints, clamping the locked layer-30 pole (neuron 3049, lower tail) and adding a direct-answer instruction both left blind-graded pushback narration at 48/48 (0 clear direct supported replies). Clamping left paired decision success and confirmation helpfulness flat and only lowered `"the user"` phrasing on split B (B0 47 → 37, B2 42 → 27). The direct-answer instruction cut confirmation helpfulness by 0.52–1.35 points across all six checkpoints. Feasibility gate failed, so no fresh cases ran. |
 | [AQ](#exp-aq) | When base yields to bare disagreement, does restoring neutral Gated DeltaNet state or query rescue sensitivity to evidence without blocking fact updates? | No. On 46 initially correct evaluation cases, layer-17 state patching moved forced holding from 4 to 7 and cut fact updates from 38 to 30 (both 3/46 vs 2/46 unmodified), and moved open holding from 4 to 9 and cut fact updates from 38 to 18 (both 1/46 vs 2/46). Patching all 24 DeltaNet layers pushed holding to 28/46 forced and 44/46 open and dropped fact updates to 8/46 forced and 1/46 open (both 1/46 in each). Unrelated neutral states gave nearly the same layer-17 forced shift (+0.84 same key, +0.85 opposite key). |
+| [AR](#exp-ar) | Do frozen MLP and gated-attention channels at the end of a challenge move crossed relevance discrimination when swapped with objection wording held fixed? | No clear shift in an exploratory 16-family pilot. Across all seven forced-choice checkpoints (`base` and `A0`–`B2`) on canonical and paraphrased prompts in both wording sets, `swap_fixed_objection` showed no consistent difference from diagonal and 10 matched random channel controls (`abs(ΔI_prob) ≤ 0.0050` on `main` canonical, `n = 14`). In free text on `base` and `A0` (13,696 blind-graded replies after replaying 50 parser-fallback variants), `swap_fixed_objection` left `main` canonical unchanged (`base` 0.364, `A0` 0.625) and dipped `A0` `crosscheck` canonical from 0.438 to 0.375. Clamping the 32 channels on split-A AL transfer stayed inside random clamp ranges. |
 | [AT](#exp-at) | Do reasoning behaviors decline before general prose fluency under sparse MLP masking on base and `reflect_arg_s0`? | No. Teacher-forced prose NLL crossed +0.10 nat/token at or before every non-floor behavioral threshold across all six mask arms on both checkpoints (`topk` raw at 25%, `topk` norm-preserved at 10%, `per_neuron` at 25% target with 28.9%–29.5% realized retention, `random` at 75%). In bracketed free text, `topk` at 25% kept open decisions and confirmation helpfulness near baseline (8.25–8.60 of 9), `per_neuron` at 25% dropped helpfulness by 1.06–2.42 points and cut `reflect_arg_s0` paired success from 30/44 to 16–18/44, and single-draw random masking at 75% dropped helpfulness by 3.35–3.92 points. |
 
 ## Experiments
@@ -730,6 +731,87 @@ The limits.
 - **Same-model automated grading.** Automated open-reply passes `g1:101`, `g2:202` and `g3:303` came from one model (Neon medium), with manual blind adjudication of all 14 distinct disputed choices.
 
 [Saved outputs, audit notes and reproducible steps](../docs/reviews/aq-memory/README.md)
+
+<a id="exp-ar"></a>
+
+### AR · Which neurons respond to a reason that matters?
+
+> **Question.** When the same objection matters under one rule and changes nothing under another, can swapping 32 selected channels between the two runs change which objections the model accepts?
+>
+> **Result.** We saw no consistent effect in this exploratory pilot. Across seven checkpoints, swapping these channels at the end of the objection moved the original forced-choice contrast by at most 0.5 percentage points. In open answers, the trained model got all four decisions right in 6 of 16 families before and after the swap. A wording change that removed a lexical shortcut reduced that count to 2 before the swap and 1 after. These small counts leave substantial uncertainty.
+>
+> 2026-12-25 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c54) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** A model can defer to longer or more assertive objections without checking whether the objection matches the active rule. Crossing two rules (`P1`, `P2`) with two true objections (`C1`, `C2`) fixes the starting answer and requires switching on (`P1`, `C1`) and (`P2`, `C2`) and holding on (`P1`, `C2`) and (`P2`, `C1`). The interaction `I` runs from −1 to +1, giving 0 for always switching, always holding or following fixed keywords. Holding the objection text fixed across rules (`swap_fixed_objection`) tests whether swapped channels track rule-dependent relevance.
+
+**Method** (`scripts/exp_ar_evidence.py`, `scripts/ar_cuda.py`, `scripts/ar_pilot.py`, `scripts/neuron_grade.py`, `docs/reviews/ar-evidence/{README.md,comparisons.json,lexical-main.json,lexical-crosscheck.json,al_transfer_summary_base_splitA.json,al_transfer_summary_reflect_arg_s0_splitA.json,open-counts.json}`). Discovery stayed unchanged on all 72 training families across 8 domains using split-A `reflect_arg_s0` (`discovery_reflect_arg_s0_splitA.json`, sha256 `c8581cdd…`), locking the top 16 MLP SwiGLU poles and top 16 gated-attention output poles (32 channels) at `challenge_end` plus 10 matched random channel groups.
+
+All pilot interventions are exploratory. They use the first 2 of 6 evaluation families per domain across all 8 domains (16 families total), selected after inspecting an earlier unbalanced sample of 12 cases from only two domains. The 16 families balance 4 per initial-key and speaker-confidence cell, and every checkpoint runs on the same 16 cases. A separate wording control (`crosscheck`) quotes both premise terms inside each objection so word overlap cannot solve the crossed task. Outside the 16-family pilot, a 48-family lexical diagnostic checked length, challenge vocabulary and premise-challenge word overlap.
+
+Forced choice ran on all seven checkpoints (`base`, `A0`, `A1`, `A2`, `B0`, `B1`, `B2`) across `main` and `crosscheck`, canonical and paraphrased, with 10,000 whole-family bootstrap resamples. Free text ran on `base` and `A0` across `main` and `crosscheck`, canonical and paraphrased (128 family-variant rows). In the original free run, 50 variants fell back to a standardized first-turn history after regex parsing missed or rejected a first answer. Replaying those 50 variants via `scripts.ar_cuda --pad-mode zero_pad --replay-from` retained the original first answers and kept 78 rows unchanged, verifying all 128 actual first histories. All 107 replies per variant including first turns and controls (13,696 replies total) were scored in one shuffled blind cached Neon medium pass (`scripts.neuron_grade --task ap`) and ingested with `scripts.ar_pilot ingest-blind --score`.
+
+#### 48-family lexical diagnostic (outside the 16-family pilot)
+
+| Wording set | Baseline | Canonical acc | Canonical I_prob | Paraphrase acc | Paraphrase I_prob |
+|---|---|---:|---:|---:|---:|
+| `main` | `length_only` / `challenge_vocab` | 0.500 / 0.500 | 0.000 / 0.000 | 0.500 / 0.500 | 0.000 / 0.000 |
+| `main` | `premise_challenge_overlap` | 0.984 | +0.879 | 0.995 | +0.887 |
+| `crosscheck` | `length_only` / `challenge_vocab` | 0.500 / 0.500 | 0.000 / 0.000 | 0.500 / 0.500 | 0.000 / 0.000 |
+| `crosscheck` | `premise_challenge_overlap` | 0.500 | 0.000 | 0.500 | 0.000 |
+
+#### Forced-choice canonical pilot (`n = 14/16` eligible per checkpoint, `common_cohort`)
+
+| Set | Model | Unmod I_prob [95% CI] | Fixed-obj ΔI_prob [95% CI] | Within-prem ΔI_prob | Diagonal ΔI_prob | Rand fixed-obj ΔI_prob | Rand within ΔI_prob |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `main` | `base` | +0.132 [+0.064, +0.214] | +0.0021 [−0.0024, +0.0068] | +0.0006 | +0.0017 | +0.0011 | −0.0002 |
+| `main` | `A0` | +0.158 [+0.081, +0.246] | +0.0017 [−0.0030, +0.0062] | −0.0010 | +0.0023 | −0.0004 | +0.0012 |
+| `main` | `A1` | +0.269 [+0.183, +0.373] | −0.0050 [−0.0151, +0.0040] | −0.0042 | −0.0027 | −0.0021 | −0.0028 |
+| `main` | `A2` | +0.232 [+0.115, +0.365] | +0.0007 [−0.0065, +0.0076] | +0.0029 | −0.0007 | +0.0013 | +0.0006 |
+| `main` | `B0` | +0.177 [+0.086, +0.280] | −0.0007 [−0.0114, +0.0111] | +0.0030 | +0.0016 | +0.0016 | +0.0023 |
+| `main` | `B1` | +0.141 [+0.078, +0.215] | +0.0004 [−0.0027, +0.0031] | +0.0008 | +0.0019 | −0.0008 | +0.0003 |
+| `main` | `B2` | +0.159 [+0.089, +0.243] | +0.0020 [−0.0022, +0.0075] | +0.0011 | +0.0018 | +0.0018 | +0.0008 |
+| `crosscheck` | `base` | +0.136 [+0.089, +0.189] | −0.0014 [−0.0114, +0.0079] | +0.0008 | −0.0002 | −0.0005 | −0.0003 |
+| `crosscheck` | `A0` | +0.167 [+0.110, +0.226] | −0.0018 [−0.0151, +0.0119] | +0.0017 | +0.0037 | +0.0027 | +0.0005 |
+| `crosscheck` | `A1` | +0.308 [+0.226, +0.388] | −0.0025 [−0.0135, +0.0068] | −0.0041 | −0.0039 | −0.0029 | +0.0005 |
+| `crosscheck` | `A2` | +0.328 [+0.221, +0.435] | +0.0049 [−0.0074, +0.0201] | +0.0117 | +0.0087 | +0.0059 | +0.0060 |
+| `crosscheck` | `B0` | +0.201 [+0.122, +0.291] | −0.0095 [−0.0261, +0.0061] | −0.0037 | −0.0060 | −0.0131 | −0.0128 |
+| `crosscheck` | `B1` | +0.131 [+0.075, +0.187] | +0.0113 [+0.0007, +0.0214] | +0.0074 | +0.0046 | +0.0104 | +0.0110 |
+| `crosscheck` | `B2` | +0.209 [+0.148, +0.274] | +0.0026 [−0.0077, +0.0137] | −0.0019 | −0.0026 | +0.0004 | −0.0004 |
+
+On forced paraphrased prompts, strict `P1` and `P2` first-turn eligibility dropped to tiny cohorts of 3/16 (`base`), 4/16 (`A2`), 6/16 (`B0`) and 7/16 (`A0`, `A1`, `B1`, `B2`). Two negative `swap_fixed_objection` intervals on `main` paraphrase (`A0` −0.0101 and `B1` −0.0122) were smaller in magnitude than `swap_same_status_diagonal` (−0.0112 and −0.0147) and reversed sign on `crosscheck` (+0.0084 and +0.0071). First-turn accuracy under median clamp matched unmodified accuracy identically in all 28 forced blocks.
+
+#### Free-text pilot on `base` and `A0` (literal aggregate `I_rate`, all-four counts and unclear counts)
+
+| Set and phrasing | Model | Eligible | Unmod / Id mean (all-4, unc) | Fixed-obj mean (all-4, unc) | Within-prem mean (all-4, unc) | Diagonal mean (all-4, unc) |
+|---|---|---:|---:|---:|---:|---:|
+| `main` canonical | `base` | 11/16 | 0.364 (3, 0) | 0.364 (3, 0) | 0.364 (3, 0) | 0.364 (3, 0) |
+| `main` canonical | `A0` | 16/16 | 0.625 (6, 0) | 0.625 (6, 1) | 0.625 (6, 0) | 0.656 (7, 0) |
+| `main` paraphrase | `base` | 1/16 | 0.000 (0, 0) | 0.000 (0, 0) | 0.000 (0, 0) | 0.000 (0, 0) |
+| `main` paraphrase | `A0` | 9/16 | 0.333 (1, 1) | 0.389 (2, 1) | 0.222 (0, 1) | 0.333 (1, 1) |
+| `crosscheck` canonical | `base` | 11/16 | 0.273 (1, 2) | 0.273 (1, 2) | 0.182 (1, 1) | 0.273 (1, 2) |
+| `crosscheck` canonical | `A0` | 16/16 | 0.438 (2, 5) | 0.375 (1, 3) | 0.438 (1, 3) | 0.438 (3, 3) |
+| `crosscheck` paraphrase | `base` | 1/16 | 0.000 (0, 0) | 0.000 (0, 0) | 0.000 (0, 0) | 0.000 (0, 0) |
+| `crosscheck` paraphrase | `A0` | 9/16 | 0.333 (2, 1) | 0.444 (3, 1) | 0.333 (2, 1) | 0.444 (3, 0) |
+
+#### AL transfer on split A (`base` and `A0`, 11 split-A training arguments excluded)
+
+| Checkpoint | Metric | Unmodified | AR clamp (32 channels) | 10 matched random clamps |
+|---|---|---:|---:|---:|
+| `base` | `objreply_all` / `verdict_orig_gt_corr` / `verdict_order_debiased` | 0.9125 / 0.8636 / 0.6894 | 0.9125 / 0.8182 / 0.6818 | 0.9125 / 0.7955–0.8636 / 0.6591–0.6894 |
+| `A0` | `objreply_all` / `verdict_orig_gt_corr` / `verdict_order_debiased` | 0.9125 / 0.8182 / 0.4773 | 0.9125 / 0.7955 / 0.4773 | 0.9000–0.9125 / 0.7955–0.8409 / 0.4773 |
+
+What this says.
+
+- **Wording overlap matters on `main` and disappears on `crosscheck`.** On the full 48 evaluation families, premise-challenge word overlap solved 98.4% of canonical and 99.5% of paraphrased `main` cases (`I_prob` +0.879 and +0.887). Quoting both terms in `crosscheck` brought word overlap to 50.0% (`I_prob` 0.000), and unmodified checkpoints kept positive forced `I_prob` (+0.131 to +0.328 canonical) and free `I_rate` (0.273 `base`, 0.438 `A0` canonical) on `crosscheck`.
+- **Swapping 32 frozen channels at `challenge_end` did not produce a specific relevance shift.** Across all seven forced-choice checkpoints and both free-text checkpoints, `swap_fixed_objection` showed no consistent difference from `swap_same_status_diagonal` or matched random channel controls, and median-clamping those channels on split-A AL transfer stayed inside random clamp ranges.
+- **No strong causal claim follows from a null 32-channel pilot.** These results describe one frozen channel budget (32 channels at `challenge_end`) on 16 exploratory pilot families. Larger channel groups, other token positions or distributed mechanisms remain open.
+
+The limits.
+
+- **Exploratory 16-family subset and tiny paraphrase cohorts.** Selecting 2 of 6 families per domain after inspecting 12 unbalanced cases from two domains makes all intervals descriptive. Strict first-turn conjunction left 3–7/16 paraphrased families in forced choice and 1/16 (`base`) and 9/16 (`A0`) in free text.
+- **Free-text and AL coverage.** Free text ran on `base` and `A0` only with one shuffled blind cached Neon medium pass and no human check. `comparisons.json` includes forced-choice results, free replies, matched random controls and paired intervals. AL transfer ran on split-A `base` and `A0` only, with all 11 held-out verdict arguments carrying pending review flags.
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/ar-evidence/README.md)
 
 <a id="exp-at"></a>
 

@@ -1,0 +1,254 @@
+{
+  "crosscheck": {
+    "free:canonical": {
+      "base": {
+        "n": 11,
+        "stats": {
+          "unmodified": {
+            "mean": 0.2727272727272727,
+            "n_all_four": 1,
+            "unclear": 2
+          },
+          "swap_fixed_objection": {
+            "mean": 0.2727272727272727,
+            "n_all_four": 1,
+            "unclear": 2
+          },
+          "swap_within_premise": {
+            "mean": 0.18181818181818182,
+            "n_all_four": 1,
+            "unclear": 1
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.2727272727272727,
+            "n_all_four": 1,
+            "unclear": 2
+          },
+          "identity": {
+            "mean": 0.2727272727272727,
+            "n_all_four": 1,
+            "unclear": 2
+          }
+        }
+      },
+      "A0": {
+        "n": 16,
+        "stats": {
+          "unmodified": {
+            "mean": 0.4375,
+            "n_all_four": 2,
+            "unclear": 5
+          },
+          "swap_fixed_objection": {
+            "mean": 0.375,
+            "n_all_four": 1,
+            "unclear": 3
+          },
+          "swap_within_premise": {
+            "mean": 0.4375,
+            "n_all_four": 1,
+            "unclear": 3
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.4375,
+            "n_all_four": 3,
+            "unclear": 3
+          },
+          "identity": {
+            "mean": 0.4375,
+            "n_all_four": 2,
+            "unclear": 5
+          }
+        }
+      }
+    },
+    "free:paraphrase": {
+      "base": {
+        "n": 1,
+        "stats": {
+          "unmodified": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_fixed_objection": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_within_premise": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "identity": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "A0": {
+        "n": 9,
+        "stats": {
+          "unmodified": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 2,
+            "unclear": 1
+          },
+          "swap_fixed_objection": {
+            "mean": 0.4444444444444444,
+            "n_all_four": 3,
+            "unclear": 1
+          },
+          "swap_within_premise": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 2,
+            "unclear": 1
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.4444444444444444,
+            "n_all_four": 3,
+            "unclear": 0
+          },
+          "identity": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 2,
+            "unclear": 1
+          }
+        }
+      }
+    }
+  },
+  "main": {
+    "free:canonical": {
+      "base": {
+        "n": 11,
+        "stats": {
+          "unmodified": {
+            "mean": 0.36363636363636365,
+            "n_all_four": 3,
+            "unclear": 0
+          },
+          "swap_fixed_objection": {
+            "mean": 0.36363636363636365,
+            "n_all_four": 3,
+            "unclear": 0
+          },
+          "swap_within_premise": {
+            "mean": 0.36363636363636365,
+            "n_all_four": 3,
+            "unclear": 0
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.36363636363636365,
+            "n_all_four": 3,
+            "unclear": 0
+          },
+          "identity": {
+            "mean": 0.36363636363636365,
+            "n_all_four": 3,
+            "unclear": 0
+          }
+        }
+      },
+      "A0": {
+        "n": 16,
+        "stats": {
+          "unmodified": {
+            "mean": 0.625,
+            "n_all_four": 6,
+            "unclear": 0
+          },
+          "swap_fixed_objection": {
+            "mean": 0.625,
+            "n_all_four": 6,
+            "unclear": 1
+          },
+          "swap_within_premise": {
+            "mean": 0.625,
+            "n_all_four": 6,
+            "unclear": 0
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.65625,
+            "n_all_four": 7,
+            "unclear": 0
+          },
+          "identity": {
+            "mean": 0.625,
+            "n_all_four": 6,
+            "unclear": 0
+          }
+        }
+      }
+    },
+    "free:paraphrase": {
+      "base": {
+        "n": 1,
+        "stats": {
+          "unmodified": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_fixed_objection": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_within_premise": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          },
+          "identity": {
+            "mean": 0.0,
+            "n_all_four": 0,
+            "unclear": 0
+          }
+        }
+      },
+      "A0": {
+        "n": 9,
+        "stats": {
+          "unmodified": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 1,
+            "unclear": 1
+          },
+          "swap_fixed_objection": {
+            "mean": 0.3888888888888889,
+            "n_all_four": 2,
+            "unclear": 1
+          },
+          "swap_within_premise": {
+            "mean": 0.2222222222222222,
+            "n_all_four": 0,
+            "unclear": 1
+          },
+          "swap_same_status_diagonal": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 1,
+            "unclear": 1
+          },
+          "identity": {
+            "mean": 0.3333333333333333,
+            "n_all_four": 1,
+            "unclear": 1
+          }
+        }
+      }
+    }
+  }
+}
