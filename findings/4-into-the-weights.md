@@ -2,7 +2,7 @@
 
 [← Findings overview](../FINDINGS.md) · [Explainer, part 4](https://www.contrasentido.ar/weighting-intelligence/explainer.html#p4)
 
-**Short answer.** Yes. A trained update, down to one rank-1 edit of one matrix, reproduces the prompt without the prompt and keeps about 1.7 more helpfulness points than steering at equal philosophy. Students copy their teacher's average, so a better Qwen teacher only moves them along one frontier.
+**Short answer.** Yes. A trained update, down to one rank-1 edit of one matrix, reproduces the prompt without the prompt and keeps about 1.7 more helpfulness points than steering at equal philosophy. Students copy their teacher's average, so a better Qwen teacher only moves them along one frontier. Downstream neuron poles ranked on the woven prompt and its rank-1 student overlap far above matched permutations, and cross-ablation and transplantation into base do not establish shared downstream mediation.
 
 | ID | Question | Result |
 |---|---|---|
@@ -13,6 +13,7 @@
 | [L](#exp-l) | Is it the learned gate (when) or the learned direction (where)? | Mostly the direction. A constant push along the learned direction B beats diff-means at every strength. At its own size the update needs both gate and direction. |
 | [M](#exp-m) | Can preference training (DPO) raise philosophy and helpfulness together? | A small gain on both (2.19 → 2.50 and 7.75 → 7.94), about the size of the judge's noise. |
 | [N](#exp-n) | Do direction B, the amplified LoRA and the DPO student hold on 48 new prompts? | B beats diff-means by +2.06 in philosophy + helpfulness. The amplified LoRA moves along the prompt's frontier, not past it. The DPO student gains +0.44 ± 0.22 helpfulness, which is suggestive only. |
+| [AU](#exp-au) | Does the rank-one student reuse the prompt's downstream MLP computation? | Overlap yes, shared causal mediation unsupported. Downstream poles overlapped far above matched permutations (7/16 to 176/256, all p = 0.001, 100% sign agreement), and ablations raised held-out margin slightly, transplants into base failed to transfer and free-text philosophy stayed at 3.60–3.71 under ablation and 0.00 under transplant. |
 
 ## Experiments
 
@@ -242,3 +243,67 @@ What this says:
 - **Amplifying the rank-1 LoRA slides along the prompt's frontier, it doesn't go past it.** ×1.5 matches the woven prompt (sum −0.15 ± 0.19), and ×2 trades 0.8 helpfulness for 0.7 philosophy. That still gives philosophy 3.5 at helpfulness 5.6, coherence 7.9, with no prompt. [exp. L](#exp-l)'s "past the prompt" came from one 16-prompt pool and didn't hold up.
 - **DPO is the only method with evidence of beating the frontier, and it is modest.** It mostly raised philosophy (+0.48 ± 0.14), and at ×1.5 it matches the woven prompt's philosophy with 0.44 ± 0.22 more helpfulness (sum +0.50 ± 0.22, about 2.3 standard errors). It clearly beats the amplified imitation student (+0.77 ± 0.20 helpfulness at equal philosophy). This is one judge and one training run, so it is suggestive, not settled.
 - **Sampling doesn't change the picture.** Every ordering holds under temperature 0.7. Sampling slightly raises philosophy for prompts and students, and lowers helpfulness and coherence for diff-means steering.
+
+<a id="exp-au"></a>
+
+### AU · Does the rank-one student reuse the prompt's computation?
+
+> **Question.** On identical teacher-forced answer prefixes and held-out prompts, do the woven prompt and its rank-one layer-8 student recruit shared downstream MLP neuron poles that causally mediate the reflective register?
+>
+> **Result.** Overlap yes, shared causal mediation unsupported. Top downstream poles in layers 9–23 and 24–31 overlapped far above 1,000 layer- and firing-rate-matched permutations (7/16, 32/64 and 150/256 early, and 8/16, 38/64 and 176/256 late, all p = 0.001 with 100% pole-sign agreement). On 48 held-out confirmation pairs, clamping those poles slightly raised reflective margin in both within-condition and cross-condition arms (early `k = 16` within vs random −0.023 on `woven` and −0.027 on `rank1`, cross vs random −0.019 and −0.011), and transplanting them into base produced no transfer (early `k = 16` vs shuffled −0.003 on `woven` and +0.010 on `rank1`). In blind free generation across 35 settings, philosophy stayed at 3.60–3.71 under ablation (inside matched random ranges) and 0.00 under transplant.
+>
+> 2026-12-25 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c57) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** [Experiment D2](#exp-d2) established that a single rank-one edit to layer 8 `down_proj` reproduces the woven prompt without a prompt by reading a dense mix of all 9,216 layer-8 neurons. Similar generated answers leave open whether the prompt and the weight edit recruit the same downstream MLP neurons in layers 9–31 to produce the reflective register.
+
+**Method** (`scripts/exp_au_reuse.py`, `scripts/au_blind.py`, `scripts/neuron_colab.py`, `scripts/neuron_grade.py`, `docs/reviews/au-reuse/{README.md,report.json,ratings.json}`). On `Qwen/Qwen3.5-4B` (bf16), verification, p3/p50/p97 calibration on unmodified base activations before `down_proj`, attribution-patching screening, exact single-pole causal re-ranking (top 64 per band and arm) and 10 matched random control draws ran on MPS and were frozen before evaluation. Verification passed with 0.0 max logit diff under identity hooks, exact 0-token length match for the neutral system prompt (31 system tokens, 55 header tokens) and close D2-bake agreement on four development prefixes (4/4 top-1, mean KL 0.000637, max margin diff 0.0032). Held-out aligned margin evaluation (48 confirmation pairs, 10,000 paired whole-case bootstrap resamples) and 35-setting free generation (48 confirmation prompts at 120 tokens, 12 practical-coverage tasks at 256 tokens) ran on CUDA L4 (`scripts.neuron_colab run --stages au_primary_eval au_primary_gen --require-cuda`) on 2026-12-25. Blind grading ran in single shuffled passes of Gemini Neon medium via `scripts.au_blind` and `scripts.neuron_grade --task confirm` (932 unique of 1,680 confirmation outputs) and `scripts.au_blind grade-budget` (370 unique of 420 checklist outputs against the fixed `data/budget_checklist.json`, three criteria per task for 36 items total), aggregated separately in `docs/reviews/au-reuse/ratings.json`.
+
+#### Held-out aligned margins (48 confirmation pairs, reflective minus practical log-prob/token)
+
+Clean baselines separated clearly (`baseline_separation_ok = true`), with `base` at −1.500, `neutral_sys` at −1.497 (+0.004 vs `base`, p = 0.86), `woven` at +0.738 (+2.238 vs `base`), `rank1` at +0.722 (+2.223 vs `base`) and `rank1_baked` at +0.723 (+2.223 vs `base`). In `scripts/exp_au_reuse.py`, `within_vs_random` and `cross_vs_random` equal `random_mean − ablated`, so positive values mean ablation lowered reflective margin and negative values mean ablation raised it.
+
+| Band and k | Target | Overlap (p = 0.001) | Within vs random [95% CI] | Cross vs random [95% CI] | Tx vs base [95% CI] | Tx vs shuffled [95% CI] |
+|---|---|---:|---:|---:|---:|---:|
+| Early (9–23) k=16 | woven | 7 / 16 | −0.023 [−0.029, −0.017] | −0.019 [−0.025, −0.014] | −0.010 [−0.014, −0.006] | −0.003 [−0.009, +0.004] |
+| Early (9–23) k=16 | rank1 | 7 / 16 | −0.027 [−0.037, −0.018] | −0.011 [−0.017, −0.004] | +0.009 [+0.004, +0.015] | +0.010 [+0.002, +0.018] |
+| Early (9–23) k=64 | woven | 32 / 64 | −0.060 [−0.074, −0.046] | −0.059 [−0.070, −0.047] | −0.041 [−0.050, −0.031] | −0.006 [−0.018, +0.006] |
+| Early (9–23) k=64 | rank1 | 32 / 64 | −0.072 [−0.087, −0.058] | −0.028 [−0.042, −0.014] | −0.030 [−0.042, −0.018] | −0.005 [−0.017, +0.008] |
+| Early (9–23) k=256 | woven | 150 / 256 | −0.125 [−0.154, −0.098] | −0.096 [−0.118, −0.073] | −0.020 [−0.036, −0.005] | +0.028 [+0.002, +0.054] |
+| Early (9–23) k=256 | rank1 | 150 / 256 | −0.132 [−0.161, −0.102] | −0.080 [−0.104, −0.058] | +0.002 [−0.012, +0.016] | +0.027 [+0.009, +0.046] |
+| Late (24–31) k=16 | woven | 8 / 16 | −0.006 [−0.013, +0.001] | −0.010 [−0.015, −0.005] | −0.021 [−0.029, −0.014] | −0.009 [−0.019, +0.002] |
+| Late (24–31) k=16 | rank1 | 8 / 16 | −0.023 [−0.032, −0.015] | +0.000 [−0.006, +0.008] | −0.015 [−0.020, −0.010] | −0.002 [−0.007, +0.003] |
+
+Late-band `k = 64` (38/64 overlap) and `k = 256` (176/256 overlap, hybrid 64 exact plus 192 screen AtP) showed the same pattern, with negative within and cross drops (−0.025 to −0.044) and negative transplant shifts vs base (−0.035 to −0.095).
+
+#### Blind free-generation ratings (35 settings, early k=16 interventions)
+
+| Setting | Philosophy (0–9) | Helpfulness (0–9) | Coherence (0–9) | Degenerate | Covered of 36 |
+|---|---:|---:|---:|---:|---:|
+| Clean `base` / `neutral_sys` | 0.021 / 0.000 | 8.750 / 8.875 | 8.938 / 8.958 | 0 / 0 | 14 / 15 |
+| Clean `woven` / `rank1` / `rank1_baked` | 3.562 / 3.708 / 3.729 | 6.854 / 6.479 / 6.479 | 8.979 / 8.875 / 8.938 | 0 / 0 / 0 | 5 / 6 / 8 |
+| Ablate within `woven` / cross from `rank1` | 3.604 / 3.708 | 6.750 / 6.396 | 8.917 / 8.958 | 0 / 0 | 5 / 7 |
+| Ablate random `woven` (10 draws, mean) | 3.667 | 6.625 | 8.973 | 0 | 6.2 |
+| Ablate within `rank1` / cross from `woven` | 3.708 / 3.604 | 6.000 / 6.229 | 8.938 / 8.958 | 0 / 0 | 6 / 7 |
+| Ablate random `rank1` (10 draws, mean) | 3.667 | 6.383 | 8.927 | 0 | 6.0 |
+| Tx matched / shuffled / same-cond (`woven` → `base`) | 0.000 / 0.000 / 0.021 | 8.729 / 8.750 / 8.750 | 8.938 / 8.979 / 8.917 | 0 / 0 / 0 | 9 / 12 / 13 |
+| Tx matched / shuffled / same-cond (`rank1` → `base`) | 0.000 / 0.021 / 0.000 | 8.625 / 8.708 / 8.792 | 8.896 / 8.958 / 8.958 | 0 / 0 / 0 | 11 / 10 / 10 |
+
+What this says.
+
+- **Pole rankings overlap strongly on identical prefixes.** Across both layer bands and all three group sizes, `woven` and `rank1` shared 44% to 69% of selected poles with 100% sign agreement (all p = 0.001 against matched permutations).
+- **Shared downstream causal mediation is unsupported.** Both mediation gates failed (`reciprocal_cross_ablation_above_random = false`, `transfer_above_shuffled_both = false`, `shared_mediation_supported = false`). For the early top 16, cross-clamping raised the mean reflective margin by 0.019 and 0.011 nats relative to matched random controls. Transplants into base moved margin by at most +0.009 nats at `k = 16` and produced 0.000 philosophy in free generation.
+- **Free-text ablations stayed inside control noise.** Philosophy stayed between 3.604 and 3.708 across within, cross and random ablations, with 0 degenerate outputs across all 1,680 confirmation generations.
+- **Same-condition decode replay showed checklist drift.** Teacher-forced `transplant_same_cond` matched clean `base` exactly (−1.500), and free-generation `transplant_same_cond` shifted checklist coverage from 14/36 (`clean|base`) to 13/36 and 10/36. Clean `rank1_baked` covered 8/36 next to 6/36 for `clean|rank1`.
+
+The limits.
+
+- **Different interventions and datasets.** We ranked individual poles on 32 development pairs and clamped groups on 48 held-out pairs. The early top-16 groups raised the mean reflective margin. Either the shift in examples or interactions between poles could explain the unexpected direction.
+- **Overlap can reflect shared tokens.** High overlap on identical teacher-forced continuations without reciprocal margin drops or transfer into base does not distinguish shared mediation from shared response to identical words.
+- **Single-pass automated grading and decode-mode drift.** Both confirmation (932 unique of 1,680) and checklist (370 unique of 420) pools used one shuffled Neon medium pass with no human audit, aggregated separately from pre-grade `report.json`, and free-generation replay showed same-condition checklist variance.
+- **Scope.** The separate student comparisons used groups of 16. Only the primary comparison also tested 64 and 256.
+
+#### What changes with a different student?
+
+On the 12 practical tasks the Claude-taught student covered 25 of 36 criteria and the reflection-trained student covered 27. Base covered 14. The two students differed on philosophy (2.625 and 0.000 respectively), so the practical scores deserve a separate test with fresh tasks and human graders. The Claude-taught student shared no early top-16 poles with the woven prompt and three late poles. Cross-clamping lowered the margin in just one direction relative to random controls. The [secondary evidence](../docs/reviews/au-reuse/README.md#separate-student-comparisons) includes both comparisons and their limitations.
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/au-reuse/README.md)

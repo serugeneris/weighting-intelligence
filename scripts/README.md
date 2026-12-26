@@ -74,8 +74,9 @@ Run outputs go to `runs/`, which is not tracked in git. Experiment IDs match the
 | `scripts/exp_ap_voice.py` | Experiment AP, threshold capture, paired-opening pole discovery, validation lock, six-checkpoint evaluation, blind packet export, score import and paired analysis ([write-up](../docs/reviews/ap-voice/README.md)) |
 | `scripts/exp_aq_memory.py`, `scripts/aq_open_review.py` | Experiment AQ, recurrent state/query replay verification, layer-17 probes, DeltaNet layer sweep, forced-choice factorial patching, full-attention challenge KV swaps and open-answer blind review pipeline ([write-up](../docs/reviews/aq-memory/README.md)) |
 | `scripts/exp_as_timing.py` | Experiment AS, layer-8 neuron rankings, p3/p97 tail thresholds, teacher-forced energy check, development tuning, freeze, confirmation generation and paired bootstrap report ([write-up](../docs/reviews/as-timing/README.md)) |
-| `scripts/neuron_colab.py` | Offline CUDA L4 job runner and allowlisted prep-zip builder used to run AS confirmation (`as_confirm`, outputs in `runs/as_timing_cuda`) and AQ full open-answer rerun (`aq_rerun_all`, outputs in `runs/aq_cuda/rerun_all`) |
-| `scripts/neuron_grade.py` | Shared blind grader CLI via `agy -p` with shuffled passes and content-hash caching for AP decision replies, AQ open replies, confirmation helpfulness and AS dev/confirm pools |
+| `scripts/exp_au_reuse.py`, `scripts/au_blind.py` | Experiment AU, downstream pole calibration, causal ranking, permutation overlap, held-out margin ablation and transplantation, free-text generation and blind grading bridge ([write-up](../docs/reviews/au-reuse/README.md)) |
+| `scripts/neuron_colab.py` | Offline CUDA L4 job runner and allowlisted prep-zip builder used to run AS confirmation (`as_confirm`, outputs in `runs/as_timing_cuda`), AQ full open-answer rerun (`aq_rerun_all`, outputs in `runs/aq_cuda/rerun_all`) and AU primary eval and generation (`au_primary_eval`, `au_primary_gen`, outputs in `runs/au_reuse/primary`) |
+| `scripts/neuron_grade.py` | Shared blind grader CLI via `agy -p` with shuffled passes and content-hash caching for AP decision replies, AQ open replies, confirmation helpfulness, AS dev/confirm pools and AU confirm and budget pools |
 | `scripts/philosophy_pilot.py` | Shared inference, review packets and residual hooks for experiments Z–AI |
 
 ## Reproduce
@@ -175,6 +176,10 @@ HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_a
 .venv/bin/python -m scripts.neuron_colab run --stages aq_rerun_all --require-cuda   # AQ full open-answer rerun on CUDA L4 -> runs/aq_cuda/rerun_all and runs/neuron-audit/AQ_colab_rerun_all
 .venv/bin/python -m scripts.neuron_grade --input runs/neuron-audit/AQ_colab_rerun_all/eval_packet.json --output runs/neuron-audit/AQ_colab_rerun_all/labels.jsonl --task ap --passes g1:101 g2:202
 .venv/bin/python -m scripts.aq_open_review analyze --audit-dir runs/neuron-audit/AQ_colab_rerun_all   # after third-pass g3:303 adjudication and manual blind adjudication of disputed choices
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m scripts.exp_au_reuse --comparison primary --stage verify calibrate rank   # AU verification, calibration and pole ranking on MPS ([exp. AU](../findings/4-into-the-weights.md#exp-au))
+.venv/bin/python -m scripts.neuron_colab run --stages au_primary_eval au_primary_gen --require-cuda   # AU held-out margin eval and 35-setting free generation on CUDA L4
+.venv/bin/python -m scripts.au_blind prepare-confirm --input runs/au_reuse_cuda/primary/confirm_gen.jsonl && .venv/bin/python -m scripts.neuron_grade --task confirm --workers 2 --input runs/au_reuse_cuda/primary/confirm_packet.json --output runs/au_reuse_cuda/primary/confirm_grades.jsonl && .venv/bin/python -m scripts.au_blind import-confirm --key runs/au_reuse_cuda/primary/confirm_key.json --grades runs/au_reuse_cuda/primary/confirm_grades.jsonl
+.venv/bin/python -m scripts.au_blind grade-budget --outputs runs/au_reuse_cuda/primary/budget_outputs.jsonl --checklist data/budget_checklist.json && .venv/bin/python -m scripts.exp_au_reuse --comparison primary --out runs/au_reuse_cuda --stage report
 .venv/bin/python scripts/distill_probe.py                         # size and direction of the rank-1 LoRA's push
 .venv/bin/python scripts/astra_edit.py && .venv/bin/python scripts/claude_judge.py --input astra.jsonl --output claude_judge_astra.jsonl
 ```
