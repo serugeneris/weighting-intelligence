@@ -483,8 +483,8 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
   <section class="part" id="p2">
     <div class="num">Part 2</div>
     <h2>Can any change to the push remove the helpfulness cost?</h2>
-    <p class="answer"><strong>Short answer.</strong> No. Better target data, a partial push, other layers, several layers, a different geometry, the prompt's hot spots and sparse-autoencoder features all land on the same line of philosophy gained per helpfulness lost. A plain system prompt beats all of them.</p>
-    <p class="note">7 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/2-the-steering-tradeoff.md">full method and tables</a></p>
+    <p class="answer"><strong>Short answer.</strong> No. Better target data, a partial push, sparse natural-tail timing, other layers, several layers, a different geometry, the prompt's hot spots and sparse-autoencoder features all land on the same line of philosophy gained per helpfulness lost. A plain system prompt beats all of them.</p>
+    <p class="note">8 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/2-the-steering-tradeoff.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">A</span><span class="st">Better target answers, same trade-off</span><span class="res">No. The new targets are helpful (8.6), but their direction is 84–92% the old one and steering along it has the same trade-off.</span></summary>
@@ -682,6 +682,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
         <summary>Show as table</summary>
         <table><thead><tr><th>Config</th><th>Philosophy</th><th>Helpfulness</th><th>Coherence</th><th>Degenerate</th></tr></thead><tbody id="s30-table"></tbody></table>
       </details>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AS</span><span class="st">Does timing explain the cost of steering?</span><span class="res">No. Natural-tail-triggered OMP dosing stayed at 0.00 philosophy (8.60 helpfulness) and trailed ten within-prompt permuted controls (−0.11 helpfulness), while weak continuous scored 0.10 / 8.21 and full continuous OMP scored 3.60 / 2.10.</span></summary>
+  <section class="chapter" id="c55" aria-labelledby="c55-title">
+    <div>
+      <div class="num">Experiment AS</div>
+      <h2 id="c55-title">Does timing explain the cost of steering?</h2>
+      <p><strong>Why we tried it.</strong> In <a href="#c7">experiment 0.2</a>, pushing 16 write-aligned layer-8 neurons at every token raised philosophy and dropped helpfulness. A constant push fires even on tokens where those neurons normally sit quiet. We tested whether pushing only when each neuron naturally crosses its 3rd or 97th percentile activation tail keeps helpfulness higher at comparable philosophy.</p>
+      <p><strong>What happened.</strong> On MPS, we built five 16-neuron layer-8 rankings from the 32 contrast pairs, verified exact teacher-forced energy matching across all five, and graded all 71 development settings across 16 prompts (1,136 outputs) in one shuffled blinded pass. All four alternative rankings and every triggered or permuted setting scored 0.00 philosophy on dev, locking OMP triggered (<code>s = 3.0</code>) against weak OMP continuous (<code>s = 0.5</code>). After fixing an arm-name collision from an earlier MPS run, all 37 confirmation settings ran on CUDA L4 across 48 unseen prompts (1,776 outputs, one shuffled blinded Neon medium pass). Triggered dosing scored 0.00 philosophy and 8.60 helpfulness, beating weak continuous (0.10 / 8.21) by +0.40 helpfulness (95% CI [+0.10, +0.73]). Against ten within-prompt permuted controls that replayed the same trigger doses at random positions (466 of 480 exact energy matches, 14 early truncations, 4 length extensions, mean energy ratios 0.993 to 1.000), triggered dosing trailed by −0.11 helpfulness (95% CI [−0.31, +0.06]).</p>
+      <p><strong>What it means.</strong> The +0.40 helpfulness gap over weak continuous comes from sparser perturbation, since random permuted positions scored 8.71 helpfulness, and both selected arms sit near the philosophy floor compared with full continuous OMP (3.60 philosophy, 2.10 helpfulness). Sparse natural-tail firing at layer 8 (3.7% event rate, 81.8 triggers per prompt) never switched the register on, even in the highest trigger-rate tertile. Limits include staying near the philosophy floor at locked doses, grading each pool in one pass with one model family, and testing one layer and group size. See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/2-the-steering-tradeoff.md#exp-as">the findings for experiment AS</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/as-timing">saved evidence and run notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Confirmation outcomes on 48 unseen prompts</h3>
+      <div id="s55" role="status" aria-live="polite"></div>
+      <div class="controls" id="s55-btns" role="group" aria-label="AS confirmation outcomes">
+        <button type="button" aria-pressed="true" aria-controls="s55" class="on">Philosophy (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s55">Helpfulness (0–9)</button>
+        <button type="button" aria-pressed="false" aria-controls="s55">Mean squared energy</button>
+        <button type="button" aria-pressed="false" aria-controls="s55">Permuted schedule match</button>
+      </div>
+      <p class="note">CUDA L4 confirmation (37 settings × 48 prompts, 120-token budget, single shuffled Neon medium pass). Permuted and random rows show the mean across 10 draws. Paired 95% bootstrap intervals (10,000 resamples) give Δhelpfulness +0.40 [+0.10, +0.73] vs weak continuous and −0.11 [−0.31, +0.06] vs 10 permuted draws.</p>
     </div>
   </section>
   </details>
@@ -3022,6 +3045,15 @@ experimentChart("s52", [
   [["A0", 7.42, 9, "var(--neg)", "7.42 (−1.35)"], ["A1", 7.42, 9, "var(--neg)", "7.42 (−1.15)"], ["A2", 7.56, 9, "var(--neg)", "7.56 (−1.08)"], ["B0", 7.52, 9, "var(--neg)", "7.52 (−1.25)"], ["B1", 7.88, 9, "var(--accent)", "7.88 (−0.69)"], ["B2", 8.19, 9, "var(--accent)", "8.19 (−0.52)"]]
 ], ([label, count, total, color, text]) =>
   `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * count / total}%;background:${color}"></i></div><b>${text || `${count} / ${total}`}</b></div>`);
+
+/* ---------- 55: AS timing (saved evidence: docs/reviews/as-timing/) ---------- */
+experimentChart("s55", [
+  [["Baseline", 0.02, 9, "var(--ink-3)", "0.02"], ["OMP triggered (s=3)", 0.00, 9, "var(--pos)", "0.00"], ["OMP permuted (10 draws)", 0.02, 9, "var(--ink-3)", "0.02"], ["OMP weak cont. (s=0.5)", 0.10, 9, "var(--accent)", "0.10"], ["OMP full cont. (s=1.0)", 3.60, 9, "var(--neg)", "3.60"], ["Diff-means L8 α=0.5", 3.71, 9, "var(--neg)", "3.71"]],
+  [["Baseline", 8.69, 9, "var(--ink-3)", "8.69"], ["OMP permuted (10 draws)", 8.71, 9, "var(--s3)", "8.71"], ["OMP triggered (s=3)", 8.60, 9, "var(--pos)", "8.60"], ["Random triggered (10)", 8.55, 9, "var(--ink-3)", "8.55"], ["OMP weak cont. (s=0.5)", 8.21, 9, "var(--accent)", "8.21"], ["Diff-means L8 α=0.5", 4.17, 9, "var(--neg)", "4.17"], ["OMP full cont. (s=1.0)", 2.10, 9, "var(--neg)", "2.10"]],
+  [["OMP full cont. (s=1.0)", 8080.4, 8500, "var(--neg)", "8080"], ["OMP triggered (s=3)", 2722.2, 8500, "var(--pos)", "2722"], ["OMP permuted (10 draws)", 2714.9, 8500, "var(--s3)", "2715"], ["Diff-means L8 α=0.5", 2142.6, 8500, "var(--accent)", "2143"], ["OMP weak cont. (s=0.5)", 2037.4, 8500, "var(--accent)", "2037"], ["Random triggered (10)", 1808.0, 8500, "var(--ink-3)", "1808"], ["OMP decode only", 1716.7, 8500, "var(--ink-3)", "1717"], ["OMP prefill only", 312.8, 8500, "var(--ink-3)", "313"]],
+  [["Exact energy match", 466, 480, "var(--s3)", "466 / 480"], ["Early truncation", 14, 480, "var(--accent)", "14 / 480"], ["Extended length", 4, 480, "var(--ink-3)", "4 / 480"]]
+], ([label, val, max, color, text]) =>
+  `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * val / max}%;background:${color}"></i></div><b>${text}</b></div>`);
 
 
 /* ---------- collapsed experiments ---------- */

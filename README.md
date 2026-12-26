@@ -27,7 +27,7 @@ The work is organised around seven questions. Each has a file in `findings/` and
 | # | Question | Experiments |
 |---|---|---|
 | 1 | [Can we push the model into a philosophical register?](findings/1-pushing-the-model.md) | 0.1–0.6 |
-| 2 | [Can any change to the push remove the helpfulness cost?](findings/2-the-steering-tradeoff.md) | A, B, C, E, H, K, T |
+| 2 | [Can any change to the push remove the helpfulness cost?](findings/2-the-steering-tradeoff.md) | A, B, C, E, H, K, T, AS |
 | 3 | [How does a prompt do what steering cannot?](findings/3-how-the-prompt-works.md) | F, G |
 | 4 | [Can the prompt's behaviour be moved into the weights?](findings/4-into-the-weights.md) | D, J, I, D2, L, M, N |
 | 5 | [What limits the student: teacher, data, adapter or base model?](findings/5-what-limits-the-student.md) | O, P, Q, R, S, W, X, Y, V, AH |
@@ -44,7 +44,7 @@ The work is organised around seven questions. Each has a file in `findings/` and
 | `scripts/` | One script per experiment; see [`scripts/README.md`](scripts/README.md) |
 | `data/` | Contrast pairs, training questions, evaluation prompts, and saved results for experiments AE–AH |
 | `docs/explainer.html` | The interactive explainer, served by GitHub Pages |
-| `docs/reviews/` | Saved outputs and review notes for experiments Z–AD, AI, AK, AL, AM, AN, AO and AP, and the human regrade of AC |
+| `docs/reviews/` | Saved outputs and review notes for experiments Z–AD, AI, AK, AL, AM, AN, AO, AP and AS, and the human regrade of AC |
 | `docs/plans/` | The plan written before experiment AI |
 | `tests/` | Smoke tests for the toolkit and the pure-Python scripts; they need no model download |
 
