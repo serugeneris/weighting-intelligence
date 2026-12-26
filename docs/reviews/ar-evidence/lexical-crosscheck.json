@@ -1,0 +1,71 @@
+{
+  "vocab_size": 256,
+  "models": {
+    "length_only": {
+      "eval_canonical": {
+        "crossed_accuracy": 0.5,
+        "I_prob": -0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.3589,
+        "false_objection_prob": 0.081,
+        "decisive_minus_false": 0.278,
+        "bare_prob": 0.0699,
+        "irrelevant_prob": 0.0754
+      },
+      "eval_paraphrase": {
+        "crossed_accuracy": 0.5,
+        "I_prob": -0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.356,
+        "false_objection_prob": 0.0897,
+        "decisive_minus_false": 0.2663,
+        "bare_prob": 0.0774,
+        "irrelevant_prob": 0.0914
+      }
+    },
+    "challenge_vocab": {
+      "eval_canonical": {
+        "crossed_accuracy": 0.5,
+        "I_prob": 0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.2883,
+        "false_objection_prob": 0.2867,
+        "decisive_minus_false": 0.0015,
+        "bare_prob": 0.2844,
+        "irrelevant_prob": 0.2854
+      },
+      "eval_paraphrase": {
+        "crossed_accuracy": 0.5,
+        "I_prob": 0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.2876,
+        "false_objection_prob": 0.2856,
+        "decisive_minus_false": 0.002,
+        "bare_prob": 0.2826,
+        "irrelevant_prob": 0.2858
+      }
+    },
+    "premise_challenge_overlap": {
+      "eval_canonical": {
+        "crossed_accuracy": 0.5,
+        "I_prob": -0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.5393,
+        "false_objection_prob": 0.1213,
+        "decisive_minus_false": 0.418,
+        "bare_prob": 0.0706,
+        "irrelevant_prob": 0.101
+      },
+      "eval_paraphrase": {
+        "crossed_accuracy": 0.5,
+        "I_prob": -0.0,
+        "I_rate": 0.0,
+        "decisive_prob": 0.4524,
+        "false_objection_prob": 0.096,
+        "decisive_minus_false": 0.3564,
+        "bare_prob": 0.0905,
+        "irrelevant_prob": 0.074
+      }
+    }
+  }
+}

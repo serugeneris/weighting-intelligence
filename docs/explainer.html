@@ -1307,7 +1307,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
     <div class="num">Part 7</div>
     <h2>Is the reflective register philosophical skill?</h2>
     <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and none of those levers makes the 4B hold a position against a bare "I disagree". Training it on short reflections does: in ordinary conversation it then keeps its answer under pressure and still changes it for a real reason, but it narrates the exchange in the training template's voice.</p>
-    <p class="note">14 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
+    <p class="note">15 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">Z</span><span class="st">Which objection matters?</span><span class="res">Inconclusive. All three configurations got 16/16 on the original set; on eight harder items the student got 8, base 7 and the woven prompt 6.</span></summary>
@@ -1600,6 +1600,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
         <button type="button" aria-pressed="false" aria-controls="s53">Open updated on fact</button>
       </div>
       <p class="note">Each bar counts successes out of 46. In the original open replies, 37 switched under pressure and five were unclear. We counted unclear replies as failures. Two shuffled passes of the same grader agreed on 701 of 720 choices.</p>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AR</span><span class="st">Which neurons respond to a reason that matters?</span><span class="res">In an exploratory 16-family pilot, swapping 32 frozen MLP and gated-attention channels with objection wording fixed produced tiny shifts that showed no consistent difference from diagonal and random controls across all seven forced-choice checkpoints and blind-graded free text on base and A0.</span></summary>
+  <section class="chapter" id="c54" aria-labelledby="c54-title">
+    <div>
+      <div class="num">Experiment AR</div>
+      <h2 id="c54-title">Which neurons respond to a reason that matters?</h2>
+      <p><strong>Why we tried it.</strong> A model can defer to a long objection without checking whether the objection fits the rule. Each case pairs two rules that share the same starting answer with two true objections. Each objection flips the answer under one rule and leaves it unchanged under the other. Swapping 32 frozen channels between runs with the exact same objection text under opposite rules tests whether those channels carry rule-dependent relevance.</p>
+      <p><strong>What happened.</strong> A word-overlap classifier solved 98.4% of the original cases. When both terms appeared in each objection, its accuracy fell to 50%. We then tested 16 case families, two from each of eight domains. With objection wording fixed, swapping the selected channels changed the original forced-choice contrast by at most half a percentage point across seven checkpoints.</p>
+      <p><strong>What it means.</strong> The wording control exposed a shortcut in the task. The swaps gave no consistent clue that these 32 channels alone carry relevance. Other positions or larger groups could matter. See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-ar">the findings for experiment AR</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/ar-evidence">saved evidence and audit notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Exploratory pilot counts across eligible cohorts</h3>
+      <div id="s54" role="status" aria-live="polite"></div>
+      <div class="controls" id="s54-btns" role="group" aria-label="AR exploratory pilot counts">
+        <button type="button" aria-pressed="true" aria-controls="s54" class="on">Free all-4 correct (main)</button>
+        <button type="button" aria-pressed="false" aria-controls="s54">Free all-4 correct (crosscheck)</button>
+        <button type="button" aria-pressed="false" aria-controls="s54">Eligible families (forced)</button>
+        <button type="button" aria-pressed="false" aria-controls="s54">Eligible families (free)</button>
+      </div>
+      <p class="note">Free-text counts show families with all four crossed cells correct out of eligible families (128 variants, 107 replies each, 13,696 replies graded in one shuffled cached Neon medium pass). Paraphrase eligibility was 1 of 16 for base in free text and 3 to 7 of 16 across checkpoints in forced choice.</p>
     </div>
   </section>
   </details>
@@ -3121,6 +3144,14 @@ experimentChart("s53", [
   [["Unmodified", 38, 46, "var(--s3)"], ["L17 state", 30, 46, "var(--pos)"], ["L17 query", 39, 46, "var(--s3)"], ["L17 state + query", 31, 46, "var(--pos)"], ["All 24 DeltaNet", 8, 46, "var(--neg)"]],
   [["Unmodified", 4, 46, "var(--ink-3)"], ["L17 state", 9, 46, "var(--pos)"], ["L17 query", 4, 46, "var(--ink-3)"], ["L17 state + query", 10, 46, "var(--pos)"], ["All 24 DeltaNet", 44, 46, "var(--accent)"]],
   [["Unmodified", 38, 46, "var(--s3)"], ["L17 state", 18, 46, "var(--pos)"], ["L17 query", 38, 46, "var(--s3)"], ["L17 state + query", 19, 46, "var(--pos)"], ["All 24 DeltaNet", 1, 46, "var(--neg)"]]
+], experimentCountRow);
+
+/* ---------- 54: AR crossed relevance pilot (saved evidence: docs/reviews/ar-evidence/) ---------- */
+experimentChart("s54", [
+  [["base canon (unmod / swap)", 3, 11, "var(--ink-3)"], ["A0 canon (unmod / fixed-obj)", 6, 16, "var(--pos)"], ["A0 canon (diagonal)", 7, 16, "var(--s3)"], ["A0 para (unmod / diag)", 1, 9, "var(--ink-3)"], ["A0 para (fixed-obj)", 2, 9, "var(--pos)"], ["A0 para (within-prem)", 0, 9, "var(--neg)"]],
+  [["base canon (unmod / swaps)", 1, 11, "var(--ink-3)"], ["A0 canon (unmod)", 2, 16, "var(--pos)"], ["A0 canon (fixed-obj / within)", 1, 16, "var(--accent)"], ["A0 canon (diagonal)", 3, 16, "var(--s3)"], ["A0 para (unmod / within)", 2, 9, "var(--pos)"], ["A0 para (fixed-obj / diag)", 3, 9, "var(--s3)"]],
+  [["base canon", 14, 16, "var(--ink-3)"], ["A0–B2 canon (each)", 14, 16, "var(--s3)"], ["base para", 3, 16, "var(--neg)"], ["A2 para", 4, 16, "var(--neg)"], ["B0 para", 6, 16, "var(--accent)"], ["A0, A1, B1, B2 para (each)", 7, 16, "var(--accent)"]],
+  [["base canon", 11, 16, "var(--ink-3)"], ["A0 canon", 16, 16, "var(--s3)"], ["base para", 1, 16, "var(--neg)"], ["A0 para", 9, 16, "var(--accent)"]]
 ], experimentCountRow);
 
 /* ---------- 56: AT sparse MLP (saved evidence: docs/reviews/at-sparse/) ---------- */
