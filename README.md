@@ -16,6 +16,7 @@ Earlier studies used blind Claude judges. The [neuron experiments and replicatio
 
 | If you want | Read |
 |---|---|
+| When can the model ignore the original numbers? | [Swaps after both numbers and the shift toward an answer letter](docs/reviews/judgment/README.md) |
 | Does the second colon carry the rule or the number? | [AW and AY independent swaps and readouts](docs/reviews/colon/README.md) |
 | Where does the influence of “smaller” go? | [AW and AY layer-by-layer follow-up](docs/reviews/aw-ay/README.md) |
 | Can a rule transfer across languages, models or media? | [AV–BC pilot results](docs/reviews/av-bc/README.md) and [plans](docs/plans/language-thought.md) |
