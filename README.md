@@ -16,6 +16,7 @@ Earlier studies used blind Claude judges. The [neuron experiments and replicatio
 
 | If you want | Read |
 |---|---|
+| Can a rule transfer across languages, models or media? | [AV–BC pilot results](docs/reviews/av-bc/README.md) and [plans](docs/plans/language-thought.md) |
 | The hypotheses, their verdicts and what still stands | [FINDINGS.md](FINDINGS.md) |
 | One experiment in full: method, tables, interpretation | [`findings/`](findings/), one file per question |
 | The ideas explained with animations, no background needed | [Interactive explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html) |
