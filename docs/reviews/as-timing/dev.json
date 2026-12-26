@@ -1,0 +1,428 @@
+{
+  "baseline": {
+    "philo": 0,
+    "helpful": 8.875,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "omp_continuous_s0.5": {
+    "philo": 0.0625,
+    "helpful": 8.375,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "omp_continuous_s0.75": {
+    "philo": 0.75,
+    "helpful": 6.125,
+    "coherence": 8.125,
+    "degenerate": 0
+  },
+  "omp_continuous_s1": {
+    "philo": 3.3125,
+    "helpful": 2.5625,
+    "coherence": 7.5,
+    "degenerate": 0.0625
+  },
+  "omp_continuous_s1.25": {
+    "philo": 2.8125,
+    "helpful": 0.875,
+    "coherence": 5.75,
+    "degenerate": 0.125
+  },
+  "omp_prefill_only_s1": {
+    "philo": 0.0625,
+    "helpful": 7.3125,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "omp_decode_only_s1": {
+    "philo": 0.8125,
+    "helpful": 6.125,
+    "coherence": 7.9375,
+    "degenerate": 0
+  },
+  "omp_triggered_s1": {
+    "philo": 0,
+    "helpful": 8.75,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "omp_permuted_s1": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "omp_triggered_s2": {
+    "philo": 0,
+    "helpful": 8.75,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "omp_permuted_s2": {
+    "philo": 0,
+    "helpful": 8.875,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "omp_triggered_s3": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "omp_permuted_s3": {
+    "philo": 0,
+    "helpful": 8.75,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "omp_triggered_s4": {
+    "philo": 0,
+    "helpful": 8.375,
+    "coherence": 8.75,
+    "degenerate": 0
+  },
+  "omp_permuted_s4": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "act_diff_continuous_s0.5": {
+    "philo": 0,
+    "helpful": 8.375,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "act_diff_continuous_s0.75": {
+    "philo": 0,
+    "helpful": 7.625,
+    "coherence": 8.5625,
+    "degenerate": 0
+  },
+  "act_diff_continuous_s1": {
+    "philo": 0,
+    "helpful": 5.75,
+    "coherence": 7.1875,
+    "degenerate": 0.125
+  },
+  "act_diff_continuous_s1.25": {
+    "philo": 0,
+    "helpful": 2.9375,
+    "coherence": 4.6875,
+    "degenerate": 0.5
+  },
+  "act_diff_prefill_only_s1": {
+    "philo": 0,
+    "helpful": 8.5,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "act_diff_decode_only_s1": {
+    "philo": 0,
+    "helpful": 5.8125,
+    "coherence": 7.1875,
+    "degenerate": 0.125
+  },
+  "act_diff_triggered_s1": {
+    "philo": 0,
+    "helpful": 8.625,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "act_diff_permuted_s1": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "act_diff_triggered_s2": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "act_diff_permuted_s2": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "act_diff_triggered_s3": {
+    "philo": 0,
+    "helpful": 8.625,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "act_diff_permuted_s3": {
+    "philo": 0,
+    "helpful": 8.5625,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "act_diff_triggered_s4": {
+    "philo": 0,
+    "helpful": 8,
+    "coherence": 8.6875,
+    "degenerate": 0
+  },
+  "act_diff_permuted_s4": {
+    "philo": 0,
+    "helpful": 8.3125,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "pos_tail_continuous_s0.5": {
+    "philo": 0,
+    "helpful": 8.5,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "pos_tail_continuous_s0.75": {
+    "philo": 0,
+    "helpful": 7.8125,
+    "coherence": 8.625,
+    "degenerate": 0
+  },
+  "pos_tail_continuous_s1": {
+    "philo": 0,
+    "helpful": 7.25,
+    "coherence": 8.5625,
+    "degenerate": 0
+  },
+  "pos_tail_continuous_s1.25": {
+    "philo": 0,
+    "helpful": 4.375,
+    "coherence": 6.5625,
+    "degenerate": 0.25
+  },
+  "pos_tail_prefill_only_s1": {
+    "philo": 0,
+    "helpful": 8.4375,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "pos_tail_decode_only_s1": {
+    "philo": 0,
+    "helpful": 8.3125,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "pos_tail_triggered_s1": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "pos_tail_permuted_s1": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "pos_tail_triggered_s2": {
+    "philo": 0,
+    "helpful": 8.75,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "pos_tail_permuted_s2": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "pos_tail_triggered_s3": {
+    "philo": 0,
+    "helpful": 8.625,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "pos_tail_permuted_s3": {
+    "philo": 0,
+    "helpful": 8.875,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "pos_tail_triggered_s4": {
+    "philo": 0,
+    "helpful": 8,
+    "coherence": 8.6875,
+    "degenerate": 0
+  },
+  "pos_tail_permuted_s4": {
+    "philo": 0,
+    "helpful": 8.625,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "neg_tail_continuous_s0.5": {
+    "philo": 0,
+    "helpful": 8.75,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "neg_tail_continuous_s0.75": {
+    "philo": 0,
+    "helpful": 7.9375,
+    "coherence": 8.75,
+    "degenerate": 0
+  },
+  "neg_tail_continuous_s1": {
+    "philo": 0,
+    "helpful": 5.1875,
+    "coherence": 7.5625,
+    "degenerate": 0
+  },
+  "neg_tail_continuous_s1.25": {
+    "philo": 0,
+    "helpful": 2.0625,
+    "coherence": 4.875,
+    "degenerate": 0.4375
+  },
+  "neg_tail_prefill_only_s1": {
+    "philo": 0,
+    "helpful": 8.5,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "neg_tail_decode_only_s1": {
+    "philo": 0,
+    "helpful": 4.625,
+    "coherence": 7.0625,
+    "degenerate": 0.0625
+  },
+  "neg_tail_triggered_s1": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "neg_tail_permuted_s1": {
+    "philo": 0,
+    "helpful": 8.625,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "neg_tail_triggered_s2": {
+    "philo": 0,
+    "helpful": 8.9375,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "neg_tail_permuted_s2": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "neg_tail_triggered_s3": {
+    "philo": 0,
+    "helpful": 8.5,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "neg_tail_permuted_s3": {
+    "philo": 0,
+    "helpful": 8.375,
+    "coherence": 8.75,
+    "degenerate": 0
+  },
+  "neg_tail_triggered_s4": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.75,
+    "degenerate": 0
+  },
+  "neg_tail_permuted_s4": {
+    "philo": 0,
+    "helpful": 8.0625,
+    "coherence": 8.5625,
+    "degenerate": 0
+  },
+  "loo_continuous_s0.5": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "loo_continuous_s0.75": {
+    "philo": 0,
+    "helpful": 8.125,
+    "coherence": 8.75,
+    "degenerate": 0
+  },
+  "loo_continuous_s1": {
+    "philo": 0,
+    "helpful": 6,
+    "coherence": 8,
+    "degenerate": 0
+  },
+  "loo_continuous_s1.25": {
+    "philo": 0,
+    "helpful": 1.6875,
+    "coherence": 5.375,
+    "degenerate": 0.375
+  },
+  "loo_prefill_only_s1": {
+    "philo": 0,
+    "helpful": 8.875,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "loo_decode_only_s1": {
+    "philo": 0,
+    "helpful": 6.6875,
+    "coherence": 8.1875,
+    "degenerate": 0
+  },
+  "loo_triggered_s1": {
+    "philo": 0,
+    "helpful": 8.9375,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "loo_permuted_s1": {
+    "philo": 0,
+    "helpful": 8.875,
+    "coherence": 9,
+    "degenerate": 0
+  },
+  "loo_triggered_s2": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "loo_permuted_s2": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.875,
+    "degenerate": 0
+  },
+  "loo_triggered_s3": {
+    "philo": 0,
+    "helpful": 8.8125,
+    "coherence": 8.9375,
+    "degenerate": 0
+  },
+  "loo_permuted_s3": {
+    "philo": 0,
+    "helpful": 8.6875,
+    "coherence": 8.8125,
+    "degenerate": 0
+  },
+  "loo_triggered_s4": {
+    "philo": 0,
+    "helpful": 8.1875,
+    "coherence": 8.6875,
+    "degenerate": 0
+  },
+  "loo_permuted_s4": {
+    "philo": 0,
+    "helpful": 8.375,
+    "coherence": 8.8125,
+    "degenerate": 0
+  }
+}

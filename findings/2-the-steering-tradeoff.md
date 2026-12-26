@@ -2,7 +2,7 @@
 
 [← Findings overview](../FINDINGS.md) · [Explainer, part 2](https://www.contrasentido.ar/weighting-intelligence/explainer.html#p2)
 
-**Short answer.** No. Better target data, a partial push, other layers, several layers, a different geometry, the prompt's hot spots and sparse-autoencoder features all land on the same line of philosophy gained per helpfulness lost. A plain system prompt beats all of them.
+**Short answer.** No. Better target data, a partial push, sparse natural-tail timing, other layers, several layers, a different geometry, the prompt's hot spots and sparse-autoencoder features all land on the same line of philosophy gained per helpfulness lost. A plain system prompt beats all of them.
 
 | ID | Question | Result |
 |---|---|---|
@@ -13,6 +13,7 @@
 | [H](#exp-h) | Does a different push geometry cost less? | No. Norm-preserving pushes score the same, and projecting out the "drop the answer" component leaves no philosophy at all. |
 | [K](#exp-k) | Does steering work better at the heads and layers the prompt uses? | No. Mean vectors at the key heads or layers do almost nothing; summed over all 32 mixers they land on the usual trade-off. |
 | [T](#exp-t) | Do SAE features steer with fewer side effects? | No. The features are readable, but the hand-picked content features score 3.25 philosophy at 3.12 helpfulness: the diff-means trade-off, well below direction B (4.31 / 5.06). |
+| [AS](#exp-as) | Does natural-tail timing explain the helpfulness cost of layer-8 neuron steering? | No. Triggered dosing scored 0.00 philosophy (helpfulness 8.60) and trailed ten within-prompt permuted controls (−0.11 helpfulness), while weak continuous scored 0.10 / 8.21 and full OMP 3.60 / 2.10. |
 
 ## Experiments
 
@@ -259,3 +260,44 @@ The ranking picks up artefacts as readily as content, because the hand-written p
 The ranked features produce no philosophy at all: pushed hard, they only degrade grammar ("stir with a spoon till they mixed well"), as a disfluency feature should. The content features, chosen by hand after reading their contexts (so post hoc), do produce philosophy, but they replace the answer rather than adding to it ("The question 'how to make scrambled eggs' is not about a single method but about how we think"). They sit on the same philosophy-for-helpfulness line as diff-means ([exp. 0.5](1-pushing-the-model.md#exp-0-5)), with the same threshold near 0.5–0.8·p50. The learned direction B stays ahead by about 3 points of philosophy + helpfulness in the same pool.
 
 **What it means.** At this scale an SAE is a good microscope and a poor lever. Its features name what philosophical text *contains* (codas, hedges, "profound lesson in"), token by token, but adding one of those features everywhere says "write that content now", which crowds out the answer. B was trained on the model's own answers to write a mode that the rest of the network turns into "answer, then reflect"; no single readable feature does that. This agrees with AxBench (2501.17148), which found SAE steering below prompting and below trained low-rank interventions. Caveats: one SAE size, one layer, no dead-feature revival, 16 prompts, one judge; feature selection by output score (2505.20063) rather than by activation difference was not tried.
+
+<a id="exp-as"></a>
+
+### AS · Does timing explain the cost of steering?
+
+> **Question.** Does applying layer-8 neuron steering only when selected neurons naturally fire in their activation tails reduce the helpfulness cost compared with continuous and permuted timing?
+>
+> **Result.** No. At the frozen settings on 48 unseen prompts, natural-tail-triggered OMP dosing produced 0.00 philosophy and 8.60 helpfulness. Its +0.40 helpfulness edge over weak continuous dosing (0.10 philosophy, 8.21 helpfulness) disappeared against ten within-prompt permuted controls (−0.11 helpfulness, 95% CI [−0.31, +0.06]), and both arms sat near the philosophy floor compared with full continuous OMP (3.60 philosophy, 2.10 helpfulness). The advancement gate failed.
+>
+> 2026-12-24 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c55) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** [Experiment 0.2](1-pushing-the-model.md#exp-0-2) pushed 16 write-aligned layer-8 neurons at every token and lost helpfulness alongside the gain in philosophy. A constant push might interfere on tokens where those neurons normally sit near zero. AS tests whether firing only on natural activation tails (below p3 or above p97) recovers helpfulness while keeping comparable philosophy.
+
+**Method** (`scripts/exp_as_timing.py`, `scripts/neuron_colab.py`, `scripts/neuron_grade.py`, `docs/reviews/as-timing/{dev,train_energy,frozen_config,report}.json`). Discovery, tuning and freezing ran on MPS (`Qwen/Qwen3.5-4B`, bf16, layer 8 `down_proj`, `k = 16`). Five contrast-pair rankings (`omp`, `act_diff`, `pos_tail`, `neg_tail`, `loo`) passed teacher-forced energy checks on all 32 training pairs (32/32 exact matches, max squared-energy difference 0.0). All 71 development settings across 16 prompts (1,136 outputs) were graded in one shuffled blinded `agy` Neon medium pass with content-hash caching. All four alternative rankings and all triggered or permuted settings scored 0.00 philosophy on dev, so the overlap rule (within 0.25 philosophy points) locked `omp_triggered_s3` (dev 0.00 / 8.81) against `omp_continuous_s0.5` (dev 0.06 / 8.38). A first MPS confirmation run was superseded after an arm-name collision merged the selected continuous arm with the `omp_continuous` reference (fixed in `b8bbccc`). All 37 confirmation settings across 48 unseen prompts (1,776 outputs, 120-token budget) then ran on CUDA L4 (`runs/as_timing_cuda`, batch size 12) with the same frozen groups and were graded in one shuffled Neon medium pass, with 10,000 whole-case paired bootstrap resamples.
+
+| Arm (48 confirmation prompts) | Philosophy | Helpfulness | Coherence | Degenerate | Event rate | Mean energy² |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 0.02 | 8.69 | 8.92 | 0/48 | 0.000 | 0.0 |
+| Diff-means L8 α = 0.5 | 3.71 | 4.17 | 8.40 | 0/48 | 1.000 | 2142.6 |
+| OMP continuous ref (`s = 1.0`) | 3.60 | 2.10 | 7.35 | 1/48 | 1.000 | 8080.4 |
+| OMP selected continuous (`s = 0.5`) | 0.10 | 8.21 | 8.79 | 0/48 | 1.000 | 2037.4 |
+| OMP prefill only (`s = 0.5`) | 0.02 | 8.65 | 8.98 | 0/48 | 0.154 | 312.8 |
+| OMP decode only (`s = 0.5`) | 0.02 | 8.42 | 8.88 | 0/48 | 0.846 | 1716.7 |
+| OMP triggered (`s = 3.0`) | 0.00 | 8.60 | 8.98 | 0/48 | 0.037 | 2722.2 |
+| OMP permuted (10 draws, mean) | 0.02 | 8.71 | 8.94 | 0/480 | 0.037 | 2714.9 |
+| Random triggered (10 draws, mean) | 0.00 | 8.55 | 8.87 | 0/480 | 0.027 | 1808.0 |
+| Random continuous (10 draws, mean) | 0.00 | 8.52 | 8.89 | 0/480 | 1.000 | 2020.4 |
+
+What this says.
+
+- **Higher helpfulness over weak continuous is not a timing benefit.** Triggered dosing scored +0.40 helpfulness [+0.10, +0.73] over `omp_selected_continuous`, yet it trailed the ten within-prompt permuted controls (−0.11 [−0.31, +0.06], permuted range 8.58 to 8.81) and sat close to baseline (8.69) and random triggered controls (+0.05 [−0.18, +0.25]).
+- **Both selected arms sit near the philosophy floor.** Sparse natural-tail firing (3.7% event rate, 81.8 mean triggers per prompt, 0 zero-trigger prompts) gave 0.00 philosophy overall and 0.00 across all three trigger-rate tertiles (2.5%, 3.4%, 5.2%). Weak continuous gave 0.10 philosophy and −0.31 helpfulness against random continuous controls. Full `omp_continuous` (`s = 1.0`) reached 3.60 philosophy at 2.10 helpfulness (mean energy² 8,080.4), matching the usual steering cost.
+- **Permuted schedules matched triggered energy closely in free generation.** Across 480 permuted prompt-runs (10 draws × 48 prompts), 466 matched the triggered squared energy exactly, 14 truncated early (0 to 3 per draw) and 4 extended past the original length while keeping exact energy. Realized mean squared energy stayed at 2,704.6 to 2,722.2 (ratios 0.993 to 1.000) against 2,722.2 for triggered dosing.
+
+The limits.
+
+- **Near-floor operating point.** Natural tails at p3/p97 fired too rarely to induce philosophy up to `s = 4` on dev, leaving stronger triggered doses or wider tail thresholds untested on confirmation.
+- **Single judge pass and single layer.** Both dev (1,136 grades) and confirmation (1,776 grades) used one shuffled `agy` Neon medium pass with no human audit, and all rankings tested 16 neurons at layer 8 alone.
+- **Split verification.** Exact teacher-forced energy matching (`train_energy.json`) ran on MPS and was not re-run inside the CUDA confirmation report (`teacher_forced_energy_verification: null`).
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/as-timing/README.md)

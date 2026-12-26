@@ -1,0 +1,42 @@
+{
+  "omp": {
+    "n_pairs": 32,
+    "all_exact_match": true,
+    "zero_trigger_pairs": 0,
+    "mean_trigger_count": 26.125,
+    "mean_energy_sq": 98.9847,
+    "max_abs_energy_diff": 0.0
+  },
+  "act_diff": {
+    "n_pairs": 32,
+    "all_exact_match": true,
+    "zero_trigger_pairs": 0,
+    "mean_trigger_count": 41.219,
+    "mean_energy_sq": 149.9154,
+    "max_abs_energy_diff": 0.0
+  },
+  "pos_tail": {
+    "n_pairs": 32,
+    "all_exact_match": true,
+    "zero_trigger_pairs": 0,
+    "mean_trigger_count": 32.156,
+    "mean_energy_sq": 116.9545,
+    "max_abs_energy_diff": 0.0
+  },
+  "neg_tail": {
+    "n_pairs": 32,
+    "all_exact_match": true,
+    "zero_trigger_pairs": 0,
+    "mean_trigger_count": 28.188,
+    "mean_energy_sq": 102.5199,
+    "max_abs_energy_diff": 0.0
+  },
+  "loo": {
+    "n_pairs": 32,
+    "all_exact_match": true,
+    "zero_trigger_pairs": 0,
+    "mean_trigger_count": 38.75,
+    "mean_energy_sq": 140.9364,
+    "max_abs_energy_diff": 0.0
+  }
+}
