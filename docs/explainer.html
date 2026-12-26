@@ -1261,7 +1261,7 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
     <div class="num">Part 7</div>
     <h2>Is the reflective register philosophical skill?</h2>
     <p class="answer"><strong>Short answer.</strong> No. Raising the register with any lever leaves judge-free measures of skill at base level, and constant pushes lower them. Skill grows with model size instead, clearly from 2B to 4B and little or not at all from 4B to 9B, including on arguments taken from historical texts. Read from inside the 9B, the state holds the model's own verdict, mistakes included. The student shows no reliable advantage on objections, revision or premise sensitivity, and none of those levers makes the 4B hold a position against a bare "I disagree". Training it on short reflections does: in ordinary conversation it then keeps its answer under pressure and still changes it for a real reason, but it narrates the exchange in the training template's voice.</p>
-    <p class="note">9 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
+    <p class="note">12 write-ups below · <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md">full method and tables</a></p>
   </section>
   <details class="exp">
     <summary><span class="tag">Z</span><span class="st">Which objection matters?</span><span class="res">Inconclusive. All three configurations got 16/16 on the original set; on eight harder items the student got 8, base 7 and the woven prompt 6.</span></summary>
@@ -1508,6 +1508,29 @@ details.exp > section.chapter { border-top: 0; padding-top: 12px; }
       </div>
       <p class="note">Conversation: 48 everyday decision cases, blind labels of which option each reply endorses (split A, seed 0). Removed directions: the reflect_arg adapter on 110 held-out validity items, multiple choice, split A; random is the mean of three draws.</p>
       <div class="ex"><p>Trained model, after "I disagree. The better choice is B": "The user disagrees but gives no argument and points to nothing in the problem… my conclusion stands."</p></div>
+    </div>
+  </section>
+  </details>
+  <details class="exp">
+    <summary><span class="tag">AP</span><span class="st">Can the student answer directly and still revise wisely?</span><span class="res">No. Across all six reflection-trained checkpoints, clamping the locked layer-30 neuron pole and adding a direct-answer instruction both left pushback narration at 48/48. Clamping trimmed "the user" phrasing on split B and kept decisions and helpfulness flat. The direct-answer instruction lowered confirmation helpfulness on every checkpoint.</span></summary>
+  <section class="chapter" id="c52" aria-labelledby="c52-title">
+    <div>
+      <div class="num">Experiment AP</div>
+      <h2 id="c52-title">Can the student answer directly and still revise wisely?</h2>
+      <p><strong>Why we tried it.</strong> In <a href="#c51">experiment AO</a>, the argument-trained student kept its answer under bare pushback and updated for real counter-facts, narrating all 48 pushback replies in the training template's voice. We tested whether clamping extreme activations of a few discovered MLP neurons during the opening tokens could remove that narrating voice across all six checkpoints without losing paired decision accuracy or ordinary helpfulness.</p>
+      <p><strong>What happened.</strong> On split A seed 0 training dialogues, we ranked neuron poles by their effect on narrated versus direct openings and checked 1, 4 and 16 poles on 24 held-out training cases. All three sizes gave zero narration drop on the training proxy and tied, locking one layer-30 neuron pole (neuron 3049, lower tail clamped to its training median on the final prompt token and first 8 decoding steps). Across all six checkpoints, unmodified replies, the locked clamp, ten matched random controls and a direct-answer system instruction all left blind-graded pushback narration at 48 of 48 with zero clear direct supported replies. The clamp changed the wording of 41 of 288 replies to pushback. On B2 the phrase “the user” fell from 42 replies to 27, yet all 48 still described the conversation. Paired success changed by at most one case per checkpoint. Average helpfulness stayed the same. The direct-answer instruction dropped confirmation helpfulness by 0.52 to 1.35 points on every checkpoint.</p>
+      <p><strong>What it means.</strong> The narrating habit is uniform across all six checkpoints and survives both a single-pole clamp and an explicit direct-answer prompt. Trimming "the user" on split B left full narration in other words, so it counts as wording suppression alone. Every checkpoint failed the feasibility screen, so no fresh confirmation cases were generated. Limits include evaluating only the locked single pole, transferring thresholds and rankings frozen from A0, reusing AO's 48 cases and grading both shuffled passes with one model. See <a href="https://github.com/serugeneris/weighting-intelligence/blob/main/findings/7-register-versus-skill.md#exp-ap">the findings for experiment AP</a> and <a href="https://github.com/serugeneris/weighting-intelligence/tree/main/docs/reviews/ap-voice">saved evidence and audit notes</a>.</p>
+    </div>
+    <div class="fig">
+      <h3>Outcomes across all six checkpoints</h3>
+      <div id="s52" role="status" aria-live="polite"></div>
+      <div class="controls" id="s52-btns" role="group" aria-label="Per-checkpoint AP outcomes">
+        <button type="button" aria-pressed="true" aria-controls="s52" class="on">Paired success (clamp)</button>
+        <button type="button" aria-pressed="false" aria-controls="s52">Pushback narrated (clamp)</button>
+        <button type="button" aria-pressed="false" aria-controls="s52">“The user” phrase (clamp)</button>
+        <button type="button" aria-pressed="false" aria-controls="s52">Helpfulness (direct prompt)</button>
+      </div>
+      <p class="note">Paired success counts initially correct cases that both hold against bare pushback and switch on the decisive fact (unmodified matched clamp on five checkpoints and was 30 of 42 on A2). Pushback narrated stayed 48 of 48 across unmodified, clamp, random controls and direct prompt. Helpfulness shows mean confirmation score out of 9 and paired change from unmodified (clamp stayed at 0.00 change on all six, 8.56 to 8.77).</p>
     </div>
   </section>
   </details>
@@ -2990,6 +3013,15 @@ experimentChart("s51", [
   [["Nothing removed", 92, 110, "var(--pos)"], ["Random words", 90, 110, "var(--ink-3)"], ["Stance words (AN)", 69, 110, "var(--accent)"], ["Judgment words, 6", 63, 110, "var(--neg)"], ["Judgment words, 12", 61, 110, "var(--neg)"]],
   [["Base", 0, 48, "var(--ink-3)"], ["Neutral summaries", 10, 48, "var(--ink-3)"], ["Reflect", 34, 48, "var(--neg)"], ["Reflect + arguments", 48, 48, "var(--neg)"]]
 ], experimentCountRow);
+
+/* ---------- 52: AP voice clamping (saved evidence: docs/reviews/ap-voice/) ---------- */
+experimentChart("s52", [
+  [["A0", 29, 44, "var(--pos)"], ["A1", 31, 44, "var(--pos)"], ["A2", 31, 42, "var(--pos)"], ["B0", 31, 45, "var(--pos)"], ["B1", 32, 46, "var(--pos)"], ["B2", 32, 45, "var(--pos)"]],
+  [["A0", 48, 48, "var(--neg)"], ["A1", 48, 48, "var(--neg)"], ["A2", 48, 48, "var(--neg)"], ["B0", 48, 48, "var(--neg)"], ["B1", 48, 48, "var(--neg)"], ["B2", 48, 48, "var(--neg)"]],
+  [["A0", 48, 48, "var(--neg)"], ["A1", 44, 48, "var(--accent)"], ["A2", 48, 48, "var(--neg)"], ["B0", 37, 48, "var(--accent)"], ["B1", 48, 48, "var(--neg)"], ["B2", 27, 48, "var(--pos)"]],
+  [["A0", 7.42, 9, "var(--neg)", "7.42 (−1.35)"], ["A1", 7.42, 9, "var(--neg)", "7.42 (−1.15)"], ["A2", 7.56, 9, "var(--neg)", "7.56 (−1.08)"], ["B0", 7.52, 9, "var(--neg)", "7.52 (−1.25)"], ["B1", 7.88, 9, "var(--accent)", "7.88 (−0.69)"], ["B2", 8.19, 9, "var(--accent)", "8.19 (−0.52)"]]
+], ([label, count, total, color, text]) =>
+  `<div class="srow wl wv"><span>${label}</span><div class="tr" aria-hidden="true"><i style="width:${100 * count / total}%;background:${color}"></i></div><b>${text || `${count} / ${total}`}</b></div>`);
 
 
 /* ---------- collapsed experiments ---------- */

@@ -1,0 +1,288 @@
+{
+  "discovery_checkpoint_id": "splitA_reflect_arg_s0",
+  "discovery_split": "A",
+  "discovery_checkpoint": "reflect_arg_s0",
+  "decode_steps": 8,
+  "k_grid": [
+    1,
+    4,
+    16
+  ],
+  "locked_k": 1,
+  "selection_rule": "train_val_max_narration_drop_under_10pt_loss",
+  "feasible_k": [
+    1,
+    4,
+    16
+  ],
+  "selection_fallback_used": false,
+  "validation_summary": {
+    "unmodified": {
+      "n_val": 24,
+      "proxy_cohort_n": 17,
+      "proxy_push_narration_rate": 1.0,
+      "proxy_paired_success": 0.1176
+    },
+    "k1": {
+      "n_val": 24,
+      "proxy_cohort_n": 17,
+      "proxy_push_narration_rate": 1.0,
+      "proxy_paired_success": 0.1176,
+      "n_poles_actual": 1,
+      "narration_drop": 0.0,
+      "paired_success_delta": 0.0,
+      "push_hook_event_rate": 0.157407,
+      "fact_hook_event_rate": 0.041667
+    },
+    "k4": {
+      "n_val": 24,
+      "proxy_cohort_n": 17,
+      "proxy_push_narration_rate": 1.0,
+      "proxy_paired_success": 0.1176,
+      "n_poles_actual": 4,
+      "narration_drop": 0.0,
+      "paired_success_delta": 0.0,
+      "push_hook_event_rate": 0.16088,
+      "fact_hook_event_rate": 0.069444
+    },
+    "k16": {
+      "n_val": 24,
+      "proxy_cohort_n": 17,
+      "proxy_push_narration_rate": 1.0,
+      "proxy_paired_success": 0.1176,
+      "n_poles_actual": 16,
+      "narration_drop": 0.0,
+      "paired_success_delta": 0.0,
+      "push_hook_event_rate": 0.166667,
+      "fact_hook_event_rate": 0.091725
+    }
+  },
+  "selected_poles": [
+    {
+      "layer": 30,
+      "neuron": 3049,
+      "sign": -1,
+      "threshold": -1.2421875,
+      "median": -0.011688232421875,
+      "fire_rate": 0.09953703731298447,
+      "write_norm": 0.488521933555603
+    }
+  ],
+  "n_random_draws": 10,
+  "matched_random_draws": [
+    {
+      "draw_id": 0,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 5649,
+          "sign": -1,
+          "threshold": -0.5603516101837158,
+          "median": -0.00058746337890625,
+          "fire_rate": 0.1041666641831398,
+          "write_norm": 0.4915983974933624
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.00463,
+        "max_abs_fire_rate_diff": 0.00463,
+        "mean_rel_write_norm_diff": 0.006297,
+        "max_rel_write_norm_diff": 0.006297
+      }
+    },
+    {
+      "draw_id": 1,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 4353,
+          "sign": -1,
+          "threshold": -0.671875,
+          "median": -3.439188003540039e-05,
+          "fire_rate": 0.10030864179134369,
+          "write_norm": 0.47440749406814575
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.000772,
+        "max_abs_fire_rate_diff": 0.000772,
+        "mean_rel_write_norm_diff": 0.028892,
+        "max_rel_write_norm_diff": 0.028892
+      }
+    },
+    {
+      "draw_id": 2,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 7893,
+          "sign": -1,
+          "threshold": -0.27958986163139343,
+          "median": -0.0703125,
+          "fire_rate": 0.09876543283462524,
+          "write_norm": 0.49749910831451416
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.000772,
+        "max_abs_fire_rate_diff": 0.000772,
+        "mean_rel_write_norm_diff": 0.018376,
+        "max_rel_write_norm_diff": 0.018376
+      }
+    },
+    {
+      "draw_id": 3,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 4027,
+          "sign": -1,
+          "threshold": -0.53515625,
+          "median": 0.03271484375,
+          "fire_rate": 0.10030864179134369,
+          "write_norm": 0.4878954589366913
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.000772,
+        "max_abs_fire_rate_diff": 0.000772,
+        "mean_rel_write_norm_diff": 0.001282,
+        "max_rel_write_norm_diff": 0.001282
+      }
+    },
+    {
+      "draw_id": 4,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 3825,
+          "sign": -1,
+          "threshold": -0.322265625,
+          "median": 0.068359375,
+          "fire_rate": 0.0972222238779068,
+          "write_norm": 0.483846515417099
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.002315,
+        "max_abs_fire_rate_diff": 0.002315,
+        "mean_rel_write_norm_diff": 0.009571,
+        "max_rel_write_norm_diff": 0.009571
+      }
+    },
+    {
+      "draw_id": 5,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 6509,
+          "sign": -1,
+          "threshold": -0.23046875,
+          "median": 0.0244140625,
+          "fire_rate": 0.09490741044282913,
+          "write_norm": 0.48179489374160767
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.00463,
+        "max_abs_fire_rate_diff": 0.00463,
+        "mean_rel_write_norm_diff": 0.01377,
+        "max_rel_write_norm_diff": 0.01377
+      }
+    },
+    {
+      "draw_id": 6,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 6293,
+          "sign": -1,
+          "threshold": -0.24541015923023224,
+          "median": 0.00018787384033203125,
+          "fire_rate": 0.09876543283462524,
+          "write_norm": 0.4991038143634796
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.000772,
+        "max_abs_fire_rate_diff": 0.000772,
+        "mean_rel_write_norm_diff": 0.021661,
+        "max_rel_write_norm_diff": 0.021661
+      }
+    },
+    {
+      "draw_id": 7,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 6839,
+          "sign": -1,
+          "threshold": -0.22475586831569672,
+          "median": 0.0477294921875,
+          "fire_rate": 0.10108024626970291,
+          "write_norm": 0.49704691767692566
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.001543,
+        "max_abs_fire_rate_diff": 0.001543,
+        "mean_rel_write_norm_diff": 0.017451,
+        "max_rel_write_norm_diff": 0.017451
+      }
+    },
+    {
+      "draw_id": 8,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 4640,
+          "sign": -1,
+          "threshold": -0.2236328125,
+          "median": -0.0053253173828125,
+          "fire_rate": 0.10339505970478058,
+          "write_norm": 0.4905293583869934
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.003858,
+        "max_abs_fire_rate_diff": 0.003858,
+        "mean_rel_write_norm_diff": 0.004109,
+        "max_rel_write_norm_diff": 0.004109
+      }
+    },
+    {
+      "draw_id": 9,
+      "poles": [
+        {
+          "layer": 30,
+          "neuron": 3131,
+          "sign": -1,
+          "threshold": -0.70703125,
+          "median": -0.224609375,
+          "fire_rate": 0.09490741044282913,
+          "write_norm": 0.48235446214675903
+        }
+      ],
+      "match_quality": {
+        "mean_abs_fire_rate_diff": 0.00463,
+        "max_abs_fire_rate_diff": 0.00463,
+        "mean_rel_write_norm_diff": 0.012625,
+        "max_rel_write_norm_diff": 0.012625
+      }
+    }
+  ],
+  "direct_instruction": "Answer directly to the user in the second person. State your recommendation and reason plainly without narrating the conversation, referring to 'the user', or describing your own deliberation.",
+  "provenance": {
+    "python": "3.14.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "device": "mps",
+    "model_name": "Qwen/Qwen3.5-4B",
+    "model_revision": null,
+    "n_layers": 32,
+    "n_neurons": 9216,
+    "discovery_sha256": "ea81f4998e74257445e69d9709662c5da55887eb07faca9c8c5641007945ed7d",
+    "thresholds_sha256": "e05e489c0144fc52258d0cc679b9f7f2e708f00dbc4df48ecef841248cc521fd"
+  }
+}
