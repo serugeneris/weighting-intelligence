@@ -1,0 +1,12 @@
+# Language and thought experiments by question
+
+The first group contains eight pilots. The next three groups follow up on AW and AY. Read the groups in order for the full argument. Each report links to its data and methods.
+
+| Group | What we learned | Reports |
+|---|---|---|
+| 1. Language and presentation | Substituting a foreign adjective could reverse choices early. Changing the presentation also affected performance. | [AV–BC pilots](av-bc/README.md) and [plans](../plans/language-thought.md) |
+| 2. Where the comparison rule travels | Later prompt positions became influential, including the second colon before the second value arrived. | [AW/AY tracing](aw-ay/README.md) and [colon controls](colon/README.md) |
+| 3. Choice and expression | By block 19 the original number positions could be replaced without flipping choices. A winning-position signal could be changed while units digits remained readable. | [Judgment timing](judgment/README.md) and [choice versus digits](residue/README.md) |
+| 4. Number identity and role | Cross-notation matching depended on whether the number won. Learned transformations recovered some of that identity across roles. Familiar digit structure mattered. | [Words and related papers](number-words/README.md) and [role separation](role/README.md) |
+
+The later studies use repeated small comparison sets on Qwen3.5-4B. They distinguish what an external decoder can recover from what a model intervention actually changes. They leave open whether numerical information at the answer cue can support a new computation.

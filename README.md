@@ -16,6 +16,9 @@ Earlier studies used blind Claude judges. The [neuron experiments and replicatio
 
 | If you want | Read |
 |---|---|
+| How did the language and thought experiments fit together? | [Four research questions and all reports](docs/reviews/language-round.md) |
+| Can we separate 35 from its role as winner or loser? | [Role separation and numerical controls](docs/reviews/role/README.md) |
+| Does 35 match “thirty-five” after the comparison? | [Number words, winning roles and related papers](docs/reviews/number-words/README.md) |
 | Can the choice change while the digits remain readable? | [Isolating a winning position at block 19](docs/reviews/residue/README.md) |
 | When can the model ignore the original numbers? | [Swaps after both numbers and the shift toward an answer letter](docs/reviews/judgment/README.md) |
 | Does the second colon carry the rule or the number? | [AW and AY independent swaps and readouts](docs/reviews/colon/README.md) |
