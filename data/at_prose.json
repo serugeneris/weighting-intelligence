@@ -1,0 +1,248 @@
+{
+  "description": "Original ordinary prose corpus for Experiment AT (sparse MLP activity). Calibration and evaluation splits are strictly disjoint in topic, text, and sentences.",
+  "version": "1.0",
+  "calibration": [
+    {
+      "id": "prose-cal-001",
+      "topic": "sourdough_fermentation",
+      "text": "When flour and water sit together at room temperature, wild yeasts and lactic acid bacteria begin converting starches into simple sugars and organic acids. Bakers notice the shift first by smell: a mild, milky tang replaces the flat scent of raw grain. As gas collects inside the elastic gluten network, the dough rises unevenly and forms irregular pockets. Cooler kitchen temperatures slow the yeast more than the bacteria, which shifts the flavor toward sharper acidity without rushing the rise. A long overnight rest in a refrigerator lets enzymes break down tough proteins, making the final crust blister cleanly in a hot oven and keeping the crumb moist for several days."
+    },
+    {
+      "id": "prose-cal-002",
+      "topic": "tidal_estuaries",
+      "text": "Where a freshwater river meets a coastal bay, salt water pushes inland along the riverbed during each rising tide because it is denser than the outflowing river current. Twice a day this boundary shifts miles upstream and back again, stirring fine silt into suspension and carrying nutrients into surrounding marshes. Cordgrass and sedges anchor the muddy banks with dense root mats that trap sediment and soften storm surges. Juvenile fish, crabs, and shorebirds rely on these sheltered shallows because the murky water hides them from larger ocean predators while offering a steady supply of small invertebrates."
+    },
+    {
+      "id": "prose-cal-003",
+      "topic": "timber_seasoning",
+      "text": "Freshly milled lumber contains a large amount of bound and free water inside its cell walls, and using it before it dries invites warping, splitting, and loose joints. Sawyers stack green boards with narrow wooden stickers between every layer so air can circulate evenly across all four faces. Out in an open shed, free water evaporates first without changing the board dimensions, but once moisture drops below roughly thirty percent, the wood begins to shrink across the grain. Kiln drying speeds this second stage with controlled heat and humidity, relieving internal stresses so cabinetmakers can plane flat panels that remain stable indoors."
+    },
+    {
+      "id": "prose-cal-004",
+      "topic": "postal_sorting",
+      "text": "Before automated optical readers became standard, sorting mail inside a regional depot depended on clerks who memorized hundreds of delivery routes and street ranges. Envelopes arrived in canvas sacks, passed through canceling machines that stamped the date and town over the postage, and were tossed into wooden pigeonholes arranged by rail line or local carrier. Modern centers still follow the same logical funnel, though high-speed belts now photograph each address, print a fluorescent barcode along the bottom edge, and route letters into sequential trays already ordered for a carrier's walk down a neighborhood block."
+    },
+    {
+      "id": "prose-cal-005",
+      "topic": "violin_acoustics",
+      "text": "A bowed violin string produces very little sound on its own because its narrow surface cannot push much air. Instead, the string's vibration travels down through the carved maple bridge and into the spruce top plate, which acts like a complex speaker cone. Inside the hollow body, a small upright dowel called the soundpost wedges tightly between the top and back plates just behind the treble foot of the bridge. That dowel creates an asymmetry that lets the plate rock and pump air through the f-holes, shaping both the projection of the instrument and the warmth of its lower notes."
+    },
+    {
+      "id": "prose-cal-006",
+      "topic": "compost_thermal_cycle",
+      "text": "A well-built garden compost pile passes through distinct temperature phases as different microbial communities take turns breaking down plant matter. Mixing carbon-rich dry leaves with nitrogen-rich kitchen scraps and enough moisture to feel like a wrung sponge wakes up mesophilic bacteria within hours. Their metabolic heat warms the core until heat-tolerant thermophiles take over, pushing temperatures above fifty-five degrees Celsius and neutralizing most weed seeds. Turning the pile with a fork restores oxygen before the center turns sour, and once the fast sugars are spent, the heap cools so fungi and earthworms can finish turning it into dark, crumbly humus."
+    },
+    {
+      "id": "prose-cal-007",
+      "topic": "cast_iron_cookware",
+      "text": "Heavy cast-iron skillets heat slowly and unevenly on a small burner, yet once they come up to temperature they hold thermal energy far better than thin stainless pans. That mass prevents the cooking surface from plunging when cold vegetables or steak hit the metal, which helps food brown rather than steam. The dark nonstick layer known as seasoning is not trapped grease but polymerized oil baked onto the rough iron pores at high heat. Scrubbing with mild soap does not ruin a properly cured coat, provided the pan is dried promptly over a low flame so rust cannot take hold."
+    },
+    {
+      "id": "prose-cal-008",
+      "topic": "glacier_moraines",
+      "text": "Moving glaciers act like slow conveyor belts for rock, plucking boulders from valley walls and grinding pebbles into pale flour along their undersides. Even when a glacier appears stationary because summer melt balances winter snowfall, the ice inside continues flowing downhill and dumping its rocky cargo at the snout. Over decades, this unsorted debris builds curved ridges called terminal moraines that mark the farthest reach of the ice. Long after the climate warms and the glacier retreats up the mountain, those gravelly mounds remain across the valley floor, often damming meltwater into cold turquoise lakes."
+    },
+    {
+      "id": "prose-cal-009",
+      "topic": "bicycle_gearing",
+      "text": "A multi-speed bicycle does not reduce the total work needed to climb a hill, but it lets a rider keep their legs spinning at a comfortable cadence instead of mashing heavily on the pedals. Shifting the chain onto a smaller front ring or a larger rear cog trades distance per revolution for greater mechanical leverage at the rear wheel. Riders who anticipate an incline and shift just before the road steepens put less tension on the chain and derailleur, allowing crisp gear changes without grinding. Maintaining a steady rhythm spares knee joints and delays muscle fatigue on long rides."
+    },
+    {
+      "id": "prose-cal-010",
+      "topic": "honeybee_thermoregulation",
+      "text": "Unlike many solitary insects that go dormant in winter, a honeybee colony stays active inside its hive by forming a tight living cluster around the queen and stored honey. Bees near the outer shell pack closely together to form an insulating blanket, while bees in the core uncouple their flight muscles from their wings and shiver rapidly to generate heat. Slowly the individuals rotate from the chilly rim toward the warm center so no bee freezes for long. In hot summer weather the colony reverses the strategy, spreading water droplets across the comb and fanning their wings at the entrance to draw cool air through the nest."
+    },
+    {
+      "id": "prose-cal-011",
+      "topic": "brick_mortar_joints",
+      "text": "In traditional masonry walls, the mortar between bricks is intentionally formulated to be softer and more porous than the fired clay units it binds together. Seasonal temperature swings make walls expand and contract, and minor settlement shifts weight unevenly across a foundation. When mortar is slightly yielding, hairline cracks open along the joints rather than fracturing the bricks themselves, and moisture trapped inside the wall can evaporate outward through the mortar instead of spalling the brick faces during a freeze. Repointing old brickwork with overly hard modern cement often traps water and accelerates damage."
+    },
+    {
+      "id": "prose-cal-012",
+      "topic": "lighthouse_fresnel_lenses",
+      "text": "Early coastal lighthouses wasted most of their lamp light because open flames radiated in every direction, including uselessly into the sky and floor. In the nineteenth century, Augustin-Jean Fresnel solved the problem by assembling concentric rings of stepped glass prisms around a central bull's-eye lens. Each prism bent stray rays into a tight horizontal beam while using far less glass than a solid lens of the same diameter, which kept the assembly light enough to rotate smoothly on brass rollers or a trough of mercury. Sailors miles offshore could identify a harbor simply by counting the seconds between flashes."
+    },
+    {
+      "id": "prose-cal-013",
+      "topic": "bookbinding_grain",
+      "text": "Machine-made paper has a distinct grain direction because wood fibers align parallel to the moving belt as the wet slurry drains during manufacturing. Bookbinders always check this grain before cutting sheets for a signature, folding paper parallel to the fibers so the pages turn smoothly and lie flat when opened. If a book is bound against the grain, the pages spring stiffly upward, resist staying open on a desk, and ripple unevenly along the spine when water-based glue is applied. A quick tear test or moistening one edge reveals the fiber alignment in seconds."
+    },
+    {
+      "id": "prose-cal-014",
+      "topic": "aquifer_recharge",
+      "text": "Rainwater that falls on paved streets and roofs rushes quickly into storm drains and rivers, leaving little time to soak into the ground below. Over unpaved meadows, forests, and permeable gravel beds, however, water percolates downward through soil pores until it reaches the saturated rock and sand of an underground aquifer. That slow filtration strips away suspended particles and many organic contaminants before the water ever enters a well. When pumping draws down an aquifer faster than seasonal rainfall can replenish it, groundwater levels fall, springs dry up, and coastal wells risk drawing brackish seawater inland."
+    },
+    {
+      "id": "prose-cal-015",
+      "topic": "wool_felting",
+      "text": "Under a microscope, each strand of sheep wool is covered with tiny overlapping scales that point toward the tip of the fiber like shingles on a roof. When raw or knitted wool is agitated in warm, soapy water, those scales open slightly and hook onto neighboring fibers, pulling the whole mass tighter with every rub. Because the scales lock in only one direction, the fibers cannot easily slide back apart once tangled. Textile makers harness this property deliberately to produce dense, windproof felt for hats and slippers, while home launderers avoid hot cycles so sweaters do not shrink into stiff boards."
+    },
+    {
+      "id": "prose-cal-016",
+      "topic": "freight_rail_grades",
+      "text": "Steel wheels rolling on steel rails create remarkably little rolling friction, which lets a single locomotive haul thousands of tons of freight across flat prairie with modest fuel use. That same smooth contact, however, gives trains poor traction on steep slopes compared to rubber-tired trucks. Civil engineers therefore design main rail corridors with gentle grades, rarely exceeding one or two percent, even if it means carving broad curves around hillsides, boring long tunnels, or building spiral loops to gain elevation gradually. On steep mountain passes, railroads often add helper locomotives in the middle or rear of a train to distribute pulling forces safely."
+    },
+    {
+      "id": "prose-cal-017",
+      "topic": "orchard_grafting",
+      "text": "Planting a seed from a favorite apple almost never produces a tree with the same fruit, because apple trees cross-pollinate freely and each seed carries a shuffled mix of traits. To preserve a named cultivar, orchardists cut a dormant twig, called a scion, from the desired tree and join it cleanly to the rooted trunk of a hardy rootstock. Lining up the thin green cambium layers beneath the bark allows the two tissues to knit together and share sap. By choosing different rootstocks, growers can keep trees compact for easy picking while resisting local soil diseases and winter cold."
+    },
+    {
+      "id": "prose-cal-018",
+      "topic": "canal_locks",
+      "text": "When a navigable canal must climb a ridge or bypass rapids, engineers divide the waterway into level steps connected by stone or concrete chambers called locks. A boat heading uphill enters the chamber when the water inside matches the lower reach, and heavy miter gates swing shut behind it. Opening sluice valves in the upper gates lets gravity flood the chamber until the boat floats even with the higher canal, requiring no pumps at all. Because each transit releases a chamber full of water downstream, busy summits depend on feeder reservoirs to keep the upper reach full during dry summers."
+    },
+    {
+      "id": "prose-cal-019",
+      "topic": "pottery_glazes",
+      "text": "Unfired clay shaped on a wheel turns hard and permanent during a first bisque firing, yet it remains porous enough to seep water through its walls. Potters dip bisque ware into a liquid suspension of finely ground silica, fluxes, and mineral oxides that melt into a thin glassy skin during a hotter second firing. Small adjustments in kiln atmosphere change the final color dramatically: iron oxide yields warm amber or brown when oxygen flows freely, but shifts to pale celadon green when the damper is partly closed to starve the flame and pull oxygen atoms out of the glaze."
+    },
+    {
+      "id": "prose-cal-020",
+      "topic": "migratory_thermal_soaring",
+      "text": "Large raptors and storks would burn enormous energy flapping continuously over thousands of kilometers, so during migration they wait for mid-morning sunlight to warm dark fields and rocky slopes. Rising columns of buoyant air called thermals form over these heated patches, allowing birds to circle effortlessly upward with their wings spread wide. Near the top of a thermal they peel off into a shallow glide toward the next rising column, tracing invisible highways across continents. Because open water does not generate strong daytime thermals, soaring migrants funnel in dense flocks across narrow straits and land bridges."
+    },
+    {
+      "id": "prose-cal-021",
+      "topic": "refrigeration_cycle",
+      "text": "A household refrigerator does not create cold; it moves heat from inside the insulated cabinet and dumps it into the kitchen air behind the coils. A compressor squeezes a vapor refrigerant until it becomes hot and pressurized, then sends it through condenser tubing on the back where room air carries away the excess warmth and condenses it into a liquid. Passing through a narrow expansion valve drops the pressure abruptly, causing the liquid to boil inside the evaporator coils lining the freezer walls. That phase change absorbs heat from stored food before the vapor loops back to the compressor."
+    },
+    {
+      "id": "prose-cal-022",
+      "topic": "map_contour_lines",
+      "text": "Topographic maps represent three-dimensional terrain on a flat sheet of paper by drawing contour lines that connect points of equal elevation above sea level. Where contour lines sit far apart, the ground slopes gently across wide valleys or plateaus; where they crowd tightly together, hikers can expect steep cliffs or rocky ledges. Crossing a stream, contours bend into a narrow V pointing uphill, giving a reliable cue to which way water flows even without elevation labels printed nearby. Experienced navigators scan these patterns to pick routes that avoid exhausting climbs and hidden gullies."
+    },
+    {
+      "id": "prose-cal-023",
+      "topic": "salt_marsh_harvesting",
+      "text": "Coastal salt pans rely on shallow terraced ponds, steady sunshine, and dry onshore breezes to concentrate seawater until crystals form along the basin floor. Workers let high-tide water into broad settling pools where mud sinks out, then channel the clear brine through progressively shallower evaporation beds. As salinity climbs, gypsum precipitates first in separate pans so the final crystallizers yield cleaner sodium chloride. In late summer, harvesters rake the glistening white crust into low ridges to drain overnight before hauling it to covered storage sheds."
+    },
+    {
+      "id": "prose-cal-024",
+      "topic": "library_climate_control",
+      "text": "Old paper manuscripts and leather bindings deteriorate fastest not simply when a room is warm, but when temperature and relative humidity swing widely from day to night. Cellulose fibers swell as they absorb damp air and shrink as they dry, putting mechanical strain on brittle pages and flaking ink. Archivists therefore prioritize steady, cool conditions with moderate humidity and filtered air that removes acidic sulfur compounds. Shelving rare volumes in acid-free boxes adds a simple buffering layer that slows moisture shifts even if building ventilation briefly shuts down for maintenance."
+    }
+  ],
+  "eval": [
+    {
+      "id": "prose-eval-001",
+      "topic": "coffee_roasting",
+      "text": "Green coffee beans are dense, grassy-smelling seeds that can sit in burlap sacks for months without losing much character, yet twelve minutes inside a hot rotating drum transforms them completely. During the first phase, internal moisture steams away while the beans turn pale yellow and smell faintly of toasted hay. Soon browning reactions accelerate, sugars caramelize, and built-up steam splits the center crease with an audible pop known as first crack. Roasters judge when to drop the batch onto the cooling tray by color, aroma, and bean temperature, because a few extra seconds can push bright fruit notes into smoky bitterness."
+    },
+    {
+      "id": "prose-eval-002",
+      "topic": "suspension_bridge_cables",
+      "text": "On a long-span suspension bridge, the tall towers carry almost all the weight of the roadway purely in compression, while the sweeping main cables work in tension. Rather than hoisting a single rigid steel bar across a harbor, builders spin thousands of thin galvanized wires back and forth between massive concrete anchorages on each shore. Hydraulic presses then squeeze the loose bundles into a tight circular cable, wrap it in protective wire, and hang vertical suspender ropes down to the deck. This flexible geometry allows the bridge to sway slightly in crosswinds and expand on hot afternoons without cracking."
+    },
+    {
+      "id": "prose-eval-003",
+      "topic": "beaver_dams",
+      "text": "When beavers settle along a shallow woodland creek, they fell saplings and pack mud, stones, and branches across the channel until water backs up into a deep pond. The submerged entrance of their lodge stays accessible beneath winter ice, keeping predators out while letting the family swim to a sunken cache of bark-covered twigs for food. Beyond sheltering the beavers themselves, the pond slows spring runoff, traps drifting sediment, and raises the local water table. Dead standing trees attract woodpeckers and bats, while amphibians and waterfowl colonize the sunlit marshy margins."
+    },
+    {
+      "id": "prose-eval-004",
+      "topic": "mechanical_watch_escapement",
+      "text": "A wound mainspring inside a mechanical wristwatch would unwind in a single chaotic burst if nothing paced its release of energy. At the heart of the movement sits the escapement, a toothed wheel paired with a rocking pallet fork linked to an oscillating balance wheel. Each back-and-forth swing of the balance wheel unlocks the gear train for a tiny fraction of a second, advancing the hands by a fixed increment while receiving a brief impulse to keep swinging. That steady mechanical metering produces the familiar ticking rhythm and lets a pocket-sized spring run accurately for two full days."
+    },
+    {
+      "id": "prose-eval-005",
+      "topic": "dry_stone_walling",
+      "text": "Builders of traditional dry-stone field walls use no mortar at all, relying instead on gravity, friction, and careful placement to hold tons of rock together for centuries. They begin by digging a shallow trench and setting the heaviest flat stones as footings, then raise two outer faces with a slight inward taper known as batter. Every stone is laid across the gap between two stones below it so vertical seams never stack into weak fault lines, while smaller rubble fills the hollow core. Periodic long through-stones tie both faces together, and heavy coping stones lock the top against frost heave."
+    },
+    {
+      "id": "prose-eval-006",
+      "topic": "desert_flash_floods",
+      "text": "Arid canyons can appear bone-dry under a clear overhead sky and still turn into roaring torrents within minutes if a summer thunderstorm breaks over ridges miles upstream. Baked desert soil often forms a crusted surface with sparse plant cover, so intense rain runs straight off slopes instead of sinking in. Narrow rock washes funnel that runoff into a fast-moving wall of muddy water loaded with branches and cobbles. Experienced hikers watch distant cloud buildup and camp well above dry streambeds, knowing that clear weather directly overhead offers no guarantee of safety."
+    },
+    {
+      "id": "prose-eval-007",
+      "topic": "linen_retting",
+      "text": "Turning tall flax stalks into supple linen thread requires separating the long inner bast fibers from the woody core and sticky pectin that glues them together. After pulling the plants whole to preserve full fiber length, farmers spread the bundles across damp autumn meadows or submerge them in slow-moving tanks for a process called retting. Natural fungi and bacteria digest the pectin without weakening the cellulose strands inside. Once dried, the brittle woody stems are crushed and beaten away in a dusty shed, leaving soft pale ribbons ready to be combed and spun."
+    },
+    {
+      "id": "prose-eval-008",
+      "topic": "subway_ventilation",
+      "text": "Deep underground transit tunnels trap a surprising amount of heat generated by train motors, dynamic braking resistors, air-conditioning units, and packed rush-hour crowds. Much of the daily airflow comes simply from the piston effect: each approaching train pushes warm stale air ahead of it up through sidewalk grates and pulls fresh street air down behind its tail. During summer peaks or stalled traffic, however, passive circulation is not enough, so stations rely on giant reversible fans hidden in shaft houses to flush heat overnight and direct smoke safely away from platforms in an emergency."
+    },
+    {
+      "id": "prose-eval-009",
+      "topic": "olive_oil_milling",
+      "text": "Freshly picked olives are too bitter to eat straight from the branch, yet pressing them within hours of harvest yields bright, peppery oil before fermentation can dull the flavor. At the mill, leaves and twigs are blown away, the fruit is washed, and stainless-steel hammers crush both flesh and pits into a coarse fragrant paste. Slowly stirring the paste in a temperature-controlled trough helps microscopic oil droplets coalesce into larger pools without overheating the aromatic compounds. A horizontal centrifuge then spins out the dense pomace and dark vegetable water, leaving clean green-gold oil to settle."
+    },
+    {
+      "id": "prose-eval-010",
+      "topic": "kelp_forests",
+      "text": "Along cold, nutrient-rich coastlines, giant kelp anchors itself to rocky reefs with tangled root-like holdfasts and races toward sunlit surface waters at astonishing speed. Tiny gas-filled bladders at the base of each blade keep the flexible fronds buoyed upright even as ocean swells sweep back and forth through the canopy. Like terrestrial woodlands, these underwater forests create layered habitats: snails and bryozoans graze the upper blades, rockfish hover among the midwater stalks, and sea urchins shelter in rocky crevices below. When predators keep urchin numbers in check, the kelp canopy thrives and dampens coastal wave energy."
+    },
+    {
+      "id": "prose-eval-011",
+      "topic": "glassblowing_annealing",
+      "text": "Shaping molten glass on the end of a hollow blowpipe demands constant motion, because the glowing gather cools quickly at its outer skin while remaining fluid inside. Once a vessel reaches its final form, letting it cool on an open workbench almost always makes it shatter, since the rigid surface pulls against the still-shrinking interior. Glassblowers therefore transfer finished pieces immediately into a heated annealing oven held just below the softening point. Over many hours, the oven steps down in temperature at a measured pace so internal stresses relax evenly throughout the wall."
+    },
+    {
+      "id": "prose-eval-012",
+      "topic": "crop_rotation",
+      "text": "Growing the exact same grain or vegetable in one field year after year gradually depletes specific soil minerals and gives specialist pests and fungal spores an uninterrupted home. Farmers break those cycles by rotating plant families across plots over a three- or four-year sequence. Deep-rooted cover crops loosen compacted subsoil, while legumes such as clover, peas, and beans host root bacteria that pull nitrogen from the air into usable soil compounds. Following legumes with heavy-feeding leafy greens or corn boosts yields naturally and cuts reliance on synthetic fertilizers."
+    },
+    {
+      "id": "prose-eval-013",
+      "topic": "fog_catching_nets",
+      "text": "On arid coastal mountains where rain rarely falls, thick marine fog still rolls inland off cold ocean currents most mornings. Communities in these dry slopes stretch tall vertical panels of fine polypropylene mesh across ridgelines perpendicular to the prevailing breeze. As mist drifts through the weave, microscopic water droplets collide with the filaments, merge into heavy beads, and trickle down into a narrow gutter along the bottom edge. A well-sited array can harvest hundreds of liters of clean drinking and irrigation water a day using no electricity and almost no moving parts."
+    },
+    {
+      "id": "prose-eval-014",
+      "topic": "pipe_organ_voicing",
+      "text": "A concert pipe organ produces its wide range of timbres from ranks of metal and wooden pipes that each sound only a single pitch. Shorter pipes yield higher notes, while pipe width, wall alloy, and whether the top end is open or plugged with a stopper determine whether the tone sounds bright and reedy or round and flute-like. After a pipe is built, a craftsman called a voicer adjusts the narrow windway and upper lip at the mouth by fractions of a millimeter until the note speaks promptly without spitting or wobbling, matching its neighbors evenly across the hall."
+    },
+    {
+      "id": "prose-eval-015",
+      "topic": "ship_ballast_stability",
+      "text": "An empty cargo ship rides high in the water with its propeller partly exposed and its center of gravity perched awkwardly far above the keel, making it vulnerable to rolling in heavy swells. Before departing port without freight, crews pump thousands of tons of seawater into dedicated double-bottom and wing tanks to lower the hull to a safe draft. As containers or grain are loaded at the next berth, ballast pumps discharge an equivalent weight to keep the ship level. Modern vessels treat ballast water with filters and ultraviolet lamps so coastal microbes are not carried across oceans."
+    },
+    {
+      "id": "prose-eval-016",
+      "topic": "maple_sap_runs",
+      "text": "Sugar maples only release abundant sap during a brief late-winter window when nights drop below freezing and sunny afternoons climb above zero. Subzero darkness creates gentle suction inside the wood fibers that pulls groundwater up through the roots, while daytime warmth builds positive pressure inside the trunk that pushes sweet liquid out through small tapped spiles. As soon as buds begin swelling in spring, chemical changes give the sap a bitter woody taste and producers pull their lines. Boiling down forty liters of clear watery sap yields roughly a single liter of amber syrup."
+    },
+    {
+      "id": "prose-eval-017",
+      "topic": "barometric_weather_shifts",
+      "text": "A household barometer tracks the subtle weight of the air column pressing down over a town, often signaling changing weather hours before clouds appear on the horizon. Steady or gently rising pressure usually accompanies sinking air that suppresses tall storm clouds and brings crisp, settled skies. A sharp drop over six to twelve hours warns that a low-pressure front is drawing moist air inward and upward, where cooling condenses vapor into rain or gusty squalls. Mariners and farmers alike pay less attention to a single absolute reading than to how quickly the needle is moving."
+    },
+    {
+      "id": "prose-eval-018",
+      "topic": "fountain_pen_feeds",
+      "text": "A smooth-writing fountain pen relies on a delicate balance between capillary action and air exchange inside the ribbed plastic or ebonite feed beneath the metal nib. As ink flows down a microscopic slit onto the paper, tiny air bubbles must travel back up a separate channel into the reservoir to replace the spent volume; otherwise a vacuum forms and the line runs dry. Shallow fins cut across the underside of the feed act as an overflow buffer, catching extra ink pushed out by warm hands or cabin pressure changes so the nib does not drip onto the page."
+    },
+    {
+      "id": "prose-eval-019",
+      "topic": "terracotta_roof_tiles",
+      "text": "Curved clay roof tiles have sheltered Mediterranean and Asian houses for millennia because their overlapping channels shed heavy downpours rapidly while letting air circulate beneath the roof skin. That ventilated air gap acts as a thermal buffer under blazing summer sun, keeping attics noticeably cooler than dark asphalt shingles nailed flat to plywood. Individual broken tiles can be lifted out and replaced without disturbing the surrounding roof, and fired clay resists salt spray and rot for decades. Because clay roofs are heavy, carpenters frame thicker rafters underneath to support the extra load."
+    },
+    {
+      "id": "prose-eval-020",
+      "topic": "river_meanders",
+      "text": "Even a straight channel cut across a flat floodplain rarely stays straight for long, because minor irregularities nudge the fastest current slightly toward one bank. Faster water on the outer bend scours away soil and undercuts roots, while slower eddies along the inner curve drop sand and gravel into gently sloping point bars. Over decades, these paired erosion and deposition zones amplify gentle bends into wide S-shaped meanders migrating slowly downstream. Eventually a flood may slice straight across the narrow neck of a loop, stranding the old curve as a crescent-shaped oxbow lake."
+    },
+    {
+      "id": "prose-eval-021",
+      "topic": "piano_felt_hammers",
+      "text": "Inside a grand piano, each key launches a wooden hammer capped with dense, tightly stretched wool felt against one to three tuned steel strings. The hardness of that felt governs the tone color: freshly compressed hammers strike cleanly and bring out shimmering upper overtones, whereas deep grooves worn by years of playing flatten the contact point and make notes sound harsh or metallic. Piano technicians restore balance by gently filing away worn ridges to recover a rounded crown and pricking the felt shoulders with fine needles to soften overly bright spots."
+    },
+    {
+      "id": "prose-eval-022",
+      "topic": "sea_ice_brine_rejection",
+      "text": "When polar ocean water freezes in autumn, growing ice crystals exclude most dissolved salt because sodium and chloride ions do not fit neatly into the hexagonal lattice of frozen water. Pockets of concentrated liquid brine become trapped between crystal plates and gradually drain downward through narrow vertical channels back into the ocean. The dense, salty water sinking beneath newly formed ice sheets drives deep vertical mixing that carries oxygen toward the seafloor. By the time sea ice survives a full summer melt season, so much brine has drained out that its surface pools are nearly fresh enough to drink."
+    },
+    {
+      "id": "prose-eval-023",
+      "topic": "bridge_expansion_joints",
+      "text": "Long steel and concrete highway decks lengthen noticeably on hot July afternoons and shrink back during January cold snaps, sometimes moving several centimeters across a single span. If engineers poured the roadway as one rigid slab locked tightly to its abutments, those thermal forces would buckle the pavement or crack the supporting piers. Instead, interlocking steel finger plates or flexible elastomeric seals bridge narrow gaps at regular intervals, allowing the deck to slide smoothly on low-friction bearings while vehicles roll across with only a brief rhythmic thump."
+    },
+    {
+      "id": "prose-eval-024",
+      "topic": "wildfire_serotinous_cones",
+      "text": "Several species of pine across dry western forests seal their woody seed cones shut with a tough natural resin that can keep seeds viable on the branch for decades. Routine summer warmth is rarely enough to melt the seal, so the trees hold an aerial seed bank high above hungry rodents and shaded forest floors. When a fast-moving wildfire sweeps through the stand, intense heat melts the resin and pops the scales open just after the flames pass. Within days, winged seeds rain down onto sunlit, nutrient-rich ash beds with almost no competing brush."
+    }
+  ]
+}

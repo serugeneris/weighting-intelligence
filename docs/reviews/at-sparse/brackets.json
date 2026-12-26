@@ -1,0 +1,106 @@
+{
+  "base__topk__raw": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.156"
+  },
+  "base__topk__norm_preserved": {
+    "selected": [
+      1.0,
+      0.25,
+      0.1
+    ],
+    "first_decline_at": 0.1,
+    "trigger": "prose_nll+0.623, dec_first-0.146"
+  },
+  "base__per_neuron__raw": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.369, al_acc-0.179, dec_first-0.104"
+  },
+  "base__per_neuron__norm_preserved": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.503, al_acc-0.115, dec_first-0.188"
+  },
+  "base__random__raw": {
+    "selected": [
+      1.0,
+      0.75
+    ],
+    "first_decline_at": 0.75,
+    "trigger": "prose_nll+0.998, al_acc-0.157, dec_first-0.144"
+  },
+  "base__random__norm_preserved": {
+    "selected": [
+      1.0,
+      0.75
+    ],
+    "first_decline_at": 0.75,
+    "trigger": "prose_nll+1.000, al_acc-0.193, dec_first-0.152"
+  },
+  "reflect_arg_s0__topk__raw": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.143"
+  },
+  "reflect_arg_s0__topk__norm_preserved": {
+    "selected": [
+      1.0,
+      0.25,
+      0.1
+    ],
+    "first_decline_at": 0.1,
+    "trigger": "prose_nll+0.572, dec_both-0.178"
+  },
+  "reflect_arg_s0__per_neuron__raw": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.308"
+  },
+  "reflect_arg_s0__per_neuron__norm_preserved": {
+    "selected": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "first_decline_at": 0.25,
+    "trigger": "prose_nll+0.436, dec_both-0.111"
+  },
+  "reflect_arg_s0__random__raw": {
+    "selected": [
+      1.0,
+      0.75
+    ],
+    "first_decline_at": 0.75,
+    "trigger": "prose_nll+0.987, dec_both-0.129, dec_first-0.156"
+  },
+  "reflect_arg_s0__random__norm_preserved": {
+    "selected": [
+      1.0,
+      0.75
+    ],
+    "first_decline_at": 0.75,
+    "trigger": "prose_nll+0.991, dec_both-0.182, dec_first-0.173"
+  }
+}

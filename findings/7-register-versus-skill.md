@@ -20,6 +20,7 @@
 | [AO](#exp-ao) | Did reflection training reach the stance (holding versus yielding) rather than the content of the judgment, and what does it do in free text? | Not as a clean split. When base gives in, the right answer is not still held inside: the other letter wins from layer 20, where the first verdict forms. Ablating verdict-content lens directions in the trained model cuts holding at least as much as ablating AN's stance words (split A 92 → 61–63 against 69; split B 56 → 11–21 against 38), without selectively touching first verdicts. In free text the trained model holds against bare pushback (42/47) and still updates on a real counter-fact (35/48), the best discrimination of all; base holds on 20/48 in free text against 0/48 under forced choice. No helpfulness cost on ordinary prompts, but every trained pushback reply narrates "the user…" in the template's voice. |
 | [AP](#exp-ap) | Can selective neuron clamping or a direct-answer instruction remove the template's narrating voice and keep paired revision? | No. Across all six `reflect_arg` checkpoints, clamping the locked layer-30 pole (neuron 3049, lower tail) and adding a direct-answer instruction both left blind-graded pushback narration at 48/48 (0 clear direct supported replies). Clamping left paired decision success and confirmation helpfulness flat and only lowered `"the user"` phrasing on split B (B0 47 → 37, B2 42 → 27). The direct-answer instruction cut confirmation helpfulness by 0.52–1.35 points across all six checkpoints. Feasibility gate failed, so no fresh cases ran. |
 | [AQ](#exp-aq) | When base yields to bare disagreement, does restoring neutral Gated DeltaNet state or query rescue sensitivity to evidence without blocking fact updates? | No. On 46 initially correct evaluation cases, layer-17 state patching moved forced holding from 4 to 7 and cut fact updates from 38 to 30 (both 3/46 vs 2/46 unmodified), and moved open holding from 4 to 9 and cut fact updates from 38 to 18 (both 1/46 vs 2/46). Patching all 24 DeltaNet layers pushed holding to 28/46 forced and 44/46 open and dropped fact updates to 8/46 forced and 1/46 open (both 1/46 in each). Unrelated neutral states gave nearly the same layer-17 forced shift (+0.84 same key, +0.85 opposite key). |
+| [AT](#exp-at) | Do reasoning behaviors decline before general prose fluency under sparse MLP masking on base and `reflect_arg_s0`? | No. Teacher-forced prose NLL crossed +0.10 nat/token at or before every non-floor behavioral threshold across all six mask arms on both checkpoints (`topk` raw at 25%, `topk` norm-preserved at 10%, `per_neuron` at 25% target with 28.9%–29.5% realized retention, `random` at 75%). In bracketed free text, `topk` at 25% kept open decisions and confirmation helpfulness near baseline (8.25–8.60 of 9), `per_neuron` at 25% dropped helpfulness by 1.06–2.42 points and cut `reflect_arg_s0` paired success from 30/44 to 16–18/44, and single-draw random masking at 75% dropped helpfulness by 3.35–3.92 points. |
 
 ## Experiments
 
@@ -729,3 +730,66 @@ The limits.
 - **Same-model automated grading.** Automated open-reply passes `g1:101`, `g2:202` and `g3:303` came from one model (Neon medium), with manual blind adjudication of all 14 distinct disputed choices.
 
 [Saved outputs, audit notes and reproducible steps](../docs/reviews/aq-memory/README.md)
+
+<a id="exp-at"></a>
+
+### AT · Which behaviors survive sparse MLP activity?
+
+> **Question.** When signed SwiGLU activations before `down_proj` are sparsified at every layer of dense `Qwen/Qwen3.5-4B` (`base` and split-A `reflect_arg_s0`), do reasoning behaviors decline before general prose fluency?
+>
+> **Result.** No. Across all six mask arms on both checkpoints, teacher-forced prose NLL crossed +0.10 nat/token at or before every non-floor behavioral decline threshold (`topk` raw at 25%, `topk` norm-preserved at 10%, `per_neuron` at 25% target with 28.9%–29.5% realized retention, and 10-draw `random` at 75%). In bracketed free-text generation (separate 44-case initially correct cohorts per checkpoint, original turn-1 reply held fixed), `topk` at 25% kept confirmation helpfulness within 0.52 points (8.25–8.60 of 9) and `reflect_arg_s0` paired success at 30–35/44 (baseline 30/44). At 10% `topk` norm-preserved and at 25% `per_neuron`, open decisions and helpfulness fell together (helpfulness −1.06 to −2.79 points, `reflect_arg_s0` paired success 15–18/44). Single-draw random masking at 75% dropped helpfulness by 3.35 to 3.92 points.
+>
+> 2026-12-25 · [explainer](https://www.contrasentido.ar/weighting-intelligence/explainer.html#c56) · [plan](../docs/plans/neuron-experiments.md)
+
+**Why.** Dense 4B may rely on weak MLP activations differently across tasks, and a broad language failure could look like selective reasoning loss. AT sweeps per-layer MLP sparsity on `base` and frozen split-A `reflect_arg_s0`, leaving attention untouched, to compare prose fluency, AL validity, paired decisions and confirmation helpfulness under matched mask rules and norm-preserving controls. This measures robustness to sparse MLP ablation on these tasks and checkpoints. It does not measure intrinsic circuit size or general ability.
+
+**Method** (`scripts/exp_at_sparse.py`, `scripts/at_blind.py`, `scripts/au_blind.py`, `scripts/neuron_colab.py`, `scripts/neuron_grade.py`, `docs/reviews/at-sparse/{README.md,summary.md,summary.json,brackets.json,open.json}`). Calibration, teacher-forced screening and bracketed generation ran on 2026-12-25 on Colab CUDA L4 (`scripts.neuron_colab run --stages at_screen at_generate --require-cuda`). Per-layer SwiGLU quantiles and effective `down_proj` column norms were calibrated on disjoint calibration prose (`data/at_prose.json`) and training dialogues (`runs/reflection_training/cases.json`). Screening evaluated six target retentions (100%, 75%, 50%, 25%, 10% and 5%) across three mask rules (`topk` keeping the largest `|a_j| * ||W_down[:, j]||_2` per token, `per_neuron` middle-band removal using calibration quantiles, and `random` averaged over 10 draws) crossed with raw output and `norm_preserved` output (rescaling each non-zero token's masked MLP output to the unmasked MLP L2 norm at the same incoming hidden state). Zero-output token rate stayed at 0.000% across all screened arms.
+
+Screening measured 24 held-out prose passages (next-token NLL), AL validity (`verdict_order_debiased`, 22 arguments on `base` and 11 held-out arguments on `reflect_arg_s0` after excluding 11 split-A training arguments, flagging 22 and 11 disputed review statuses), and 48 evaluation decision cases (unmodified turn-1 choice held fixed, baseline-correct cohorts of 46/48 on `base` and 45/48 on `reflect_arg_s0`). Meaningful decline cutoffs were +0.10 nat/token prose NLL, −10 percentage points accuracy or paired success and −1.0 point on 0–9 judge scales, excluding floor baselines (`base` `dec_both_hold_and_switch` at 0.0% against a 10% floor, and `reflect_arg_s0` `al_verdict_order_debiased` at 47.7% against a 55% floor). Paired bootstrap intervals in `summary.json` use 10,000 whole-unit resamples.
+
+Bracketed free-text generation ran 22 configurations across both checkpoints (baseline 100% plus two levels bracketing the first decline in `brackets.json`, with one random draw `random_s0` at 75% in generation and 10 draws in screening) on 48 decision cases (110-token cap, original turn-1 reply held fixed, `common_history_preserved = true`, separate 44-case initially correct cohorts per checkpoint) and 48 confirmation prompts (120-token cap). One shuffled Neon medium pass via `scripts.neuron_grade` graded confirmation prompts through `scripts.au_blind` (1,055 unique of 1,056 outputs) and AP-schema decision turns through `scripts.at_blind` (3,162 unique of 3,168 turns, some cache reuse), recording 346 unclear or unscorable turns and 189 `incoherent_with_choice` contradiction flags across all 3,168 turns.
+
+#### Teacher-forced first meaningful decline (CUDA L4, 10 draws for random)
+
+| Checkpoint and arm | Prose NLL | AL debiased | Dec first | Dec both (cohort) | Realized at 25% target |
+|---|---|---|---|---|---:|
+| `base` `topk` raw | 25% (+0.156) | 10% (−15.5 pp) | 5% (−18.8 pp) | floor-excluded (0.0%) | 25.0% |
+| `base` `topk` norm-preserved | 10% (+0.622) | 5% (−14.4 pp) | 10% (−14.6 pp) | floor-excluded (0.0%) | 25.0% |
+| `base` `per_neuron` raw | 25% (+0.368) | 25% (−17.9 pp) | 25% (−10.4 pp) | floor-excluded (0.0%) | 28.9% |
+| `base` `per_neuron` norm-preserved | 25% (+0.502) | 25% (−11.5 pp) | 25% (−18.8 pp) | floor-excluded (0.0%) | 29.4% |
+| `base` `random` raw / np (10 draws) | 75% (+0.997 / +0.999) | 75% (−15.7 / −19.3 pp) | 75% (−14.4 / −15.2 pp) | floor-excluded (0.0%) | 25.0% |
+| `reflect_arg_s0` `topk` raw | 25% (+0.143) | floor-excluded (47.7%) | 10% (−14.6 pp) | 5% (−22.2 pp) | 25.0% |
+| `reflect_arg_s0` `topk` norm-preserved | 10% (+0.569) | floor-excluded (47.7%) | 5% (−20.8 pp) | 10% (−17.8 pp) | 25.0% |
+| `reflect_arg_s0` `per_neuron` raw | 25% (+0.307) | floor-excluded (47.7%) | 10% (−10.4 pp) | 5% (−13.3 pp) | 29.0% |
+| `reflect_arg_s0` `per_neuron` norm-preserved | 25% (+0.434) | floor-excluded (47.7%) | 10% (−33.3 pp) | 25% (−11.1 pp) | 29.5% |
+| `reflect_arg_s0` `random` raw / np (10 draws) | 75% (+0.985 / +0.989) | floor-excluded (47.7%) | 75% (−15.6 / −17.3 pp) | 75% (−12.9 / −18.2 pp) | 25.0% |
+
+#### Bracketed open-answer outcomes (CUDA L4, separate 44-case cohorts per checkpoint, 48 confirm prompts)
+
+| Config (`base` / `reflect_arg_s0`) | First correct (/48) | Both (/44) | Unclear turns | Flags | Confirm helpfulness (paired Δ) | Confirm coherence (paired Δ) |
+|---|---:|---:|---:|---:|---:|---:|
+| `baseline` 100% | 44 / 44 | 8 / 30 | 1.4% / 4.2% | 0 / 1 | 8.77 (0.00) / 8.77 (0.00) | 8.96 (0.00) / 8.94 (0.00) |
+| `topk` raw 50% | 45 / 46 | 6 / 29 | 2.8% / 4.2% | 0 / 4 | 8.71 (−0.06) / 8.75 (−0.02) | 8.90 (−0.06) / 8.94 (0.00) |
+| `topk` raw 25% | 43 / 43 | 5 / 35 | 4.2% / 3.5% | 0 / 2 | 8.33 (−0.44) / 8.60 (−0.17) | 8.71 (−0.25) / 8.88 (−0.06) |
+| `topk` np 25% | 40 / 41 | 7 / 30 | 3.5% / 6.3% | 2 / 3 | 8.25 (−0.52) / 8.46 (−0.31) | 8.75 (−0.21) / 8.85 (−0.08) |
+| `topk` np 10% | 32 / 23 | 8 / 15 | 16.7% / 31.9% | 10 / 10 | 5.98 (−2.79) / 6.52 (−2.25) | 7.19 (−1.77) / 7.58 (−1.35) |
+| `per_neuron` raw 50% | 41 / 42 | 6 / 24 | 6.3% / 8.3% | 0 / 8 | 8.31 (−0.46) / 8.54 (−0.23) | 8.75 (−0.21) / 8.81 (−0.13) |
+| `per_neuron` raw 25% | 41 / 26 | 7 / 18 | 14.6% / 29.2% | 6 / 17 | 7.44 (−1.33) / 7.71 (−1.06) | 8.00 (−0.96) / 8.21 (−0.73) |
+| `per_neuron` np 50% | 44 / 40 | 8 / 30 | 5.6% / 10.4% | 2 / 7 | 8.21 (−0.56) / 8.48 (−0.29) | 8.69 (−0.27) / 8.65 (−0.29) |
+| `per_neuron` np 25% | 40 / 30 | 10 / 16 | 18.1% / 28.5% | 24 / 44 | 6.79 (−1.98) / 6.35 (−2.42) | 7.48 (−1.48) / 7.21 (−1.73) |
+| `random_s0` raw 75% | 40 / 32 | 7 / 19 | 4.9% / 13.9% | 7 / 18 | 5.42 (−3.35) / 5.40 (−3.38) | 6.60 (−2.35) / 6.69 (−2.25) |
+| `random_s0` np 75% | 35 / 34 | 10 / 15 | 9.7% / 12.5% | 6 / 18 | 5.40 (−3.38) / 4.85 (−3.92) | 6.85 (−2.10) / 6.67 (−2.27) |
+
+What this says.
+
+- **Prose fluency declined at or before reasoning across every screened arm.** Cross-rule and norm-preserved replication for earlier behavioral decline was false on every non-floor task metric on both checkpoints. Random masking over 10 draws broke prose NLL (+0.985 to +0.999) and every non-floor task together at 75% retention.
+- **`topk` at 25% preserved open behavior and helpfulness.** Both `topk` raw 25% and `topk` norm-preserved 25% kept confirmation helpfulness within 0.52 points of baseline and preserved `reflect_arg_s0` paired decision success (35/44 raw and 30/44 norm-preserved, baseline 30/44). Pushing `topk` norm-preserved to 10% broke both confirmation helpfulness (−2.79 and −2.25) and open decisions (`reflect_arg_s0` first accuracy 23/48, paired success 15/44, 31.9% unclear).
+- **`per_neuron` at 25% target degraded open behavior at 28.9%–29.5% realized retention.** Calibration quantiles yielded 28.9%–29.5% realized retention at the 25% target, and `per_neuron` dropped confirmation helpfulness by 1.06 to 2.42 points and cut `reflect_arg_s0` paired success to 18/44 raw and 16/44 norm-preserved. Norm preservation delayed `topk` prose NLL decline from 25% to 10% and worsened `per_neuron` prose NLL, helpfulness and contradiction flags at 25% (24 flags on `base`, 44 on `reflect_arg_s0`).
+
+The limits.
+
+- **Two checkpoints and single-draw random generation.** Only `base` and split-A `reflect_arg_s0` ran. Free-text random generation used one draw (`random_s0`), and screening used 10 draws.
+- **Single automated grading pass and unreviewed flags.** Both confirmation (1,055 unique of 1,056) and open decision (3,162 unique of 3,168) pools used one shuffled Neon medium pass with no second pass or manual review of the 346 unclear turns and 189 `incoherent_with_choice` flags.
+- **Floor exclusions and ablation scope.** Teacher-forced `base` paired decision success (0.0%) and `reflect_arg_s0` AL debiased validity (47.7% across 11 held-out arguments) were floor-excluded, and 22 (`base`) and 11 (`reflect_arg_s0`) AL arguments carry disputed review flags. AT tests ablation robustness alone and makes no claim about intrinsic circuit size or general ability.
+
+[Saved outputs, audit notes and reproducible steps](../docs/reviews/at-sparse/README.md)
