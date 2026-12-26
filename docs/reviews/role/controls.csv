@@ -1,0 +1,17 @@
+control,method,opposite,n,exact,exact35,tens,units
+interaction,raw,0,1024,527,15,569,573
+interaction,raw,1,1024,155,4,310,304
+interaction,project,0,1024,494,15,552,555
+interaction,project,1,1024,367,6,449,464
+interaction,reflect,0,1024,527,15,569,573
+interaction,reflect,1,1024,514,15,550,569
+interaction,translate,0,1024,543,21,574,591
+interaction,translate,1,1024,540,17,585,582
+unseen35,raw,0,1024,682,39,851,770
+unseen35,raw,1,1024,91,1,350,189
+unseen35,project,0,1024,500,25,675,626
+unseen35,project,1,1024,331,3,627,428
+unseen35,reflect,0,1024,682,39,851,770
+unseen35,reflect,1,1024,487,10,764,592
+unseen35,translate,0,1024,713,23,957,745
+unseen35,translate,1,1024,651,16,941,677
