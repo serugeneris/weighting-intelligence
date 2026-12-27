@@ -10,6 +10,6 @@ The first group contains eight pilots. The following studies build on AW and AY.
 | 4. Number identity and role | Cross-notation matching depended on whether the number won. Learned transformations recovered some of that identity across roles. Familiar digit structure mattered. | [Words and related papers](number-words/README.md) and [role separation](role/README.md) |
 | 5. Numerical reuse | Early English number states steered digit questions. Combining parts from different numbers became less reliable after the first block. | [BD and BE](reuse/README.md) |
 | 6. Language and word order | Writing intermediate digits helped German comparisons. Conflicting words and digits exposed sensitivity to line order. | [BI pilot](order/README.md) |
-| 7. Cities across roles and languages | A city substitution could change copying while earlier information still guided factual and spelling answers. | [BH and BI](cities/README.md) |
+| 7. Cities across roles and languages | A city substitution could change copying while earlier information still guided factual and spelling answers. Two model sizes showed related city similarities. | [BH, BI and BJ](cities/README.md) |
 
 These are small exploratory studies with repeated examples. Each report distinguishes measured effects from their possible explanations.
