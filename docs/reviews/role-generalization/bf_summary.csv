@@ -1,0 +1,5 @@
+split,role_change,selection_change,n,raw,aligned,shuffle_mean,shuffle_best
+disjoint,0,0,3072,1906,1609,1609.0,1609
+disjoint,1,1,3072,500,996,259.75,358
+shared,0,0,3072,,1935,1935.0,1935
+shared,1,1,3072,,1689,282.5625,505
