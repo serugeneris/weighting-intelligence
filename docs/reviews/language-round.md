@@ -8,6 +8,6 @@ The first group contains eight pilots. The following studies build on AW and AY.
 | 2. Where the comparison rule travels | Later prompt positions became influential, including the second colon before the second value arrived. | [AW/AY tracing](aw-ay/README.md) and [colon controls](colon/README.md) |
 | 3. Choice and expression | By block 19 the original number positions could be replaced without flipping choices. A winning-position signal could be changed while units digits remained readable. | [Judgment timing](judgment/README.md) and [choice versus digits](residue/README.md) |
 | 4. Number identity and role | Cross-notation matching depended on whether the number won. Learned transformations recovered some of that identity across roles. Familiar digit structure mattered. | [Words and related papers](number-words/README.md) and [role separation](role/README.md) |
-| 5. Numerical controls | A within-task swap transferred size judgments. | [BD](reuse/README.md) |
+| 5. Numerical reuse | Early English number states steered digit questions. Combining parts from different numbers became less reliable after the first block. | [BD and BE](reuse/README.md) |
 
 These are small exploratory studies with repeated examples. Each report distinguishes measured effects from their possible explanations.
