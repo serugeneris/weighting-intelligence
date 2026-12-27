@@ -28,6 +28,19 @@ The clearest distinction is between copying and answering a question. Even a que
 
 We also defined X as a city and moved the later X, the newline or both, keeping the original definition intact. The English X-to-X arm identified only three of four cities on unchanged pairs. It yielded one donor match per twelve changed pairs at every block, consistent with the same baseline error. There is no reliable evidence here for causal transfer via X alone.
 
+## BJ · Does relative similarity survive a change of language and model size?
+
+We defined X using 14 single-token city names across seven countries, one capital and one other city per country. At the city position and later X we centered the 14 activation vectors, normalized each and computed 91 pairwise cosines. We correlated the two lists of similarities for each combination of model size and language. This compares which cities are relatively close without fitting a translator between models.
+
+| Block 12 | City name, raw / adjusted | X, raw / adjusted |
+|---|---:|---:|
+| English 2B vs Chinese 4B | .70 / .55 | .47 / .39 |
+| Chinese 2B vs English 4B | .74 / .59 | .47 / .44 |
+
+The exploratory adjustment drops same-country pairs and removes additive city effects, country-pair means and whether the two cities share capital status. After adjustment the two X correlations at block 4 were both near .01. At block 19 they were .51 and .60. The [full table](geometry.csv) includes within-size and within-language comparisons, all sampled blocks and counts of raw correlations equaling or exceeding the observed result under city permutations. One control swaps labels within countries (128 arrangements including identity). Another permutes labels within capital status (1,024 seeded draws). See the [2B](geometry_2.csv) and [4B](geometry_4.csv) cosines.
+
+This is a clue about structure shared within a model family. The pairs overlap, both sizes share a tokenizer and may share training data, and city frequency and geography remain plausible explanations. Similarity at X coexists with weak causal transfer there. A stronger test would use unrelated model families, new cities and a design that prevents rereading the original definition.
+
 ## Reproduce
 
 With cached weights on Apple MPS, bfloat16, from the repository root run
@@ -39,6 +52,8 @@ export HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1
 for size in 2 4
 do
   .venv/bin/python -m scripts.city_controls "$size"
+  .venv/bin/python -m scripts.city_geometry "$size"
 done
 .venv/bin/python -m scripts.city_control_report
+.venv/bin/python -m scripts.city_geometry report
 ```
