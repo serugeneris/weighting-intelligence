@@ -12,5 +12,6 @@ The first group contains eight pilots. The following studies build on AW and AY.
 | 6. Language and word order | Writing intermediate digits helped German comparisons. Conflicting words and digits exposed sensitivity to line order. | [BI pilot](order/README.md) |
 | 7. Cities across roles and languages | A city substitution could change copying while earlier information still guided factual and spelling answers. Two model sizes showed related city similarities. | [BH, BI and BJ](cities/README.md) |
 | 8. Written distinctions | Token boundaries changed attribution for identical text. Recognition of a spelling did not guarantee reliable interpretation. | [BK](writing/README.md) |
+| 9. New symbolic relations | Writing an intermediate symbol supported two successive lookups. Transfer at the next arrow was sensitive to name alignment. | [BL](chains/README.md) |
 
 These are small exploratory studies with repeated examples. Each report distinguishes measured effects from their possible explanations.
