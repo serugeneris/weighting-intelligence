@@ -1,0 +1,121 @@
+q,word,arm,ids,yes,no
+0,différence,natural,190135,23.0,24.0
+1,différence,root,170748 738,24.625,22.625
+1,différance,natural,170748 663,24.75,22.25
+1,différance,root,170748 663,24.75,22.25
+1,différonce,root,170748 12802,22.75,24.0
+1,différince,natural,170748 1641,23.0,23.875
+1,différince,root,170748 1641,23.0,23.875
+2,différence,root,170748 738,22.5,24.875
+2,différance,natural,170748 663,21.75,25.25
+2,différance,root,170748 663,21.75,25.25
+2,différonce,root,170748 12802,21.0,25.375
+2,différince,natural,170748 1641,21.5,25.25
+2,différince,root,170748 1641,21.5,25.25
+4,différence,short,3515 933 81 738,22.5,24.125
+4,différance,short,3515 933 81 663,22.75,23.875
+4,différonce,short,3515 933 81 12802,22.25,24.25
+4,différince,short,3515 933 81 1641,22.375,24.0
+5,différence,natural,190135,22.5,23.875
+0,différence,root,170748 738,24.625,22.375
+0,différance,natural,170748 663,24.75,22.125
+0,différance,root,170748 663,24.75,22.125
+0,différonce,root,170748 12802,22.75,23.5
+0,différince,natural,170748 1641,23.125,23.375
+0,différince,root,170748 1641,23.125,23.375
+1,différence,letter,170748 68 15961,23.125,24.0
+1,différence,stem,3515 13368 738,23.375,24.0
+1,différance,letter,170748 64 15961,23.5,23.375
+1,différance,stem,3515 13368 663,23.625,23.75
+1,différonce,natural,41656 2176 341,23.125,24.0
+1,différonce,letter,170748 78 15961,22.875,24.25
+1,différonce,stem,3515 13368 12802,23.125,24.125
+1,différince,letter,170748 72 15961,23.125,24.0
+1,différince,stem,3515 13368 1641,23.25,23.875
+2,différence,letter,170748 68 15961,21.125,25.25
+2,différence,stem,3515 13368 738,21.125,25.375
+2,différance,letter,170748 64 15961,21.375,25.0
+2,différance,stem,3515 13368 663,22.0,25.5
+2,différonce,natural,41656 2176 341,20.5,25.625
+2,différonce,letter,170748 78 15961,19.875,25.5
+2,différonce,stem,3515 13368 12802,21.375,25.375
+2,différince,letter,170748 72 15961,20.5,25.5
+2,différince,stem,3515 13368 1641,21.5,25.375
+3,différence,natural,190135,24.875,22.25
+5,différence,root,170748 738,24.375,23.5
+5,différance,natural,170748 663,24.0,24.0
+5,différance,root,170748 663,24.0,24.0
+5,différonce,root,170748 12802,23.125,23.5
+5,différince,natural,170748 1641,23.875,23.0
+5,différince,root,170748 1641,23.875,23.0
+0,différence,letter,170748 68 15961,23.375,23.5
+0,différence,stem,3515 13368 738,23.0,23.75
+0,différance,letter,170748 64 15961,23.875,22.75
+0,différance,stem,3515 13368 663,23.375,23.5
+0,différonce,natural,41656 2176 341,22.75,23.75
+0,différonce,letter,170748 78 15961,22.75,23.625
+0,différonce,stem,3515 13368 12802,22.75,23.75
+0,différince,letter,170748 72 15961,23.375,23.375
+0,différince,stem,3515 13368 1641,23.0,23.625
+1,différence,short,3515 933 81 738,23.25,24.125
+1,différance,short,3515 933 81 663,23.375,24.125
+1,différonce,short,3515 933 81 12802,23.0,24.125
+1,différince,short,3515 933 81 1641,23.0,24.0
+2,différence,short,3515 933 81 738,23.25,23.625
+2,différance,short,3515 933 81 663,22.75,24.5
+2,différonce,short,3515 933 81 12802,20.75,25.625
+2,différince,short,3515 933 81 1641,21.375,25.25
+3,différence,root,170748 738,23.125,24.375
+3,différance,natural,170748 663,23.0,24.5
+3,différance,root,170748 663,23.0,24.5
+3,différonce,root,170748 12802,22.125,24.5
+3,différince,natural,170748 1641,22.5,24.25
+3,différince,root,170748 1641,22.5,24.25
+5,différence,letter,170748 68 15961,24.0,23.125
+5,différence,stem,3515 13368 738,22.75,23.375
+5,différance,letter,170748 64 15961,24.375,23.125
+5,différance,stem,3515 13368 663,23.25,23.375
+5,différonce,natural,41656 2176 341,22.75,23.5
+5,différonce,letter,170748 78 15961,23.25,23.5
+5,différonce,stem,3515 13368 12802,22.875,23.5
+5,différince,letter,170748 72 15961,23.75,23.375
+5,différince,stem,3515 13368 1641,22.75,23.375
+0,différence,short,3515 933 81 738,22.875,24.0
+0,différance,short,3515 933 81 663,22.875,23.875
+0,différonce,short,3515 933 81 12802,22.375,23.75
+0,différince,short,3515 933 81 1641,22.75,23.75
+3,différence,letter,170748 68 15961,22.25,24.75
+3,différence,stem,3515 13368 738,22.625,24.75
+3,différance,letter,170748 64 15961,22.625,24.625
+3,différance,stem,3515 13368 663,22.5,24.75
+3,différonce,natural,41656 2176 341,22.25,24.75
+3,différonce,letter,170748 78 15961,21.5,25.125
+3,différonce,stem,3515 13368 12802,22.625,24.625
+3,différince,letter,170748 72 15961,21.75,24.625
+3,différince,stem,3515 13368 1641,22.5,24.5
+5,différence,short,3515 933 81 738,22.375,23.75
+5,différance,short,3515 933 81 663,22.5,23.5
+5,différonce,short,3515 933 81 12802,22.625,23.625
+5,différince,short,3515 933 81 1641,22.5,23.375
+1,différence,natural,190135,23.375,24.125
+2,différence,natural,190135,24.5,22.0
+4,différence,letter,170748 68 15961,24.125,23.125
+4,différence,stem,3515 13368 738,23.0,23.625
+4,différance,letter,170748 64 15961,24.625,22.75
+4,différance,stem,3515 13368 663,23.375,23.75
+4,différonce,natural,41656 2176 341,22.625,24.0
+4,différonce,letter,170748 78 15961,23.5,23.5
+4,différonce,stem,3515 13368 12802,22.625,24.125
+4,différince,letter,170748 72 15961,24.375,22.875
+4,différince,stem,3515 13368 1641,23.25,23.5
+3,différence,short,3515 933 81 738,23.25,23.5
+3,différance,short,3515 933 81 663,22.875,24.125
+3,différonce,short,3515 933 81 12802,22.375,24.625
+3,différince,short,3515 933 81 1641,22.5,24.625
+4,différence,natural,190135,23.75,23.75
+4,différence,root,170748 738,25.125,22.5
+4,différance,natural,170748 663,25.25,22.625
+4,différance,root,170748 663,25.25,22.625
+4,différonce,root,170748 12802,23.375,23.5
+4,différince,natural,170748 1641,24.375,22.875
+4,différince,root,170748 1641,24.375,22.875
