@@ -13,5 +13,6 @@ The first group contains eight pilots. The following studies build on AW and AY.
 | 7. Cities across roles and languages | A city substitution could change copying while earlier information still guided factual and spelling answers. Two model sizes showed related city similarities. | [BH, BI and BJ](cities/README.md) |
 | 8. Written distinctions | Token boundaries changed attribution for identical text. Recognition of a spelling did not guarantee reliable interpretation. | [BK](writing/README.md) |
 | 9. New symbolic relations | Writing an intermediate symbol supported two successive lookups. Transfer at the next arrow was sensitive to name alignment. | [BL](chains/README.md) |
+| 10. Translation between symbol sets | Written translations supported another lookup. Moving the pre-answer state alone did not reliably transfer the result. | [BM](dictionary/README.md) |
 
 These are small exploratory studies with repeated examples. Each report distinguishes measured effects from their possible explanations.
