@@ -1,0 +1,9 @@
+method,vectors,nearest,local,source,trials,endpoint,full_vocab,all_three
+written,36,36,36,36,108,106,106,34
+ridge19,36,0,36,36,108,93,92,25
+shuffled,36,0,16,36,108,31,16,7
+norm_only,36,32,35,36,108,46,45,9
+center_last,36,19,27,36,108,57,52,9
+center19,36,0,23,36,108,96,69,27
+project_last,36,0,23,36,108,55,54,11
+project19,36,0,22,36,108,82,72,18

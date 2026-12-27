@@ -14,5 +14,6 @@ The first group contains eight pilots. The following studies build on AW and AY.
 | 8. Written distinctions | Token boundaries changed attribution for identical text. Recognition of a spelling did not guarantee reliable interpretation. | [BK](writing/README.md) |
 | 9. New symbolic relations | Writing an intermediate symbol supported two successive lookups. Transfer at the next arrow was sensitive to name alignment. | [BL](chains/README.md) |
 | 10. Translation between symbol sets | Written translations supported another lookup. Moving the pre-answer state alone did not reliably transfer the result. | [BM](dictionary/README.md) |
+| 11. Bypassing the written step | A transformed prediction state supported a second lookup without emitting a token. The recipient could still match against three visible labels. | [BN](bypass/README.md) |
 
 These are small exploratory studies with repeated examples. Each report distinguishes measured effects from their possible explanations.
