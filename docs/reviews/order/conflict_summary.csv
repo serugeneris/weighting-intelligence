@@ -1,0 +1,17 @@
+lang,order,agreement,subset,word,opposite,tie
+de,digits_first,different,all,7,17,0
+de,digits_first,different,de_correct,7,8,0
+de,digits_first,same,all,40,0,0
+de,digits_first,same,de_correct,28,0,0
+de,words_first,different,all,1,23,0
+de,words_first,different,de_correct,1,14,0
+de,words_first,same,all,40,0,0
+de,words_first,same,de_correct,28,0,0
+en,digits_first,different,all,7,17,0
+en,digits_first,different,de_correct,2,13,0
+en,digits_first,same,all,40,0,0
+en,digits_first,same,de_correct,28,0,0
+en,words_first,different,all,15,9,0
+en,words_first,different,de_correct,7,8,0
+en,words_first,same,all,40,0,0
+en,words_first,same,de_correct,28,0,0
