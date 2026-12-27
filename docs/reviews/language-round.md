@@ -17,5 +17,6 @@ The first group contains eight pilots. Groups 2–6 follow up on AW and AY. Late
 | 11. Bypassing the written step | A transformed prediction state supported a second lookup without emitting a token. The recipient could still match against three visible labels. | [BN](bypass/README.md) |
 | 12. Competing labels | Increasing the number of random alternatives had little effect. Similar alternatives reduced transfer. | [BO](competition/README.md) |
 | 13. Generalizing roles | Matching persisted with both digit positions held out. Retrieval was weak for station IDs that could be ignored. | [BF and BG](role-generalization/README.md) |
+| 14. Unwritten numbers | A learned conversion from number words supported fresh comparisons without visible candidates. Transfer from sums was unreliable on close comparisons. | [BP](unwritten/README.md) |
 
 These studies use small repeated sets on Qwen3.5-4B and, in groups 7–11, Qwen3.5-2B. They distinguish what an external decoder can recover from what a model intervention actually changes. They leave open whether numerical information at the answer cue can support a new computation.
