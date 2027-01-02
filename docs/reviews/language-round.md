@@ -1,5 +1,7 @@
 # Language and thought experiments by question
 
+[← Findings, part 8](../../findings/8-language-and-thought.md)
+
 The first group contains eight pilots. Groups 2–6 follow up on AW and AY. Later studies extend the question beyond numbers. Read the groups in order for the full argument. Each report links to its data and methods.
 
 | Group | What we learned | Reports |
@@ -19,4 +21,4 @@ The first group contains eight pilots. Groups 2–6 follow up on AW and AY. Late
 | 13. Generalizing roles | Matching persisted with both digit positions held out. Retrieval was weak for station IDs that could be ignored. | [BF and BG](role-generalization/README.md) |
 | 14. Unwritten numbers | A learned conversion from number words supported fresh comparisons without visible candidates. Transfer from sums was unreliable on close comparisons. | [BP](unwritten/README.md) |
 
-These studies use small repeated sets on Qwen3.5-4B and, in groups 7–11, Qwen3.5-2B. They distinguish what an external decoder can recover from what a model intervention actually changes. They leave open whether numerical information at the answer cue can support a new computation.
+These studies use small repeated sets on Qwen3.5-4B and, in groups 7–11, Qwen3.5-2B. They distinguish what an external decoder can recover from what a model intervention actually changes. In BP a supervised map let a second prompt use numerical information from the answer cue for fresh comparisons. Whether the model does this unaided remains open.
