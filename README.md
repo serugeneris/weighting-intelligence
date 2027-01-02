@@ -9,6 +9,7 @@ Exploratory experiments on making **Qwen3.5-4B** answer practical questions in a
 3. **The prompt can be trained into the weights.** One rank-1 edit of one matrix reproduces it without the prompt.
 4. **A stronger teacher gives the best student; then the base model is the limit.** A student distilled from Claude-written answers matches the prompt's philosophy with more helpfulness. Part of that lead comes from finishing early within a short token budget.
 5. **The reflective register is not philosophical skill.** None of these levers improves skill measured without a judge. Model size does.
+6. **An unwritten prediction can guide a second prompt.** A trained map let the model compare six numbers from words. Close comparisons from sums remained unreliable.
 
 Earlier studies used blind Claude judges. The [neuron experiments and replication leads](docs/neuron-followups.md) use Neon medium for automated grading. This is exploratory work on one model family with small prompt sets. See the [limitations](FINDINGS.md#caveats).
 
@@ -16,7 +17,7 @@ Earlier studies used blind Claude judges. The [neuron experiments and replicatio
 
 | If you want | Read |
 |---|---|
-| How did the language and thought experiments fit together? | [Four research questions and all reports](docs/reviews/language-round.md) |
+| How did the language and thought experiments fit together? | [All language and thought reports](docs/reviews/language-round.md) |
 | Can we separate 35 from its role as winner or loser? | [Role separation and numerical controls](docs/reviews/role/README.md) |
 | Does 35 match “thirty-five” after the comparison? | [Number words, winning roles and related papers](docs/reviews/number-words/README.md) |
 | Can the choice change while the digits remain readable? | [Isolating a winning position at block 19](docs/reviews/residue/README.md) |
@@ -30,7 +31,7 @@ Earlier studies used blind Claude judges. The [neuron experiments and replicatio
 | The related papers and the hypotheses H1–H8 they suggested | [LITERATURE.md](LITERATURE.md) |
 | Which script ran which experiment, and how to reproduce | [`scripts/README.md`](scripts/README.md) |
 
-The work is organised around seven questions. Each has a file in `findings/` and a part in the explainer.
+The eight questions each have a chapter in `findings/`. The explainer covers the first seven.
 
 | # | Question | Experiments |
 |---|---|---|
@@ -41,6 +42,7 @@ The work is organised around seven questions. Each has a file in `findings/` and
 | 5 | [What limits the student: teacher, data, adapter or base model?](findings/5-what-limits-the-student.md) | O, P, Q, R, S, W, X, Y, V, AH |
 | 6 | [Can we trust the measurements?](findings/6-can-we-trust-the-scores.md) | U, Correction 1, AE, AF, AK |
 | 7 | [Is the reflective register philosophical skill?](findings/7-register-versus-skill.md) | Z, AA, AB, AC, AD, AG, AI, AI2, AL, AM, AN, AO, AP, AQ, AR, AT |
+| 8 | [Language and thought · What can the model reuse before it writes an answer?](findings/8-language-and-thought.md) | AV–BP and AW/AY follow-ups |
 
 ## Repository layout
 
